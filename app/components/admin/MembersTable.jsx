@@ -1,12 +1,15 @@
 import { Link } from "react-router";
 import StatusPill from "./StatusPill";
-import { isAwaitingApproval, tierLabel } from "../../utils/memberDisplay";
+import { isAwaitingApproval, isAwaitingPayment, tierLabel } from "../../utils/memberDisplay";
 import { fullName } from "../../utils/userDisplay";
 
 const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "");
 
-// One row per member. Students waiting for verification get an Approve button right in the list.
-export default function MembersTable({ members, onApprove, approvingId }) {
+const actionClass = "cursor-pointer rounded-md bg-[#17703f] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#125a32] disabled:cursor-not-allowed disabled:opacity-50";
+
+// One row per member. Students waiting for verification get an Approve button right in the list, and
+// Ambassadors waiting for payment a Mark paid button. busyId is the member an action is running for.
+export default function MembersTable({ members, onApprove, onMarkPaid, busyId }) {
     return(
         <div className="overflow-x-auto rounded-lg border border-[#D9DFE9] bg-white">
             <table className="w-full min-w-[820px] text-left text-sm">
@@ -54,10 +57,20 @@ export default function MembersTable({ members, onApprove, approvingId }) {
                                     <button
                                         type="button"
                                         onClick={() => onApprove(member)}
-                                        disabled={approvingId !== null}
-                                        className="cursor-pointer rounded-md bg-[#17703f] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#125a32] disabled:cursor-not-allowed disabled:opacity-50"
+                                        disabled={busyId !== null}
+                                        className={actionClass}
                                     >
-                                        {approvingId === member.userId ? "Approving..." : "Approve"}
+                                        {busyId === member.userId ? "Approving..." : "Approve"}
+                                    </button>
+                                )}
+                                {isAwaitingPayment(member.membership) && (
+                                    <button
+                                        type="button"
+                                        onClick={() => onMarkPaid(member)}
+                                        disabled={busyId !== null}
+                                        className={actionClass}
+                                    >
+                                        {busyId === member.userId ? "Saving..." : "Mark paid"}
                                     </button>
                                 )}
                             </td>

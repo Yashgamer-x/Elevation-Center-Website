@@ -27,3 +27,19 @@ export function approveStudent(userId) {
         method: "POST",
     });
 }
+
+// POST /api/v1/admin/members/{userId}/membership/mark-paid. Only for an Ambassador or Ambassador Plus waiting
+// for payment (a 409 otherwise). Returns the membership, now ACTIVE and paid for 12 months.
+export function markDuesPaid(userId) {
+    return authRequest(`/api/v1/admin/members/${encodeURIComponent(userId)}/membership/mark-paid`, {
+        method: "POST",
+    });
+}
+
+// POST /api/v1/admin/members/{userId}/membership/mark-unpaid. Undoes a payment marked by mistake:
+// the membership goes back to waiting for payment and its dates are cleared.
+export function markDuesUnpaid(userId) {
+    return authRequest(`/api/v1/admin/members/${encodeURIComponent(userId)}/membership/mark-unpaid`, {
+        method: "POST",
+    });
+}

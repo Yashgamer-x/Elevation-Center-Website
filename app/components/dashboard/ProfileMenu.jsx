@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import Icon from "../Icon";
 import { isAdmin } from "../../utils/userDisplay";
 
 function initials(user) {
@@ -54,7 +55,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                     {initials(user)}
                 </span>
                 <span className="hidden sm:inline">{user.firstName || user.email}</span>
-                <span aria-hidden="true" className="text-[10px]">{open ? "▲" : "▼"}</span>
+                <Icon name={open ? "expand_less" : "expand_more"} size={18}/>
             </button>
 
             {open && (

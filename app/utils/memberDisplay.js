@@ -26,3 +26,11 @@ export const TIER_OPTIONS = Object.entries(TIER_TO_API).map(([label, value]) => 
 // A student whose membership an admin can approve.
 export const isAwaitingApproval = (membership) =>
     membership?.tier === "STUDENT" && membership?.status === "PENDING_VERIFICATION";
+
+// An Ambassador or Ambassador Plus whose dues an admin can mark as paid. Students are free.
+export const isAwaitingPayment = (membership) =>
+    Boolean(membership) && membership.tier !== "STUDENT" && membership.status === "PENDING_PAYMENT";
+
+// A payment an admin recorded and can undo.
+export const isPaidAmbassador = (membership) =>
+    Boolean(membership) && membership.tier !== "STUDENT" && membership.status === "ACTIVE" && Boolean(membership.paidAt);

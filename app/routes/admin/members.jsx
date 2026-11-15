@@ -6,7 +6,7 @@ import MembersTable from "../../components/admin/MembersTable";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import Pagination from "../../components/admin/Pagination";
 import useCurrentUser from "../../auth/useCurrentUser";
-import { approveStudent, listMembers } from "../../auth/adminApi";
+import { approveStudent, listMembers, markDuesPaid } from "../../auth/adminApi";
 import { formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
 // The admin's Members page. The filters and the page number live in the address (?status=...&page=2),
@@ -24,7 +24,7 @@ export default function Members() {
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
     const [listError, setListError] = useState("");
-    const [approvingId, setApprovingId] = useState(null);
+    const [busyId, setBusyId] = useState(null);
     const [notice, setNotice] = useState("");
 
     async function loadMembers() {
@@ -63,20 +63,27 @@ export default function Members() {
         setSearchParams(next);
     }
 
-    async function handleApprove(member) {
-        setApprovingId(member.userId);
+    // Runs one row action (approve a student or mark dues paid), then shows the result and reloads the list.
+    async function runAction(member, action, describe) {
+        setBusyId(member.userId);
         setNotice("");
         setListError("");
         try {
-            const membership = await approveStudent(member.userId);
-            setNotice(`Approved ${fullName(member)}. Their membership is active until ${formatDate(membership.expiresAt)}.`);
+            const membership = await action(member.userId);
+            setNotice(describe(membership));
             await loadMembers();
         } catch (apiError) {
             setListError(apiError.message);
         } finally {
-            setApprovingId(null);
+            setBusyId(null);
         }
     }
+
+    const handleApprove = (member) => runAction(member, approveStudent, (membership) =>
+        `Approved ${fullName(member)}. Their membership is active until ${formatDate(membership.expiresAt)}.`);
+
+    const handleMarkPaid = (member) => runAction(member, markDuesPaid, (membership) =>
+        `Marked ${fullName(member)} as paid. Their membership is active until ${formatDate(membership.expiresAt)}.`);
 
     return(
         <DashboardLayout user={user} error={error} onRetry={reload}>
@@ -107,7 +114,8 @@ export default function Members() {
                             <MembersTable
                                 members={result.members}
                                 onApprove={handleApprove}
-                                approvingId={approvingId}
+                                onMarkPaid={handleMarkPaid}
+                                busyId={busyId}
                             />
                             <Pagination
                                 page={result.page}

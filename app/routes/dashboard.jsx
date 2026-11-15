@@ -5,6 +5,7 @@ import FinishMembership from "../components/dashboard/FinishMembership";
 import InfoCard, { InfoRow } from "../components/dashboard/InfoCard";
 import MembershipCard from "../components/dashboard/MembershipCard";
 import ProfileCard from "../components/dashboard/ProfileCard";
+import ToolkitCard from "../components/dashboard/ToolkitCard";
 import useCurrentUser from "../auth/useCurrentUser";
 import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
 
@@ -62,6 +63,8 @@ export default function Dashboard() {
                                 <ProfileCard profile={profile}/>
                             </>
                         )}
+
+                        <ToolkitCard user={user} membership={membership}/>
 
                         <InfoCard title="Your session">
                             <InfoRow label="Signed in" value={formatDate(session?.signedInAt)}/>

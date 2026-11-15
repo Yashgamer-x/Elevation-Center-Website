@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import Icon from "../../components/Icon";
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import InfoCard, { InfoRow } from "../../components/dashboard/InfoCard";
 import MembershipCard from "../../components/dashboard/MembershipCard";
@@ -7,11 +8,31 @@ import ProfileCard from "../../components/dashboard/ProfileCard";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import StatusPill from "../../components/admin/StatusPill";
 import useCurrentUser from "../../auth/useCurrentUser";
-import { approveStudent, fetchMember } from "../../auth/adminApi";
-import { isAwaitingApproval, tierLabel } from "../../utils/memberDisplay";
+import { approveStudent, fetchMember, markDuesPaid, markDuesUnpaid } from "../../auth/adminApi";
+import { isAwaitingApproval, isAwaitingPayment, isPaidAmbassador, tierLabel } from "../../utils/memberDisplay";
 import { accountStatus, formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
 const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "");
+
+// The highlighted box for the one thing an admin can do next with this membership.
+function ActionPanel({ title, text, label, busyLabel, onClick, busy }) {
+    return(
+        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D9DFE9] border-l-[3px] border-l-[#E8A200] bg-white px-5 py-4">
+            <div className="max-w-xl">
+                <h2 className="text-[15px] font-semibold text-[#0B2545]">{title}</h2>
+                <p className="text-sm text-[#5D6B82]">{text}</p>
+            </div>
+            <button
+                type="button"
+                onClick={onClick}
+                disabled={busy}
+                className="cursor-pointer rounded-lg bg-[#17703f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#125a32] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                {busy ? busyLabel : label}
+            </button>
+        </section>
+    );
+}
 
 // One member, for an admin: the account, the current membership with an Approve button for a waiting
 // student, the profile, and every membership they have had.
@@ -22,9 +43,10 @@ export default function Member() {
 
     const [member, setMember] = useState(null);
     const [memberError, setMemberError] = useState("");
-    const [approving, setApproving] = useState(false);
-    const [approveError, setApproveError] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [actionError, setActionError] = useState("");
     const [notice, setNotice] = useState("");
+    const [confirmingUnpaid, setConfirmingUnpaid] = useState(false);
 
     async function loadMember() {
         setMemberError("");
@@ -41,20 +63,29 @@ export default function Member() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [admin, userId]);
 
-    async function handleApprove() {
-        setApproving(true);
-        setApproveError("");
+    // Runs one membership action, then shows what changed and reloads the member.
+    async function runAction(action, describe) {
+        setBusy(true);
+        setActionError("");
         setNotice("");
         try {
-            const membership = await approveStudent(userId);
-            setNotice(`Approved. The membership is active until ${formatDate(membership.expiresAt)}.`);
+            const membership = await action(userId);
+            setNotice(describe(membership));
+            setConfirmingUnpaid(false);
             await loadMember();
         } catch (apiError) {
-            setApproveError(apiError.message);
+            setActionError(apiError.message);
         } finally {
-            setApproving(false);
+            setBusy(false);
         }
     }
+
+    const handleApprove = () => runAction(approveStudent, (membership) =>
+        `Approved. The membership is active until ${formatDate(membership.expiresAt)}.`);
+    const handleMarkPaid = () => runAction(markDuesPaid, (membership) =>
+        `Marked as paid. The membership is active until ${formatDate(membership.expiresAt)}.`);
+    const handleMarkUnpaid = () => runAction(markDuesUnpaid, () =>
+        "Marked as unpaid. The membership is waiting for payment again.");
 
     const current = member?.memberships?.[0] ?? null;
 
@@ -64,8 +95,9 @@ export default function Member() {
 
             {user && admin && (
                 <>
-                    <Link to="/admin/members" className="mb-4 inline-block text-sm text-[#13386B] hover:underline">
-                        &larr; Back to members
+                    <Link to="/admin/members" className="mb-4 inline-flex items-center gap-1 text-sm text-[#13386B] hover:underline">
+                        <Icon name="arrow_back" size={16}/>
+                        Back to members
                     </Link>
 
                     {memberError && (
@@ -80,21 +112,64 @@ export default function Member() {
                             <p className="mb-6 break-all text-[#5D6B82]">{member.email}</p>
 
                             {isAwaitingApproval(current) && (
-                                <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D9DFE9] border-l-[3px] border-l-[#E8A200] bg-white px-5 py-4">
+                                <ActionPanel
+                                    title="Waiting for approval"
+                                    text="Student memberships are free. Approving starts the membership today, and it renews in 12 months."
+                                    label="Approve student"
+                                    busyLabel="Approving..."
+                                    onClick={handleApprove}
+                                    busy={busy}
+                                />
+                            )}
+
+                            {isAwaitingPayment(current) && (
+                                <ActionPanel
+                                    title="Waiting for payment"
+                                    text="Mark the dues as paid once the payment has arrived. The membership then starts today, renews in 12 months, and opens the toolkit."
+                                    label="Mark paid"
+                                    busyLabel="Saving..."
+                                    onClick={handleMarkPaid}
+                                    busy={busy}
+                                />
+                            )}
+
+                            {isPaidAmbassador(current) && (
+                                <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D9DFE9] bg-white px-5 py-4">
                                     <div>
-                                        <h2 className="text-[15px] font-semibold text-[#0B2545]">Waiting for approval</h2>
+                                        <h2 className="text-[15px] font-semibold text-[#0B2545]">Dues paid</h2>
                                         <p className="text-sm text-[#5D6B82]">
-                                            Approving starts the student membership today. It renews in 12 months.
+                                            Marked paid on {formatDate(current.paidAt)}.
+                                            {confirmingUnpaid && " Marking unpaid takes the membership back to waiting for payment and closes the toolkit for this member."}
                                         </p>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={handleApprove}
-                                        disabled={approving}
-                                        className="cursor-pointer rounded-lg bg-[#17703f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#125a32] disabled:cursor-not-allowed disabled:opacity-50"
-                                    >
-                                        {approving ? "Approving..." : "Approve student"}
-                                    </button>
+                                    {confirmingUnpaid ? (
+                                        <div className="flex flex-wrap gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={handleMarkUnpaid}
+                                                disabled={busy}
+                                                className="cursor-pointer rounded-lg bg-[#b3261e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f1f19] disabled:cursor-not-allowed disabled:opacity-50"
+                                            >
+                                                {busy ? "Saving..." : "Yes, mark unpaid"}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setConfirmingUnpaid(false)}
+                                                disabled={busy}
+                                                className="cursor-pointer rounded-lg border border-[#0B2545] bg-white px-4 py-2 text-sm font-semibold text-[#0B2545] disabled:opacity-50"
+                                            >
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            onClick={() => setConfirmingUnpaid(true)}
+                                            className="cursor-pointer rounded-lg border border-[#b3261e] px-4 py-2 text-sm font-semibold text-[#b3261e] hover:bg-[#b3261e]/5"
+                                        >
+                                            Mark unpaid
+                                        </button>
+                                    )}
                                 </section>
                             )}
 
@@ -103,8 +178,8 @@ export default function Member() {
                                     {notice}
                                 </p>
                             )}
-                            {approveError && (
-                                <p role="alert" className="mb-6 text-sm text-[#b3261e]">{approveError}</p>
+                            {actionError && (
+                                <p role="alert" className="mb-6 text-sm text-[#b3261e]">{actionError}</p>
                             )}
 
                             <div className="grid gap-5 md:grid-cols-2">

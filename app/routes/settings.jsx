@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import Icon from "../components/Icon";
 import AdminAccountCard from "../components/dashboard/AdminAccountCard";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import InfoCard, { InfoRow } from "../components/dashboard/InfoCard";
@@ -17,8 +18,9 @@ export default function Settings() {
         <DashboardLayout user={user} error={error} onRetry={reload}>
             {user && (
                 <>
-                    <Link to="/dashboard" className="mb-4 inline-block text-sm text-[#13386B] hover:underline">
-                        &larr; Back to dashboard
+                    <Link to="/dashboard" className="mb-4 inline-flex items-center gap-1 text-sm text-[#13386B] hover:underline">
+                        <Icon name="arrow_back" size={16}/>
+                        Back to dashboard
                     </Link>
                     <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#0B2545]">
                         Settings
