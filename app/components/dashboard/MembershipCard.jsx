@@ -3,17 +3,22 @@ import { membershipStatusLabel, tierLabel } from "../../utils/memberDisplay";
 import { formatDate } from "../../utils/userDisplay";
 
 // The start and renewal dates stay empty until the school email is verified or the dues are confirmed.
-const dateOrWaiting = (value) => (value ? formatDate(value) : "Set once your membership starts");
+const dateOrWaiting = (value) => (value ? formatDate(value) : "Set once the membership starts");
 
-export default function MembershipCard({ membership }) {
+// title and emptyText let the admin pages reuse the card in their own voice.
+export default function MembershipCard({
+    membership,
+    title = "Your membership",
+    emptyText = "You have not started a membership yet.",
+}) {
     if (!membership) {
-        return <InfoCard title="Your membership" emptyText="You have not started a membership yet."/>;
+        return <InfoCard title={title} emptyText={emptyText}/>;
     }
 
     const isStudent = membership.tier === "STUDENT";
 
     return(
-        <InfoCard title="Your membership">
+        <InfoCard title={title}>
             <InfoRow label="Tier" value={tierLabel(membership.tier)}/>
             <InfoRow label="Status" value={membershipStatusLabel(membership.status)}/>
             <InfoRow label="Started" value={dateOrWaiting(membership.startedAt)}/>

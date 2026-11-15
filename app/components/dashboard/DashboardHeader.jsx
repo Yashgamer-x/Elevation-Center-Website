@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import ProfileMenu from "./ProfileMenu";
+import { isAdmin } from "../../utils/userDisplay";
 
 export default function DashboardHeader({ user, onSignOut, signingOut = false }) {
     return(
@@ -14,7 +15,14 @@ export default function DashboardHeader({ user, onSignOut, signingOut = false })
             </Link>
 
             {user ? (
-                <ProfileMenu user={user} onSignOut={onSignOut} signingOut={signingOut}/>
+                <div className="flex items-center gap-4">
+                    {isAdmin(user) && (
+                        <Link to="/admin/members" className="text-sm font-semibold text-white hover:underline">
+                            Members
+                        </Link>
+                    )}
+                    <ProfileMenu user={user} onSignOut={onSignOut} signingOut={signingOut}/>
+                </div>
             ) : (
                 <button
                     onClick={onSignOut}

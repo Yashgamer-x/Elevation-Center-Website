@@ -18,3 +18,11 @@ export const membershipStatusLabel = (status) => STATUS_LABELS[status] ?? status
 export const memberTypeLabel = (type) => (type ? labelFor(MEMBER_TYPE_TO_API, type) : "Not given");
 
 export const optionLabels = (options) => options.map((option) => labelFor(OPTION_TO_API, option));
+
+// For filter dropdowns: { value, label } with the API value and the wording above.
+export const STATUS_OPTIONS = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }));
+export const TIER_OPTIONS = Object.entries(TIER_TO_API).map(([label, value]) => ({ value, label }));
+
+// A student whose membership an admin can approve.
+export const isAwaitingApproval = (membership) =>
+    membership?.tier === "STUDENT" && membership?.status === "PENDING_VERIFICATION";

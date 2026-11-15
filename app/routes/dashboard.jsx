@@ -1,22 +1,26 @@
 import { useLocation } from "react-router";
+import AdminAccountCard from "../components/dashboard/AdminAccountCard";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import FinishMembership from "../components/dashboard/FinishMembership";
 import InfoCard, { InfoRow } from "../components/dashboard/InfoCard";
 import MembershipCard from "../components/dashboard/MembershipCard";
 import ProfileCard from "../components/dashboard/ProfileCard";
 import useCurrentUser from "../auth/useCurrentUser";
-import { accountStatus, formatDate, roleNames } from "../utils/userDisplay";
+import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
 
 export default function Dashboard() {
     const { user, membership, profile, session, error, reload } = useCurrentUser();
     // Set by the join form when the account was created but the membership choices could not be saved.
     const joinError = useLocation().state?.joinError;
+    // Admins run the program and never need a membership or member details, so they are not asked for them.
+    const admin = isAdmin(user);
+    const missingMemberData = !admin && (!membership || !profile);
 
     return(
         <DashboardLayout user={user} error={error} onRetry={reload}>
             {user && (
                 <>
-                    {joinError && (!membership || !profile) && (
+                    {joinError && missingMemberData && (
                         <p
                             role="alert"
                             className="mb-6 rounded-md border border-[#D9DFE9] border-l-[3px] border-l-[#b3261e] bg-white px-4 py-3 text-sm text-[#16233B]"
@@ -32,7 +36,7 @@ export default function Dashboard() {
                         You are signed in to your Elevation Center account.
                     </p>
 
-                    {(!membership || !profile) && (
+                    {missingMemberData && (
                         <FinishMembership
                             user={user}
                             membership={membership}
@@ -50,9 +54,14 @@ export default function Dashboard() {
                             <InfoRow label="Member since" value={formatDate(user.createdAt)}/>
                         </InfoCard>
 
-                        <MembershipCard membership={membership}/>
-
-                        <ProfileCard profile={profile}/>
+                        {admin ? (
+                            <AdminAccountCard/>
+                        ) : (
+                            <>
+                                <MembershipCard membership={membership}/>
+                                <ProfileCard profile={profile}/>
+                            </>
+                        )}
 
                         <InfoCard title="Your session">
                             <InfoRow label="Signed in" value={formatDate(session?.signedInAt)}/>

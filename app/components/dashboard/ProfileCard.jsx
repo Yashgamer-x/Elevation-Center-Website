@@ -3,15 +3,20 @@ import { memberTypeLabel, optionLabels } from "../../utils/memberDisplay";
 
 // hidePreferences leaves out the options and the Ambassador page listing, for a page that shows them
 // in an editable form instead.
-export default function ProfileCard({ profile, hidePreferences = false }) {
+export default function ProfileCard({
+    profile,
+    hidePreferences = false,
+    title = "About you",
+    emptyText = "You have not filled in your member details yet.",
+}) {
     if (!profile) {
-        return <InfoCard title="About you" emptyText="You have not filled in your member details yet."/>;
+        return <InfoCard title={title} emptyText={emptyText}/>;
     }
 
     const options = optionLabels(profile.options);
 
     return(
-        <InfoCard title="About you">
+        <InfoCard title={title}>
             <InfoRow label="Member type" value={memberTypeLabel(profile.memberType)}/>
             <InfoRow label="Organization" value={profile.organization}/>
             {!hidePreferences && (

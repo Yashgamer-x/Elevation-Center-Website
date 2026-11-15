@@ -46,6 +46,18 @@ export async function deleteAccount(password) {
     clearTokens();
 }
 
+// Changes the signed in user's password: PUT /api/v1/users/me/password.
+// The server revokes every old refresh token (signing out other devices) and returns a new access and
+// refresh token, which replace the stored ones so this browser stays signed in.
+// A wrong current password is a 403, so it never looks like a lost session.
+export async function changePassword(currentPassword, newPassword) {
+    const tokens = await authRequest("/api/v1/users/me/password", {
+        method: "PUT",
+        body: { currentPassword, newPassword },
+    });
+    saveTokens({ ...getTokens(), ...tokens });
+}
+
 // When the current access token was issued and when it runs out, read from the token.
 export function getSessionTimes() {
     const accessToken = getTokens()?.accessToken;

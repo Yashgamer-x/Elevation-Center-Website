@@ -2,7 +2,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Same rule as the API: upper, lower, a number, and one of _ @ $ ! % * ? & -
 // (no other characters are allowed).
-const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[_@$!%*?&-])[A-Za-z\d_@$!%*?&-]+$/;
+// Also used by the change-password form.
+export const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[_@$!%*?&-])[A-Za-z\d_@$!%*?&-]+$/;
 
 const isBetween = (text, min, max) => text.length >= min && text.length <= max;
 

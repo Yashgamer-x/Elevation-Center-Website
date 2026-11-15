@@ -1,0 +1,70 @@
+import { Link } from "react-router";
+import StatusPill from "./StatusPill";
+import { isAwaitingApproval, tierLabel } from "../../utils/memberDisplay";
+import { fullName } from "../../utils/userDisplay";
+
+const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "");
+
+// One row per member. Students waiting for verification get an Approve button right in the list.
+export default function MembersTable({ members, onApprove, approvingId }) {
+    return(
+        <div className="overflow-x-auto rounded-lg border border-[#D9DFE9] bg-white">
+            <table className="w-full min-w-[820px] text-left text-sm">
+                <thead className="bg-[#F5F7FA] text-[11px] uppercase tracking-[0.08em] text-[#5D6B82]">
+                    <tr>
+                        <th className="px-4 py-3 font-semibold">Name</th>
+                        <th className="px-4 py-3 font-semibold">Email</th>
+                        <th className="px-4 py-3 font-semibold">Tier</th>
+                        <th className="px-4 py-3 font-semibold">Status</th>
+                        <th className="px-4 py-3 font-semibold">Organization</th>
+                        <th className="px-4 py-3 font-semibold">Registered</th>
+                        <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody className="divide-y divide-[#D9DFE9] text-[#16233B]">
+                    {members.length === 0 && (
+                        <tr>
+                            <td colSpan={7} className="px-4 py-8 text-center text-[#5D6B82]">
+                                No members match these filters.
+                            </td>
+                        </tr>
+                    )}
+                    {members.map((member) => (
+                        <tr key={member.userId}>
+                            <td className="px-4 py-3">
+                                <Link
+                                    to={`/admin/members/${member.userId}`}
+                                    className="font-semibold text-[#13386B] hover:underline"
+                                >
+                                    {fullName(member)}
+                                </Link>
+                                {member.role === "ADMIN" && (
+                                    <span className="ml-2 rounded bg-[#0B2545] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                        Admin
+                                    </span>
+                                )}
+                            </td>
+                            <td className="px-4 py-3 break-all">{member.email}</td>
+                            <td className="px-4 py-3">{member.membership ? tierLabel(member.membership.tier) : ""}</td>
+                            <td className="px-4 py-3"><StatusPill membership={member.membership}/></td>
+                            <td className="px-4 py-3">{member.organization ?? ""}</td>
+                            <td className="px-4 py-3 tabular-nums">{formatDay(member.registeredAt)}</td>
+                            <td className="px-4 py-3 text-right">
+                                {isAwaitingApproval(member.membership) && (
+                                    <button
+                                        type="button"
+                                        onClick={() => onApprove(member)}
+                                        disabled={approvingId !== null}
+                                        className="cursor-pointer rounded-md bg-[#17703f] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#125a32] disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        {approvingId === member.userId ? "Approving..." : "Approve"}
+                                    </button>
+                                )}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}

@@ -1,12 +1,14 @@
 import { Link } from "react-router";
+import AdminAccountCard from "../components/dashboard/AdminAccountCard";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import InfoCard, { InfoRow } from "../components/dashboard/InfoCard";
 import MembershipCard from "../components/dashboard/MembershipCard";
 import ProfileCard from "../components/dashboard/ProfileCard";
+import ChangePasswordSection from "../components/settings/ChangePasswordSection";
 import DeleteAccountSection from "../components/settings/DeleteAccountSection";
 import PreferencesSection from "../components/settings/PreferencesSection";
 import useCurrentUser from "../auth/useCurrentUser";
-import { accountStatus, formatDate, roleNames } from "../utils/userDisplay";
+import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
 
 export default function Settings() {
     const { user, membership, profile, error, reload } = useCurrentUser();
@@ -36,18 +38,27 @@ export default function Settings() {
                             <InfoRow label="Last updated" value={formatDate(user.updatedAt)}/>
                         </InfoCard>
 
-                        <MembershipCard membership={membership}/>
-
-                        <ProfileCard profile={profile} hidePreferences/>
-
-                        {profile ? (
-                            <PreferencesSection profile={profile} membership={membership} onSaved={reload}/>
+                        {isAdmin(user) ? (
+                            // Admins have no membership, details or preferences to manage
+                            <AdminAccountCard/>
                         ) : (
-                            <InfoCard
-                                title="Your preferences"
-                                emptyText="Finish your membership on the dashboard first, then you can set your preferences here."
-                            />
+                            <>
+                                <MembershipCard membership={membership}/>
+
+                                <ProfileCard profile={profile} hidePreferences/>
+
+                                {profile ? (
+                                    <PreferencesSection profile={profile} membership={membership} onSaved={reload}/>
+                                ) : (
+                                    <InfoCard
+                                        title="Your preferences"
+                                        emptyText="Finish your membership on the dashboard first, then you can set your preferences here."
+                                    />
+                                )}
+                            </>
                         )}
+
+                        <ChangePasswordSection/>
 
                         <DeleteAccountSection email={user.email}/>
                     </div>

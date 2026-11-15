@@ -6,6 +6,11 @@ export const formatDate = (value) => (value ? new Date(value).toLocaleString() :
 
 export const roleNames = (roles) => roles.map((role) => ROLE_NAMES[role] ?? role).join(", ");
 
+// Takes a user from /users/me (roles) or from the admin endpoints (role).
+export const isAdmin = (user) => Boolean(user?.roles?.includes("ROLE_ADMIN") || user?.role === "ADMIN");
+
+export const fullName = (user) => [user.firstName, user.lastName].filter(Boolean).join(" ");
+
 export function accountStatus(user) {
     if (!user.enabled) return "Disabled";
     if (!user.accountNonLocked) return "Locked";
