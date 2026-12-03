@@ -1,0 +1,94 @@
+# Builds every pull request. A push to main also publishes the site to production
+# (elevationctr-dev.newhaven.edu): the files go to a private S3 bucket behind CloudFront.
+#
+# No AWS keys are stored in GitHub: the deploy job gets short-lived credentials through
+# GitHub's OIDC token, and AWS only issues them to runs on this repo's main branch.
+
+name: Build and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-and-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      # The site and the API share one address in production, so API calls go to
+      # /api/v1/... on the same host. An empty VITE_API_URL does that (see app/api/config.js).
+      - name: Point the API at the same address
+        run: echo "VITE_API_URL=" > .env.production.local
+
+      - run: npm run build
+
+      - name: Keep the site for the deploy job
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/client
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: us-east-1
+      DEPLOY_ROLE: arn:aws:iam::806773531036:role/elevation-gha-site-deploy
+      SITE_BUCKET: elevation-center-site-806773531036
+      DISTRIBUTION_ID: E2PNHVKSUIJTL6
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload the site
+        run: |
+          # Hashed asset files never change, so browsers may keep them for a year.
+          aws s3 sync site/assets "s3://$SITE_BUCKET/assets" --only-show-errors \
+            --cache-control "public,max-age=31536000,immutable"
+          # index.html is checked on every visit so a new deploy shows up at once.
+          aws s3 cp site/index.html "s3://$SITE_BUCKET/index.html" --only-show-errors \
+            --cache-control "no-cache" --content-type "text/html; charset=utf-8"
+          aws s3 sync site "s3://$SITE_BUCKET" --only-show-errors \
+            --exclude "assets/*" --exclude "index.html" --cache-control "public,max-age=86400"
+          # Remove files the new build no longer has (the bucket keeps old versions).
+          aws s3 sync site "s3://$SITE_BUCKET" --only-show-errors --delete --size-only
+
+      - name: Clear the CloudFront cache
+        run: |
+          ID=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$ID"
+          echo "### Deployed ${GITHUB_SHA::7} to production" >> "$GITHUB_STEP_SUMMARY"
