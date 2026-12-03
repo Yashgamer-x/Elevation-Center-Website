@@ -1,27 +1,75 @@
-# The Elevation Center: membership sign up and sign in
+# The Elevation Center: member website
 
-React Router app (SSR) with a working join flow, sign in, and a shared member Excel.
+The website for Connecticut Manufacturing Ambassadors: joining, signing in, the member dashboard, settings, the
+Ambassador Toolkit and the admin Members screen. Built with React Router (server-side rendering), Vite and
+Tailwind CSS.
 
-## Run
+The website stores no member data itself. Everything goes through the Spring Boot API in the `ElevationCenter`
+project, which keeps the data in MySQL.
 
-    npm install
-    cp .env.example .env      # then fill in values
-    npm run dev               # http://localhost:5173
+## Run locally
 
-Production: `npm run build && npm start` (set `SESSION_SECRET`, `STAFF_EMAILS`, and optionally SMTP and `APP_URL`).
+1. Start the Spring Boot API (`ElevationCenter`) on port 8080.
+2. Start the website:
 
-## What it does
+       npm install
+       npm run dev               # http://localhost:5173
 
-- `/join`: four steps (tier, details, options and permissions, confirm). Tiers: Ambassador $50, Ambassador Plus $75, Student free (must use a `.edu` email).
-- Every sign-up is appended to one Excel file, `data/members.xlsx` (or `MEMBERS_XLSX_PATH`), including free students. Columns: Name, Email, Tier, Type, Paid, Join date, Renewal date (12 months later), School email verified, Consent, Website listing, Options checked, Welcome call, Outcome, Owner, Next-step date. Dropdowns are set on the status columns.
-- Passwords are never written to the Excel. Accounts live in `data/accounts.json` (scrypt hashed).
-- Students get a verification link by email; clicking it flips "School email verified" to Yes in the Excel. Without `SMTP_HOST` the link is printed in the server log.
-- `/signin` and `/account`. The account page reads the live Excel row, so edits by staff (for example Paid) show up for the member.
-- `/members.xlsx` downloads the file for emails listed in `STAFF_EMAILS`.
-- If the Excel is locked (open in desktop Excel on Windows), the new row is held in `data/pending-members.json` and added on the next write.
+With no `.env` file the website calls the API at `http://127.0.0.1:8080`, so nothing needs to be set locally.
+
+## Settings
+
+| Variable | What it is | Default |
+|---|---|---|
+| `VITE_API_URL` | Address of the Spring Boot API: scheme and host (and port if needed), without a trailing slash or `/api/v1`. Example: `https://api.example.edu` | `http://127.0.0.1:8080` |
+
+Copy `.env.example` to `.env` (local) or `.env.production` (read by `npm run build`) and set the value.
+
+- Only variables that start with `VITE_` reach the website's code. A variable named `API_URL` would be ignored.
+- The value is written into the JavaScript at build time, so build again after changing it.
+- Anyone can read it in the browser, so never put a secret in a `VITE_` variable.
+
+## Deploy
+
+    npm run build             # with VITE_API_URL set
+    npm start                 # serves build/ on port 3000
+
+The API only answers browsers from addresses it allows (CORS, in `ApplicationConfiguration` of the API). It allows
+`http://localhost:5173` today, so add the website's real address there before going live.
+
+## Pages
+
+| Path | Page | Who |
+|---|---|---|
+| `/` | Sign in and join (four steps: tier, details, options and permissions, confirm) | Everyone |
+| `/signin` | The same sign in and join form | Everyone |
+| `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
+| `/settings` | Account details, preferences, change password, delete account | Signed in |
+| `/toolkit` | The Ambassador Toolkit | Approved students, paid Ambassadors, admins |
+| `/admin/members` | Member list with filters and search; approve students, mark dues paid | Admins |
+| `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
+
+Tiers: Ambassador $50, Ambassador Plus $75, Student free (needs a `.edu` email). Students are approved by an admin,
+and Ambassadors' dues are marked paid by an admin. Either one makes the membership active, which opens the toolkit.
+
+## How it works
+
+- `app/api/`: the API address (`config.js`) and the fetch helper (`request.js`).
+- `app/auth/`: sign in, sign up and the calls for membership, profile, toolkit and admin. The access and refresh
+  tokens are kept in the browser's `localStorage`. When a call gets a 401, the site refreshes the access token
+  once and retries.
+- `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
+- Colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
+  cream `#F7F3EC`.
+
+The API's endpoints are documented in `docs/development/` of the `ElevationCenter` project (OpenAPI files and draw.io
+flow diagrams).
 
 ## Still to do
 
-- Payment: Ambassador tiers are saved as `Unpaid` until the University approves the payment path. Staff set `Paid` in the Excel.
-- Add real Terms and Privacy URLs in `app/lib/config.ts`.
-- Forgot password and myCharger single sign-on are not built.
+- Public pages: about, membership and prices, events, newsletter sign-up.
+- Ambassador page listing members who agreed to be listed.
+- Priority-line form for Ambassador Plus.
+- Event pages and registration.
+- Student school-email verification link (admin approval stands in for it).
+- Forgot password.
