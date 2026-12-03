@@ -18,14 +18,14 @@ export default function Settings() {
         <DashboardLayout user={user} error={error} onRetry={reload}>
             {user && (
                 <>
-                    <Link to="/dashboard" className="mb-4 inline-flex items-center gap-1 text-sm text-[#13386B] hover:underline">
+                    <Link to="/dashboard" className="mb-4 inline-flex items-center gap-1 text-sm text-[#2B3F66] hover:underline">
                         <Icon name="arrow_back" size={16}/>
                         Back to dashboard
                     </Link>
-                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#0B2545]">
+                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">
                         Settings
                     </h1>
-                    <p className="mb-8 text-[#5D6B82]">
+                    <p className="mb-8 text-[#5A6072]">
                         Your account information and options.
                     </p>
 

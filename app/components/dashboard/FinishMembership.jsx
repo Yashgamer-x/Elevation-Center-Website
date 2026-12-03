@@ -104,11 +104,11 @@ export default function FinishMembership({ user, membership, profile, onSaved })
     }
 
     return(
-        <section className="mb-8 rounded-lg border border-t-[3px] border-[#D9DFE9] border-t-[#E8A200] bg-white px-5 py-5">
-            <h2 className="mb-1.5 text-[18px] font-normal font-[Georgia] text-[#0B2545]">
+        <section className="mb-8 rounded-lg border border-t-[3px] border-[#E3DDD3] border-t-[#B87333] bg-white px-5 py-5">
+            <h2 className="mb-1.5 text-[18px] font-normal font-[Georgia] text-[#14213D]">
                 Finish your membership
             </h2>
-            <p className="mb-5 max-w-xl text-sm text-[#5D6B82]">
+            <p className="mb-5 max-w-xl text-sm text-[#5A6072]">
                 Your account is ready, but your {membership ? "member details were" : "membership was"} not saved.
                 {" "}Fill in what is missing below.
             </p>
@@ -116,15 +116,15 @@ export default function FinishMembership({ user, membership, profile, onSaved })
             <form onSubmit={handleSubmit} className="max-w-xl" noValidate>
                 {!membershipDone && (
                     <fieldset className="mb-2">
-                        <legend className="mb-2 text-sm font-semibold text-[#0B2545]">Membership tier</legend>
+                        <legend className="mb-2 text-sm font-semibold text-[#14213D]">Membership tier</legend>
                         <div className="flex flex-col gap-2">
                             {availableTiers.map((tier) => (
                                 <label
                                     key={tier.title}
                                     className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 text-sm
                                         ${formData.tier === tier.title
-                                            ? "border-[#0B2545] bg-[#F5F7FA]"
-                                            : "border-[#D9DFE9]"}`}
+                                            ? "border-[#14213D] bg-[#F7F3EC]"
+                                            : "border-[#E3DDD3]"}`}
                                 >
                                     <input
                                         type="radio"
@@ -133,11 +133,11 @@ export default function FinishMembership({ user, membership, profile, onSaved })
                                         checked={formData.tier === tier.title}
                                         onChange={() => selectTier(tier.title)}
                                         disabled={submitting}
-                                        className="mt-0.5 accent-[#0B2545]"
+                                        className="mt-0.5 accent-[#14213D]"
                                     />
                                     <span>
-                                        <strong className="text-[#0B2545]">{tier.title}</strong>
-                                        <small className="block text-[12.5px] text-[#5D6B82]">{tier.description}</small>
+                                        <strong className="text-[#14213D]">{tier.title}</strong>
+                                        <small className="block text-[12.5px] text-[#5A6072]">{tier.description}</small>
                                     </span>
                                 </label>
                             ))}

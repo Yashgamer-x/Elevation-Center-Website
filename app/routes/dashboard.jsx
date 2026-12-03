@@ -24,16 +24,16 @@ export default function Dashboard() {
                     {joinError && missingMemberData && (
                         <p
                             role="alert"
-                            className="mb-6 rounded-md border border-[#D9DFE9] border-l-[3px] border-l-[#b3261e] bg-white px-4 py-3 text-sm text-[#16233B]"
+                            className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#b3261e] bg-white px-4 py-3 text-sm text-[#1C2333]"
                         >
                             Your account was created, but your membership details could not be saved: {joinError}
                         </p>
                     )}
 
-                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#0B2545]">
+                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">
                         Welcome, {user.firstName}
                     </h1>
-                    <p className="mb-8 text-[#5D6B82]">
+                    <p className="mb-8 text-[#5A6072]">
                         You are signed in to your Elevation Center account.
                     </p>
 

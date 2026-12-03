@@ -73,7 +73,7 @@ export default function DetailsStep({ formData, onChange }) {
                         placeholder="At least 8 characters"
                         autoComplete="new-password"
                     />
-                    <p className="text-[12.5px] text-[#5D6B82]">
+                    <p className="text-[12.5px] text-[#5A6072]">
                         Use an uppercase letter, a lowercase letter, a number, and one of _ @ $ ! % * ? & -
                     </p>
                 </div>

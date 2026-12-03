@@ -5,8 +5,9 @@
 }
 
 :root {
-  --navy: #0b2545; --navy2: #13386b; --gold: #e8a200;
-  --soft: #f5f7fa; --text: #16233b; --muted: #5d6b82; --line: #d9dfe9;
+  /* Taken from the Ambassadors logo: navy background, rust and light copper chain links */
+  --navy: #14213D; --navy2: #2B3F66; --copper: #B87333; --copper-dark: #A8541F; --copper-light: #EBA672;
+  --soft: #F7F3EC; --text: #1C2333; --muted: #5A6072; --line: #E3DDD3;
   --err: #b3261e; --ok: #17703f;
   color-scheme: light;
 }

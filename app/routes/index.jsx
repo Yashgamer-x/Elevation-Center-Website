@@ -14,7 +14,7 @@ export default function Home() {
                 {accountDeleted && (
                     <p
                         role="status"
-                        className="w-full max-w-155 rounded-md border border-[#D9DFE9] border-l-[3px] border-l-[#17703f] bg-[#F5F7FA] px-4 py-3 text-sm text-[#16233B]"
+                        className="w-full max-w-155 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-[#F7F3EC] px-4 py-3 text-sm text-[#1C2333]"
                     >
                         Your account has been deleted. You can register again at any time.
                     </p>

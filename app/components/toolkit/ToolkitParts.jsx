@@ -20,7 +20,7 @@ export function CopyButton({ text, label = "Copy" }) {
         <button
             type="button"
             onClick={copy}
-            className="shrink-0 cursor-pointer rounded-md border border-[#D9DFE9] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2545] hover:border-[#0B2545]"
+            className="shrink-0 cursor-pointer rounded-md border border-[#E3DDD3] bg-white px-3 py-1.5 text-xs font-semibold text-[#14213D] hover:border-[#14213D]"
         >
             {state === "copied" ? "Copied" : state === "failed" ? "Select and copy" : label}
         </button>
@@ -30,7 +30,7 @@ export function CopyButton({ text, label = "Copy" }) {
 // Something the toolkit PDF says is still to come, such as the partner list or the badge image.
 export function Placeholder({ children }) {
     return(
-        <span className="inline-block rounded border border-dashed border-[#c98a00] bg-[#fff4d6] px-2 py-0.5 text-[13px] text-[#7a4f00]">
+        <span className="inline-block rounded border border-dashed border-[#C47A45] bg-[#FBEBDD] px-2 py-0.5 text-[13px] text-[#8A3F12]">
             {children}
         </span>
     );
@@ -40,7 +40,7 @@ export function Placeholder({ children }) {
 export function FillIns({ text }) {
     return text.split(/(\[[^[\]]*\])/).map((part, index) =>
         part.startsWith("[") && part.endsWith("]") ? (
-            <mark key={index} className="rounded bg-[#fff4d6] px-0.5 text-[#7a4f00]">{part}</mark>
+            <mark key={index} className="rounded bg-[#FBEBDD] px-0.5 text-[#8A3F12]">{part}</mark>
         ) : (
             <span key={index}>{part}</span>
         )
@@ -50,29 +50,29 @@ export function FillIns({ text }) {
 export function SectionHeading({ number, title, intro }) {
     return(
         <header className="mb-5">
-            <h2 className="text-2xl font-normal font-[Georgia] text-[#0B2545] text-balance">
-                {number && <span className="mr-2 text-[#E8A200]">{number}.</span>}
+            <h2 className="text-2xl font-normal font-[Georgia] text-[#14213D] text-balance">
+                {number && <span className="mr-2 text-[#A8541F]">{number}.</span>}
                 {title}
             </h2>
-            {intro && <p className="mt-1.5 max-w-2xl text-[#5D6B82]">{intro}</p>}
+            {intro && <p className="mt-1.5 max-w-2xl text-[#5A6072]">{intro}</p>}
         </header>
     );
 }
 
 export function SubHeading({ children }) {
-    return <h3 className="mb-3 mt-7 text-[15px] font-semibold text-[#0B2545]">{children}</h3>;
+    return <h3 className="mb-3 mt-7 text-[15px] font-semibold text-[#14213D]">{children}</h3>;
 }
 
 export function Card({ children, className = "" }) {
-    return <div className={`rounded-lg border border-[#D9DFE9] bg-white px-5 py-4 ${className}`}>{children}</div>;
+    return <div className={`rounded-lg border border-[#E3DDD3] bg-white px-5 py-4 ${className}`}>{children}</div>;
 }
 
 export function TipList({ tips }) {
     return(
         <ul className="flex flex-col gap-2">
             {tips.map((tip) => (
-                <li key={tip} className="flex gap-2.5 text-sm text-[#16233B]">
-                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E8A200]"/>
+                <li key={tip} className="flex gap-2.5 text-sm text-[#1C2333]">
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B87333]"/>
                     <span>{tip}</span>
                 </li>
             ))}

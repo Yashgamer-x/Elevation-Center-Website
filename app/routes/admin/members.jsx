@@ -91,15 +91,15 @@ export default function Members() {
 
             {user && admin && (
                 <>
-                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#0B2545]">Members</h1>
-                    <p className="mb-6 text-[#5D6B82]">
+                    <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">Members</h1>
+                    <p className="mb-6 text-[#5A6072]">
                         Everyone with an Elevation Center account. Open a member to see their details.
                     </p>
 
                     <MemberFilters status={status} tier={tier} search={search} onChange={changeFilters}/>
 
                     {notice && (
-                        <p role="status" className="mb-4 rounded-md border border-[#D9DFE9] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
+                        <p role="status" className="mb-4 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
                             {notice}
                         </p>
                     )}
@@ -107,7 +107,7 @@ export default function Members() {
                         <p role="alert" className="mb-4 text-sm text-[#b3261e]">{listError}</p>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5D6B82]">Loading members...</p>}
+                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading members...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

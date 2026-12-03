@@ -77,9 +77,9 @@ export default function PreferencesSection({ profile, membership, onSaved }) {
     ));
 
     return(
-        <section className="rounded-lg border border-t-[3px] border-[#D9DFE9] border-t-[#E8A200] bg-white px-5 py-4.5">
-            <h2 className="mb-1.5 text-[15px] font-semibold text-[#0B2545]">Your preferences</h2>
-            <p className="mb-1 max-w-xl text-sm text-[#5D6B82]">
+        <section className="rounded-lg border border-t-[3px] border-[#E3DDD3] border-t-[#B87333] bg-white px-5 py-4.5">
+            <h2 className="mb-1.5 text-[15px] font-semibold text-[#14213D]">Your preferences</h2>
+            <p className="mb-1 max-w-xl text-sm text-[#5A6072]">
                 Change what you would like from the Elevation Center. This does not change your membership.
             </p>
 

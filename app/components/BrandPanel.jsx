@@ -1,24 +1,25 @@
 import { useNavigate } from "react-router";
 import PrimaryButton from "./PrimaryButton";
 
+// The two linked chain links from the Ambassadors logo. The light link is drawn again over the
+// lower half of the overlap so the links look interlocked, as they do in the logo.
 function Logo() {
   return(
     <svg
-      width="38"
-      height="38"
-      viewBox="0 0 40 40"
+      width="48"
+      height="26"
+      viewBox="0 0 44 24"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="40" height="40" rx="6" fill="#E8A200" />
-      <path
-        d="M10 28l10-16 10 16M15 28l5-8 5 8"
-        fill="none"
-        stroke="#0B2545"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <defs>
+        <clipPath id="logo-link-front">
+          <rect x="0" y="12" width="44" height="12" />
+        </clipPath>
+      </defs>
+      <rect x="18" y="3" width="23" height="18" rx="9" fill="none" stroke="#EBA672" strokeWidth="3.5" />
+      <rect x="3" y="3" width="23" height="18" rx="9" fill="none" stroke="#A8541F" strokeWidth="3.5" />
+      <rect x="18" y="3" width="23" height="18" rx="9" fill="none" stroke="#EBA672" strokeWidth="3.5" clipPath="url(#logo-link-front)" />
     </svg>
   );
 }
@@ -92,7 +93,7 @@ export default function BrandPanel({
   className=""
 }) {
   return (
-    <aside className={`flex flex-col bg-[#0B2545] px-6 py-6 text-[#FFFFFF] min-[901px]:px-13 min-[901px]:py-12 min-[901px]:max-w-153.5 ${className}`}>
+    <aside className={`flex flex-col bg-[#14213D] px-6 py-6 text-[#FFFFFF] min-[901px]:px-13 min-[901px]:py-12 min-[901px]:max-w-153.5 ${className}`}>
       <div className="flex items-center gap-3">
         <Logo/>
         <UniversityHeading/>

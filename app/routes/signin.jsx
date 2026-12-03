@@ -11,7 +11,7 @@ import { MENTOR_OPTIONS } from "../data/joinOptions";
 
 function WelcomeHeading() {
     return(
-        <h1 className="text-3xl font-normal text-[#0B2545] font-[Georgia] mb-1.5">
+        <h1 className="text-3xl font-normal text-[#14213D] font-[Georgia] mb-1.5">
             Welcome back
         </h1>
     );
@@ -19,7 +19,7 @@ function WelcomeHeading() {
 
 function SignInParagraph() {
     return(
-        <p className="text-[#5D6B82] mb-7">
+        <p className="text-[#5A6072] mb-7">
             Sign in to your Elevation Center account.
         </p>
     );
@@ -39,7 +39,7 @@ function FormInput({
         <div className="flex flex-col gap-1.5">
             <label 
                 htmlFor={name}
-                className="text-sm font-semibold text-[#162338]"
+                className="text-sm font-semibold text-[#1C2333]"
             >
                 {label}
             </label>
@@ -53,7 +53,7 @@ function FormInput({
                 placeholder={placeholder}
                 autoComplete={autoComplete}
                 required={required}
-                className="w-full rounded-lg border border-[#D9DFE9] bg-white px-4 py-3 text-[#16233B] outline-none transition-colors duration-200 focus:border-[#13386B] focus:ring-2 focus:ring-[#13386B]/20"
+                className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
             />
         </div>
     );
@@ -68,7 +68,7 @@ function EmailFormInput({
         <div className="flex flex-col gap-1.5">
             <label 
                 htmlFor="email"
-                className="text-sm font-semibold text-[#162338]"
+                className="text-sm font-semibold text-[#1C2333]"
             >
                 Email
             </label>
@@ -82,7 +82,7 @@ function EmailFormInput({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required={required}
-                className="w-full rounded-lg border border-[#D9DFE9] bg-white px-4 py-3 text-[#16233B] outline-none transition-colors duration-200 focus:border-[#13386B] focus:ring-2 focus:ring-[#13386B]/20"
+                className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
             />
         </div>
     );
@@ -97,7 +97,7 @@ function PasswordFormInput({
         <div className="flex flex-col gap-1.5">
             <label 
                 htmlFor="password"
-                className="text-sm font-semibold text-[#162338]"
+                className="text-sm font-semibold text-[#1C2333]"
             >
                 Password
             </label>
@@ -111,7 +111,7 @@ function PasswordFormInput({
                 placeholder="Enter your password"
                 autoComplete="current-password"
                 required={required}
-                className="w-full rounded-lg border border-[#D9DFE9] bg-white px-4 py-3 text-[#16233B] outline-none transition-colors duration-200 focus:border-[#13386B] focus:ring-2 focus:ring-[#13386B]/20"
+                className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
             />
         </div>
     );
@@ -119,12 +119,12 @@ function PasswordFormInput({
 
 function JoinElevation({ onJoin }) {
     return(
-        <p className="mt-5.5 text-center text-[#5D6B82] text-[13px]">
+        <p className="mt-5.5 text-center text-[#5A6072] text-[13px]">
             Not a member yet?{" "}
             <button
                 type="button"
                 onClick={onJoin}
-                className="cursor-pointer text-[#13386B] font-semibold decoration-solid hover:underline"
+                className="cursor-pointer text-[#2B3F66] font-semibold decoration-solid hover:underline"
             >
                 Join the Elevation Center
             </button>
@@ -192,15 +192,15 @@ function MembershipType({
             border-t-[3px] hover:cursor-pointer
             ${
                 selectedTitle === title? 
-                "border-[#0b2545] border-t-[#e8a200] bg-[#f8fafd]": 
-                "border-[#b9c3d3] border-t-[#b9c3d3]"
+                "border-[#14213D] border-t-[#B87333] bg-[#FCF9F4]": 
+                "border-[#C4BAAB] border-t-[#C4BAAB]"
             }
             ${className}`}
             onClick={()=>onClick(title)}
         >
-            <div className="text-[#0b2545] font-semibold text-[15px]">{title}</div>
-            <div className="text-[26px] leading-[1.2] font-normal font-[Georgia,serif] text-[#0b2545] my-2.5 mb-0.5">{fee}</div>
-            <div className="text-[12.5px] text-[#5d6b82]">{description}</div>
+            <div className="text-[#14213D] font-semibold text-[15px]">{title}</div>
+            <div className="text-[26px] leading-[1.2] font-normal font-[Georgia,serif] text-[#14213D] my-2.5 mb-0.5">{fee}</div>
+            <div className="text-[12.5px] text-[#5A6072]">{description}</div>
         </button>
     );
 }
@@ -231,10 +231,10 @@ function ChooseMembershipStep({ selectedTitle, onSelect }) {
 
     return(
         <div>
-            <h2 className="mb-1.5 text-[28px] leading-[1.2] font-normal font-[Georgia,'Times_New_Roman',serif] text-[#0b2545]">
+            <h2 className="mb-1.5 text-[28px] leading-[1.2] font-normal font-[Georgia,'Times_New_Roman',serif] text-[#14213D]">
                 Choose your membership
             </h2>
-            <p className="mb-12 text-[#5d6b82]">
+            <p className="mb-12 text-[#5A6072]">
                 Select the tier that fits you. Memberships run for 12 months from the date you join.
             </p>
             <div aria-label="Membership tier" className="flex gap-1.5">
@@ -269,7 +269,7 @@ function Stepper({
                     <li 
                         key={step}
                         className={`flex-1 text-[12px] font-semibold pt-2 border-t-3 border-solid 
-                        ${activeStep === step? "text-[#0B2545] border-[#e8a200]": "border-[#D9DFE9] text-[#5D6B82]"}`}
+                        ${activeStep === step? "text-[#14213D] border-[#B87333]": "border-[#E3DDD3] text-[#5A6072]"}`}
                     >
                         {step}
                     </li>
@@ -407,7 +407,7 @@ function Join() {
                     <button
                         onClick={() => goToStep(stepIndex - 1)}
                         disabled={submitting}
-                        className="border border-[#0b2545] bg-white text-[#0b2545] px-6.5 py-3 rounded-md cursor-pointer disabled:opacity-50"
+                        className="border border-[#14213D] bg-white text-[#14213D] px-6.5 py-3 rounded-md cursor-pointer disabled:opacity-50"
                     >
                         Back
                     </button>
@@ -415,7 +415,7 @@ function Join() {
                 <button
                     onClick={isLastStep ? handleSubmit : handleContinue}
                     disabled={submitting}
-                    className="bg-[#0b2545] text-white px-6.5 py-3 rounded-md cursor-pointer ml-auto disabled:opacity-50"
+                    className="bg-[#A8541F] hover:bg-[#8C4517] text-white px-6.5 py-3 rounded-md cursor-pointer ml-auto disabled:opacity-50"
                 >
                     {nextLabel}
                 </button>
@@ -438,7 +438,7 @@ export default function Authentication() {
                         console.log("sigin selected");
                         setSelectedTab("signin")
                     }}
-                    className= "flex-1 p-3.5 border-b-2 border-solid -m-px border-b-transparent aria-selected:border-b-[#E8A200]"
+                    className= "flex-1 p-3.5 border-b-2 border-solid -m-px border-b-transparent aria-selected:border-b-[#B87333]"
                 >
                     Sign in
                 </button>
@@ -449,7 +449,7 @@ export default function Authentication() {
                         console.log("join selected");
                         setSelectedTab("join")
                     }}
-                    className="flex-1 p-3.5 border-b-2 border-solid -m-px border-b-transparent aria-selected:border-b-[#E8A200]"
+                    className="flex-1 p-3.5 border-b-2 border-solid -m-px border-b-transparent aria-selected:border-b-[#B87333]"
                 >
                     Join
                 </button>

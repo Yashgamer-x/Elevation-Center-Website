@@ -54,7 +54,7 @@ export default function Toolkit() {
                         <PrimaryButton onClick={loadToolkit}>Try again</PrimaryButton>
                     </div>
                 ) : (
-                    <p className="text-sm text-[#5D6B82]">Loading the toolkit...</p>
+                    <p className="text-sm text-[#5A6072]">Loading the toolkit...</p>
                 )
             )}
 
@@ -68,33 +68,33 @@ function ToolkitPage({ toolkit, asAdmin }) {
 
     return(
         <>
-            <p role="note" className="mb-8 rounded-md border border-dashed border-[#c98a00] bg-[#fff4d6] px-4 py-3 text-sm text-[#7a4f00]">
+            <p role="note" className="mb-8 rounded-md border border-dashed border-[#C47A45] bg-[#FBEBDD] px-4 py-3 text-sm text-[#8A3F12]">
                 <strong>Preview for review.</strong> The slide downloads, the badge image, the partner list and the
                 program email are not ready yet.
                 {asAdmin && " You can see the toolkit because your account is an admin."}
             </p>
 
             <header className="mb-10">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5D6B82]">Members only</p>
-                <h1 className="mb-2 text-3xl font-normal font-[Georgia] text-[#0B2545] text-balance sm:text-4xl">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5A6072]">Members only</p>
+                <h1 className="mb-2 text-3xl font-normal font-[Georgia] text-[#14213D] text-balance sm:text-4xl">
                     {intro.title}
                 </h1>
-                <p className="font-[Georgia] text-lg text-[#E8A200]">{intro.tagline}</p>
-                <p className="mt-1 text-sm text-[#5D6B82]">{intro.affiliation}</p>
-                <p className="mt-5 max-w-2xl text-[#16233B]">{intro.welcome}</p>
+                <p className="font-[Georgia] text-lg text-[#A8541F]">{intro.tagline}</p>
+                <p className="mt-1 text-sm text-[#5A6072]">{intro.affiliation}</p>
+                <p className="mt-5 max-w-2xl text-[#1C2333]">{intro.welcome}</p>
             </header>
 
             <div className="grid gap-10 lg:grid-cols-[210px_minmax(0,1fr)]">
                 <nav aria-label="Toolkit sections" className="lg:sticky lg:top-6 lg:self-start">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5D6B82]">What is inside</p>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5A6072]">What is inside</p>
                     <ol className="flex flex-col gap-1 text-sm">
                         {sections.map((section) => (
                             <li key={section.id}>
                                 <a
                                     href={`#${section.id}`}
-                                    className="flex gap-2 rounded-md px-2 py-1.5 text-[#13386B] hover:bg-white hover:underline"
+                                    className="flex gap-2 rounded-md px-2 py-1.5 text-[#2B3F66] hover:bg-white hover:underline"
                                 >
-                                    <span className="w-4 shrink-0 text-[#E8A200]">{section.number ?? ""}</span>
+                                    <span className="w-4 shrink-0 text-[#A8541F]">{section.number ?? ""}</span>
                                     <span>{section.title}</span>
                                 </a>
                             </li>
@@ -117,11 +117,11 @@ function ToolkitPage({ toolkit, asAdmin }) {
 
 function ToolkitLocked({ reason }) {
     return(
-        <div className="mx-auto max-w-xl rounded-lg border border-[#D9DFE9] border-t-[3px] border-t-[#0B2545] bg-white px-6 py-8 text-center">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5D6B82]">Members only</p>
-            <h1 className="mb-2 text-2xl font-normal font-[Georgia] text-[#0B2545]">Ambassador Toolkit</h1>
-            <p className="mb-5 text-sm text-[#5D6B82]">{reason}</p>
-            <Link to="/dashboard" className="text-sm font-semibold text-[#13386B] hover:underline">
+        <div className="mx-auto max-w-xl rounded-lg border border-[#E3DDD3] border-t-[3px] border-t-[#14213D] bg-white px-6 py-8 text-center">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#5A6072]">Members only</p>
+            <h1 className="mb-2 text-2xl font-normal font-[Georgia] text-[#14213D]">Ambassador Toolkit</h1>
+            <p className="mb-5 text-sm text-[#5A6072]">{reason}</p>
+            <Link to="/dashboard" className="text-sm font-semibold text-[#2B3F66] hover:underline">
                 Back to your dashboard
             </Link>
         </div>

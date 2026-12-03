@@ -7,7 +7,7 @@ const QUICK_FILTERS = [
     { status: "PENDING_PAYMENT", label: "Waiting for payment" },
 ];
 
-const selectClass ="rounded-lg border border-[#D9DFE9] bg-white px-3 py-2.5 text-sm text-[#16233B] outline-none focus:border-[#13386B] focus:ring-2 focus:ring-[#13386B]/20";
+const selectClass ="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2.5 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20";
 
 // The filters above the member list. onChange receives only what changed, for example { status: "ACTIVE" };
 // an empty string clears that filter.
@@ -22,7 +22,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
         <div className="mb-5 flex flex-col gap-3">
             <div className="flex flex-wrap items-end gap-3">
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor="statusFilter" className="text-xs font-semibold text-[#162338]">Status</label>
+                    <label htmlFor="statusFilter" className="text-xs font-semibold text-[#1C2333]">Status</label>
                     <select
                         id="statusFilter"
                         value={status}
@@ -37,7 +37,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <label htmlFor="tierFilter" className="text-xs font-semibold text-[#162338]">Tier</label>
+                    <label htmlFor="tierFilter" className="text-xs font-semibold text-[#1C2333]">Tier</label>
                     <select
                         id="tierFilter"
                         value={tier}
@@ -59,7 +59,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                     className="flex min-w-0 flex-1 items-end gap-2"
                 >
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                        <label htmlFor="memberSearch" className="text-xs font-semibold text-[#162338]">Name or email</label>
+                        <label htmlFor="memberSearch" className="text-xs font-semibold text-[#1C2333]">Name or email</label>
                         <input
                             id="memberSearch"
                             type="search"
@@ -71,7 +71,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                     </div>
                     <button
                         type="submit"
-                        className="cursor-pointer rounded-lg bg-[#0B2545] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#133868]"
+                        className="cursor-pointer rounded-lg bg-[#A8541F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8C4517]"
                     >
                         Search
                     </button>
@@ -89,8 +89,8 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                             aria-pressed={pressed}
                             className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-semibold
                                 ${pressed
-                                    ? "border-[#0B2545] bg-[#0B2545] text-white"
-                                    : "border-[#D9DFE9] bg-white text-[#0B2545] hover:border-[#0B2545]"}`}
+                                    ? "border-[#14213D] bg-[#14213D] text-white"
+                                    : "border-[#E3DDD3] bg-white text-[#14213D] hover:border-[#14213D]"}`}
                         >
                             {quick.label}
                         </button>
@@ -100,7 +100,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                     <button
                         type="button"
                         onClick={() => onChange({ status: "", tier: "", search: "" })}
-                        className="cursor-pointer text-[13px] font-semibold text-[#13386B] hover:underline"
+                        className="cursor-pointer text-[13px] font-semibold text-[#2B3F66] hover:underline"
                     >
                         Clear filters
                     </button>

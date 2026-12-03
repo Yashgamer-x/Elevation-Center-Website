@@ -11,9 +11,9 @@ const actionClass = "cursor-pointer rounded-md bg-[#17703f] px-3 py-1.5 text-xs 
 // Ambassadors waiting for payment a Mark paid button. busyId is the member an action is running for.
 export default function MembersTable({ members, onApprove, onMarkPaid, busyId }) {
     return(
-        <div className="overflow-x-auto rounded-lg border border-[#D9DFE9] bg-white">
+        <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
             <table className="w-full min-w-[820px] text-left text-sm">
-                <thead className="bg-[#F5F7FA] text-[11px] uppercase tracking-[0.08em] text-[#5D6B82]">
+                <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
                         <th className="px-4 py-3 font-semibold">Name</th>
                         <th className="px-4 py-3 font-semibold">Email</th>
@@ -24,10 +24,10 @@ export default function MembersTable({ members, onApprove, onMarkPaid, busyId })
                         <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
                     </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D9DFE9] text-[#16233B]">
+                <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
                     {members.length === 0 && (
                         <tr>
-                            <td colSpan={7} className="px-4 py-8 text-center text-[#5D6B82]">
+                            <td colSpan={7} className="px-4 py-8 text-center text-[#5A6072]">
                                 No members match these filters.
                             </td>
                         </tr>
@@ -37,12 +37,12 @@ export default function MembersTable({ members, onApprove, onMarkPaid, busyId })
                             <td className="px-4 py-3">
                                 <Link
                                     to={`/admin/members/${member.userId}`}
-                                    className="font-semibold text-[#13386B] hover:underline"
+                                    className="font-semibold text-[#2B3F66] hover:underline"
                                 >
                                     {fullName(member)}
                                 </Link>
                                 {member.role === "ADMIN" && (
-                                    <span className="ml-2 rounded bg-[#0B2545] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                                         Admin
                                     </span>
                                 )}

@@ -17,10 +17,10 @@ const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "")
 // The highlighted box for the one thing an admin can do next with this membership.
 function ActionPanel({ title, text, label, busyLabel, onClick, busy }) {
     return(
-        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D9DFE9] border-l-[3px] border-l-[#E8A200] bg-white px-5 py-4">
+        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E3DDD3] border-l-[3px] border-l-[#B87333] bg-white px-5 py-4">
             <div className="max-w-xl">
-                <h2 className="text-[15px] font-semibold text-[#0B2545]">{title}</h2>
-                <p className="text-sm text-[#5D6B82]">{text}</p>
+                <h2 className="text-[15px] font-semibold text-[#14213D]">{title}</h2>
+                <p className="text-sm text-[#5A6072]">{text}</p>
             </div>
             <button
                 type="button"
@@ -95,7 +95,7 @@ export default function Member() {
 
             {user && admin && (
                 <>
-                    <Link to="/admin/members" className="mb-4 inline-flex items-center gap-1 text-sm text-[#13386B] hover:underline">
+                    <Link to="/admin/members" className="mb-4 inline-flex items-center gap-1 text-sm text-[#2B3F66] hover:underline">
                         <Icon name="arrow_back" size={16}/>
                         Back to members
                     </Link>
@@ -106,10 +106,10 @@ export default function Member() {
 
                     {member && (
                         <>
-                            <h1 className="mb-1 text-3xl font-normal font-[Georgia] text-[#0B2545]">
+                            <h1 className="mb-1 text-3xl font-normal font-[Georgia] text-[#14213D]">
                                 {fullName(member)}
                             </h1>
-                            <p className="mb-6 break-all text-[#5D6B82]">{member.email}</p>
+                            <p className="mb-6 break-all text-[#5A6072]">{member.email}</p>
 
                             {isAwaitingApproval(current) && (
                                 <ActionPanel
@@ -134,10 +134,10 @@ export default function Member() {
                             )}
 
                             {isPaidAmbassador(current) && (
-                                <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D9DFE9] bg-white px-5 py-4">
+                                <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E3DDD3] bg-white px-5 py-4">
                                     <div>
-                                        <h2 className="text-[15px] font-semibold text-[#0B2545]">Dues paid</h2>
-                                        <p className="text-sm text-[#5D6B82]">
+                                        <h2 className="text-[15px] font-semibold text-[#14213D]">Dues paid</h2>
+                                        <p className="text-sm text-[#5A6072]">
                                             Marked paid on {formatDate(current.paidAt)}.
                                             {confirmingUnpaid && " Marking unpaid takes the membership back to waiting for payment and closes the toolkit for this member."}
                                         </p>
@@ -156,7 +156,7 @@ export default function Member() {
                                                 type="button"
                                                 onClick={() => setConfirmingUnpaid(false)}
                                                 disabled={busy}
-                                                className="cursor-pointer rounded-lg border border-[#0B2545] bg-white px-4 py-2 text-sm font-semibold text-[#0B2545] disabled:opacity-50"
+                                                className="cursor-pointer rounded-lg border border-[#14213D] bg-white px-4 py-2 text-sm font-semibold text-[#14213D] disabled:opacity-50"
                                             >
                                                 Cancel
                                             </button>
@@ -174,7 +174,7 @@ export default function Member() {
                             )}
 
                             {notice && (
-                                <p role="status" className="mb-6 rounded-md border border-[#D9DFE9] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
+                                <p role="status" className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
                                     {notice}
                                 </p>
                             )}
@@ -206,10 +206,10 @@ export default function Member() {
 
                             {member.memberships.length > 0 && (
                                 <section className="mt-8">
-                                    <h2 className="mb-3 text-[15px] font-semibold text-[#0B2545]">Membership history</h2>
-                                    <div className="overflow-x-auto rounded-lg border border-[#D9DFE9] bg-white">
+                                    <h2 className="mb-3 text-[15px] font-semibold text-[#14213D]">Membership history</h2>
+                                    <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
                                         <table className="w-full min-w-[640px] text-left text-sm">
-                                            <thead className="bg-[#F5F7FA] text-[11px] uppercase tracking-[0.08em] text-[#5D6B82]">
+                                            <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                                                 <tr>
                                                     <th className="px-4 py-3 font-semibold">Tier</th>
                                                     <th className="px-4 py-3 font-semibold">Status</th>
@@ -219,7 +219,7 @@ export default function Member() {
                                                     <th className="px-4 py-3 font-semibold">Created</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-[#D9DFE9] text-[#16233B]">
+                                            <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
                                                 {member.memberships.map((membership) => (
                                                     <tr key={membership.id}>
                                                         <td className="px-4 py-3">{tierLabel(membership.tier)}</td>

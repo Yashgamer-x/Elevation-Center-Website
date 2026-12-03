@@ -19,7 +19,7 @@ export default function DashboardLayout({ user, error, onRetry, children }) {
     if (!user && !error) return null;
 
     return(
-        <div className="min-h-screen bg-[#F5F7FA]">
+        <div className="min-h-screen bg-[#F7F3EC]">
             <DashboardHeader user={user} onSignOut={handleSignOut} signingOut={signingOut}/>
 
             <main className="mx-auto max-w-5xl px-6 py-10">

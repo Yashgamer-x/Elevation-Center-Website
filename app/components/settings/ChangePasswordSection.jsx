@@ -50,9 +50,9 @@ export default function ChangePasswordSection() {
     }
 
     return(
-        <section className="rounded-lg border border-t-[3px] border-[#D9DFE9] border-t-[#E8A200] bg-white px-5 py-4.5">
-            <h2 className="mb-1.5 text-[15px] font-semibold text-[#0B2545]">Change password</h2>
-            <p className="mb-4 max-w-xl text-sm text-[#5D6B82]">
+        <section className="rounded-lg border border-t-[3px] border-[#E3DDD3] border-t-[#B87333] bg-white px-5 py-4.5">
+            <h2 className="mb-1.5 text-[15px] font-semibold text-[#14213D]">Change password</h2>
+            <p className="mb-4 max-w-xl text-sm text-[#5A6072]">
                 You stay signed in here. Other devices will have to sign in again once their session runs out,
                 within 24 hours.
             </p>
@@ -75,7 +75,7 @@ export default function ChangePasswordSection() {
                         onChange={onInputChange}
                         autoComplete="new-password"
                     />
-                    <p className="text-[12.5px] text-[#5D6B82]">
+                    <p className="text-[12.5px] text-[#5A6072]">
                         8 to 72 characters, with an uppercase letter, a lowercase letter, a number, and one of _ @ $ ! % * ? & -
                     </p>
                 </div>

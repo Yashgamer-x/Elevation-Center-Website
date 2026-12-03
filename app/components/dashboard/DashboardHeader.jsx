@@ -4,7 +4,7 @@ import { isAdmin } from "../../utils/userDisplay";
 
 export default function DashboardHeader({ user, onSignOut, signingOut = false }) {
     return(
-        <header className="flex items-center justify-between gap-4 bg-[#0B2545] px-6 py-4 text-white">
+        <header className="flex items-center justify-between gap-4 bg-[#14213D] px-6 py-4 text-white">
             <Link to="/dashboard" className="flex flex-col gap-1 no-underline">
                 <span className="font-serif text-[15px] font-semibold leading-tight text-white">
                     The Elevation Center

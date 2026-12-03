@@ -50,7 +50,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
             >
                 <span
                     aria-hidden="true"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E8A200] text-xs font-bold text-[#0B2545]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EBA672] text-xs font-bold text-[#14213D]"
                 >
                     {initials(user)}
                 </span>
@@ -59,16 +59,16 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
             </button>
 
             {open && (
-                <div className="absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#D9DFE9] bg-white text-[#16233B] shadow-lg">
-                    <div className="border-b border-[#D9DFE9] px-4 py-3">
+                <div className="absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#E3DDD3] bg-white text-[#1C2333] shadow-lg">
+                    <div className="border-b border-[#E3DDD3] px-4 py-3">
                         {name && <p className="text-sm font-semibold">{name}</p>}
-                        <p className="break-all text-[13px] text-[#5D6B82]">{user.email}</p>
+                        <p className="break-all text-[13px] text-[#5A6072]">{user.email}</p>
                     </div>
                     {isAdmin(user) && (
                         <Link
                             to="/admin/members"
                             onClick={() => setOpen(false)}
-                            className="block px-4 py-2.5 text-sm hover:bg-[#F5F7FA]"
+                            className="block px-4 py-2.5 text-sm hover:bg-[#F7F3EC]"
                         >
                             Members
                         </Link>
@@ -76,7 +76,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                     <Link
                         to="/settings"
                         onClick={() => setOpen(false)}
-                        className="block px-4 py-2.5 text-sm hover:bg-[#F5F7FA]"
+                        className="block px-4 py-2.5 text-sm hover:bg-[#F7F3EC]"
                     >
                         Settings
                     </Link>
@@ -84,7 +84,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                         type="button"
                         onClick={onSignOut}
                         disabled={signingOut}
-                        className="block w-full cursor-pointer border-t border-[#D9DFE9] px-4 py-2.5 text-left text-sm hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="block w-full cursor-pointer border-t border-[#E3DDD3] px-4 py-2.5 text-left text-sm hover:bg-[#F7F3EC] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {signingOut ? "Signing out..." : "Sign out"}
                     </button>
