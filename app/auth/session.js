@@ -117,6 +117,11 @@ async function getValidAccessToken() {
     return tokens.accessToken;
 }
 
+// Whether this browser holds a session, without asking the server. Only for choosing what to show.
+export function hasSession() {
+    return Boolean(getTokens()?.refreshToken);
+}
+
 // Throws unless the user is signed in. Used to protect pages.
 export async function ensureSignedIn() {
     await getValidAccessToken();

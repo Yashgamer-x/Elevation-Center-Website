@@ -8,6 +8,11 @@ import {
 } from "react-router";
 import "./app.css";
 
+// React Router keeps the scroll position of every full page load under the key "default", so an earlier visit in
+// the same tab would win over the section a link such as /#signin points to. These loads get a key per address.
+const scrollKey = (location) =>
+  location.key === "default" ? location.pathname + location.hash : location.key;
+
 export function Layout({ children }) {
   return (
     <html lang="en">
@@ -19,7 +24,7 @@ export function Layout({ children }) {
       </head>
       <body>
         {children}
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>
