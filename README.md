@@ -29,6 +29,14 @@ Copy `.env.example` to `.env` (local) or `.env.production` (read by `npm run bui
 - The value is written into the JavaScript at build time, so build again after changing it.
 - Anyone can read it in the browser, so never put a secret in a `VITE_` variable.
 
+## Tests
+
+    npm test                  # once
+    npm run test:watch        # again on every change
+
+The tests in `tests/` render the real pages against a fake API (`tests/helpers.jsx`), so they need no server and never
+read a `.env` file.
+
 ## Deploy
 
     npm run build             # with VITE_API_URL set
