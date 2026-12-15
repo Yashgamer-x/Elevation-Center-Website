@@ -6,7 +6,7 @@ import OptionsStep from "../join/OptionsStep";
 import { MEMBER_TYPES, MENTOR_OPTIONS } from "../../data/joinOptions";
 import { saveProfile, startMembership } from "../../auth/memberData";
 import { tierLabel } from "../../utils/memberDisplay";
-import validateJoinStep from "../../utils/validateJoinStep";
+import { validateConsent } from "../../utils/validateJoinStep";
 
 const TIERS = [
     { title: "Ambassador", description: "12-month membership" },
@@ -73,7 +73,7 @@ export default function FinishMembership({ user, membership, profile, onSaved })
         if (!organization) return "Please enter your school, employer or organization.";
         if (organization.length > 150) return "Organization must be 150 characters or fewer.";
         if (!isStudent && !formData.memberType) return "Please select what type of member you are.";
-        return validateJoinStep("Options", formData);
+        return validateConsent(formData);
     }
 
     async function handleSubmit(event) {
