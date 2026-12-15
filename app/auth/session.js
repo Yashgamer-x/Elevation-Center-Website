@@ -69,6 +69,12 @@ export function getSessionTimes() {
     };
 }
 
+// Whether the access token belongs to an admin. Only for choosing what to load; the server checks the role itself.
+export function isAdminSession() {
+    const accessToken = getTokens()?.accessToken;
+    return Boolean(accessToken && readTokenClaims(accessToken)?.roles?.includes("ROLE_ADMIN"));
+}
+
 export async function signOut() {
     try {
         await authRequest("/api/v1/auth/logout", { method: "POST" });

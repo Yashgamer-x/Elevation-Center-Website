@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { fetchMembership, fetchProfile } from "./memberData";
-import { ensureSignedIn, fetchCurrentUser, getSessionTimes } from "./session";
+import { ensureSignedIn, fetchCurrentUser, getSessionTimes, isAdminSession } from "./session";
 
 // Loads the signed in user for a page that needs one, with their membership and member profile
 // (each is null until it has been saved). If the access token has expired, ensureSignedIn() gets a new
@@ -18,10 +18,12 @@ export default function useCurrentUser() {
         setError("");
         try {
             await ensureSignedIn();
+            // Admins have no membership or profile, so asking for them would only get 404s.
+            const admin = isAdminSession();
             const [currentUser, currentMembership, currentProfile] = await Promise.all([
                 fetchCurrentUser(),
-                fetchMembership(),
-                fetchProfile(),
+                admin ? null : fetchMembership(),
+                admin ? null : fetchProfile(),
             ]);
             setUser(currentUser);
             setMembership(currentMembership);
