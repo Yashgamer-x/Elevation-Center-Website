@@ -51,6 +51,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 |---|---|---|
 | `/` | Public home page. Its last section is where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
+| `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Approved students, paid Ambassadors, admins |
@@ -83,4 +84,3 @@ flow diagrams).
 - Priority-line form for Ambassador Plus.
 - Event pages and registration.
 - Student school-email verification link (admin approval stands in for it).
-- Forgot password.

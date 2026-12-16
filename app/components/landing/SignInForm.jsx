@@ -2,11 +2,15 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { signIn } from "../../auth/session";
 import Field from "./Field";
+import ForgotPasswordForm from "./ForgotPasswordForm";
 
 export default function SignInForm({ onJoin }) {
     const navigate = useNavigate();
     // The page a link wanted to open after signing in, such as the toolkit.
-    const next = useLocation().state?.next ?? "/dashboard";
+    const { state } = useLocation();
+    const next = state?.next ?? "/dashboard";
+    // The reset-password page links here for a new link.
+    const [forgot, setForgot] = useState(Boolean(state?.forgot));
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -25,6 +29,8 @@ export default function SignInForm({ onJoin }) {
             setLoading(false);
         }
     }
+
+    if (forgot) return <ForgotPasswordForm initialEmail={email} onBack={() => setForgot(false)}/>;
 
     return(
         <form onSubmit={handleSubmit}>
@@ -54,6 +60,9 @@ export default function SignInForm({ onJoin }) {
                     {loading ? "Signing in..." : "Sign in"}
                 </button>
             </div>
+            <p className="swap">
+                <button type="button" onClick={() => setForgot(true)}>Forgot your password?</button>
+            </p>
             <p className="swap">
                 Not a member yet? <button type="button" onClick={onJoin}>Become an Ambassador</button>
             </p>

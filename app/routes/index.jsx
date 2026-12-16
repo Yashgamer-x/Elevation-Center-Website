@@ -4,6 +4,7 @@ import { hasSession } from "../auth/session";
 import AccountSection from "../components/landing/AccountSection";
 import BadgeSection from "../components/landing/BadgeSection";
 import { ChainBand } from "../components/landing/BrandMarks";
+import { fontLinks } from "../components/landing/fonts";
 import EventsSection from "../components/landing/EventsSection";
 import HeroSection from "../components/landing/HeroSection";
 import HowItWorksSection from "../components/landing/HowItWorksSection";
@@ -15,14 +16,7 @@ import "../components/landing/landing.css";
 
 export const meta = () => [{ title: "Connecticut Manufacturing Ambassadors" }];
 
-export const links = () => [
-    { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-    {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap",
-    },
-];
+export const links = () => fontLinks;
 
 // The public home page, with joining and signing in at the bottom (#join and #signin).
 export default function Home() {

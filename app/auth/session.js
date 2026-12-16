@@ -1,4 +1,4 @@
-import { login, refreshToken, register } from "../api/authApi";
+import * as authApi from "../api/authApi";
 import { ApiError, request } from "../api/request";
 import {
     clearTokens,
@@ -9,12 +9,12 @@ import {
 } from "./tokenStorage";
 
 export async function signIn(email, password) {
-    const tokens = await login(email.trim(), password);
+    const tokens = await authApi.login(email.trim(), password);
     saveTokens(tokens);
 }
 
 export async function signUp({ firstName, lastName, email, password }) {
-    await register({
+    await authApi.register({
         firstName: firstName.trim(),
         lastName: lastName.trim(),
         email: email.trim(),
@@ -56,6 +56,13 @@ export async function changePassword(currentPassword, newPassword) {
         body: { currentPassword, newPassword },
     });
     saveTokens({ ...getTokens(), ...tokens });
+}
+
+// Sets a new password with the token from the reset email. A link that no longer works is a 400.
+// The server ends every session of the account, so one left in this browser is forgotten too.
+export async function resetPassword(token, newPassword) {
+    await authApi.resetPassword(token, newPassword);
+    clearTokens();
 }
 
 // When the current access token was issued and when it runs out, read from the token.
@@ -103,7 +110,7 @@ async function refresh() {
     if (!current?.refreshToken) throw new ApiError("Please sign in again.", 401);
 
     try {
-        const tokens = await refreshToken(current.refreshToken);
+        const tokens = await authApi.refreshToken(current.refreshToken);
         saveTokens({ ...current, ...tokens });
         return tokens.accessToken;
     } catch (error) {
