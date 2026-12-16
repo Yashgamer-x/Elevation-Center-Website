@@ -49,7 +49,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Public home page. Its last section is where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`) | Everyone |
+| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact form (`/#contact`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
@@ -69,6 +69,8 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - `app/components/landing/`: the home page, one component per section. `AccountSection.jsx` holds the join and sign-in
   forms. Its styles are in `landing.css`, all nested under `.landing` so they never reach the signed-in pages. It has
   its own palette and loads its fonts from Google Fonts.
+- `ContactSection.jsx` (same folder): the contact form. The API emails each message to the team (`CONTACT_TO` in the
+  API's settings) and stores nothing. "Message sent" means the mail server accepted the email.
 - `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.

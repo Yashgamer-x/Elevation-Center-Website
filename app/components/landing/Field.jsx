@@ -1,8 +1,9 @@
 import { useState } from "react";
 
-// One labelled input of the account forms, with its hint and error. Give options to get a dropdown.
+// One labelled input of the account forms, with its hint and error. Give options to get a dropdown, or multiline for a
+// text area.
 // Password fields get a Show button.
-export default function Field({ label, name, type = "text", value, onChange, error, hint, options, ...inputProps }) {
+export default function Field({ label, name, type = "text", value, onChange, error, hint, options, multiline, ...inputProps }) {
     const [shown, setShown] = useState(false);
     const isPassword = type === "password";
     const errorId = `${name}-error`;
@@ -26,6 +27,8 @@ export default function Field({ label, name, type = "text", value, onChange, err
                 {options.map((option) => <option key={option} value={option}>{option}</option>)}
             </select>
         );
+    } else if (multiline) {
+        control = <textarea {...shared}/>;
     } else if (isPassword) {
         control = (
             <div className="pw">
