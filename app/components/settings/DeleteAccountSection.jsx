@@ -37,7 +37,7 @@ export default function DeleteAccountSection({ email }) {
         } catch (apiError) {
             // 401: the session ended on its own, so there is nothing left to delete here.
             if (apiError.status === 401) {
-                navigate("/", { replace: true });
+                navigate("/#signin", { replace: true });
                 return;
             }
             // 403: wrong password. The session is still valid, so the form stays open.
