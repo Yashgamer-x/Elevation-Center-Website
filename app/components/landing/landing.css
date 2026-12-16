@@ -37,7 +37,7 @@ html:has(.landing){scroll-behavior:smooth}
   .brand .vr{width:2px;height:30px;background:var(--copper)}
   .brand small{display:block;font:500 12px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-top:5px}
   nav{display:flex;align-items:center;gap:26px}
-  nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px}
+  nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
   nav a:hover{color:var(--white)}
   .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:6px;font:700 15px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
   .btn.cu{background:var(--copper);color:var(--white)}
@@ -46,7 +46,7 @@ html:has(.landing){scroll-behavior:smooth}
   .btn.gh:hover{border-color:var(--cream)}
   .btn.ol{border-color:var(--navy);color:var(--navy);background:var(--white)}
   nav .btn{height:40px;padding:0 18px;color:var(--white)}
-  @media (max-width:860px){nav a:not(.btn){display:none}}
+  @media (max-width:1080px){nav a:not(.btn){display:none}}
 
   /* hero */
   .hero{padding:64px 0 36px;overflow:hidden}
@@ -135,7 +135,9 @@ html:has(.landing){scroll-behavior:smooth}
   .f label.l{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
   .f input,.f select{width:100%;height:46px;padding:0 12px;border:1px solid #c3bcae;border-radius:6px;background:var(--white);color:var(--ink);font:inherit}
   .f input:focus,.f select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(155,90,46,.22)}
-  .f.bad input,.f.bad select{border-color:var(--err)}
+  .f textarea{display:block;width:100%;min-height:140px;padding:10px 12px;border:1px solid #c3bcae;border-radius:6px;background:var(--white);color:var(--ink);font:inherit;resize:vertical}
+  .f textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(155,90,46,.22)}
+  .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
   .msg{display:none;color:var(--err);font-size:13.5px;margin-top:5px}
   .f.bad .msg,.msg.show{display:block}
   .hint{font-size:13.5px;color:var(--muted);margin-top:5px}
@@ -238,7 +240,7 @@ html:has(.landing){scroll-behavior:smooth}
   .notice{background:#e7f1ea;border-bottom:1px solid var(--line);padding:14px 0;font-size:15.5px}
   .notice p{margin:0}
   /* Sign in has to stay reachable on a phone, where the design hides the other links */
-  @media (max-width:860px){nav a.keep{display:inline}nav{gap:16px}}
+  @media (max-width:1080px){nav a.keep{display:inline}nav{gap:16px}}
   @media (max-width:480px){.bar .brand > svg,.bar .brand .vr{display:none}}
   /* The badge section is wider than a phone in the design; let it shrink instead of scrolling the page sideways */
   @media (max-width:860px){.earn .col{grid-template-columns:minmax(0,1fr)}}
