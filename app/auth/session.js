@@ -69,6 +69,12 @@ export function getSessionTimes() {
     };
 }
 
+// Whether the access token belongs to an admin. Only for choosing what to load; the server checks the role itself.
+export function isAdminSession() {
+    const accessToken = getTokens()?.accessToken;
+    return Boolean(accessToken && readTokenClaims(accessToken)?.roles?.includes("ROLE_ADMIN"));
+}
+
 export async function signOut() {
     try {
         await authRequest("/api/v1/auth/logout", { method: "POST" });
@@ -115,6 +121,11 @@ async function getValidAccessToken() {
 
     if (isTokenExpired(tokens.accessToken)) return refreshSession();
     return tokens.accessToken;
+}
+
+// Whether this browser holds a session, without asking the server. Only for choosing what to show.
+export function hasSession() {
+    return Boolean(getTokens()?.refreshToken);
 }
 
 // Throws unless the user is signed in. Used to protect pages.

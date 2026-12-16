@@ -1,6 +1,6 @@
 # The Elevation Center: member website
 
-The website for Connecticut Manufacturing Ambassadors: joining, signing in, the member dashboard, settings, the
+The website for Connecticut Manufacturing Ambassadors: the public home page, joining, signing in, the member dashboard, settings, the
 Ambassador Toolkit and the admin Members screen. Built with React Router (server-side rendering), Vite and
 Tailwind CSS.
 
@@ -29,6 +29,14 @@ Copy `.env.example` to `.env` (local) or `.env.production` (read by `npm run bui
 - The value is written into the JavaScript at build time, so build again after changing it.
 - Anyone can read it in the browser, so never put a secret in a `VITE_` variable.
 
+## Tests
+
+    npm test                  # once
+    npm run test:watch        # again on every change
+
+The tests in `tests/` render the real pages against a fake API (`tests/helpers.jsx`), so they need no server and never
+read a `.env` file.
+
 ## Deploy
 
     npm run build             # with VITE_API_URL set
@@ -41,8 +49,8 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Sign in and join (four steps: tier, details, options and permissions, confirm) | Everyone |
-| `/signin` | The same sign in and join form | Everyone |
+| `/` | Public home page. Its last section is where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`) | Everyone |
+| `/signin` | Redirects to `/#signin` | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Approved students, paid Ambassadors, admins |
@@ -58,8 +66,11 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - `app/auth/`: sign in, sign up and the calls for membership, profile, toolkit and admin. The access and refresh
   tokens are kept in the browser's `localStorage`. When a call gets a 401, the site refreshes the access token
   once and retries.
+- `app/components/landing/`: the home page, one component per section. `AccountSection.jsx` holds the join and sign-in
+  forms. Its styles are in `landing.css`, all nested under `.landing` so they never reach the signed-in pages. It has
+  its own palette and loads its fonts from Google Fonts.
 - `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
-- Colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
+- The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
 
 The API's endpoints are documented in `docs/development/` of the `ElevationCenter` project (OpenAPI files and draw.io
@@ -67,7 +78,7 @@ flow diagrams).
 
 ## Still to do
 
-- Public pages: about, membership and prices, events, newsletter sign-up.
+- Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - Ambassador page listing members who agreed to be listed.
 - Priority-line form for Ambassador Plus.
 - Event pages and registration.

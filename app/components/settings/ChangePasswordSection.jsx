@@ -39,7 +39,7 @@ export default function ChangePasswordSection() {
         } catch (apiError) {
             // 401: the session ended on its own (refreshing it already failed).
             if (apiError.status === 401) {
-                navigate("/", { replace: true });
+                navigate("/#signin", { replace: true });
                 return;
             }
             // 403: wrong current password. The session is still fine, so the form stays.

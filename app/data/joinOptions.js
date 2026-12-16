@@ -1,3 +1,9 @@
+export const TIERS = [
+    { name: "Student", price: "Free", note: "School email required" },
+    { name: "Ambassador", price: "$50", note: "12-month membership" },
+    { name: "Ambassador Plus", price: "$75", note: "12-month membership" },
+];
+
 export const MEMBER_TYPES = [
     "Manufacturing employee",
     "Educator",
