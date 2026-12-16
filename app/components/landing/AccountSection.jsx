@@ -94,9 +94,10 @@ export default function AccountSection({ signedIn, onSessionChange }) {
                     ))}
                 </div>
                 <div role="tabpanel" id="account-panel" aria-labelledby={`tab-${tab}`}>
+                    {/* The key starts the sign-in form over when a link leads here, since the link decides what it shows. */}
                     {tab === "join"
                         ? <JoinForm onJoined={handleJoined}/>
-                        : <SignInForm onJoin={() => setTab("join")}/>}
+                        : <SignInForm key={location.key} onJoin={() => setTab("join")}/>}
                 </div>
             </>
         );

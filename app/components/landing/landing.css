@@ -230,10 +230,14 @@ html:has(.landing){scroll-behavior:smooth}
   .tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--copper)}
   .alert{margin:16px 0 0;color:var(--err);font-size:15px}
   .swap{margin:22px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+  .swap+.swap{margin-top:8px}
   .swap button{padding:0;border:0;background:none;color:var(--copper);font:inherit;font-weight:700;cursor:pointer}
   .swap button:hover{text-decoration:underline}
   .btn:disabled{opacity:.55;cursor:not-allowed}
   .btn.full{width:100%}
+  &.single{min-height:100vh;background:var(--cream)}
+  &.single main{padding-top:64px;padding-bottom:64px}
+  &.single .card{max-width:520px;margin:0 auto}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .notice{background:#e7f1ea;border-bottom:1px solid var(--line);padding:14px 0;font-size:15.5px}
   .notice p{margin:0}
