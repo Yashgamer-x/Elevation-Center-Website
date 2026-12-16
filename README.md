@@ -75,6 +75,21 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
 
+## Contact form
+
+Visitors write to the program team from `/#contact`, without an account. The API emails the message through Amazon SES.
+
+- "Message sent" means the mail server accepted the email, so the form is also the quickest way to check that SES works.
+- "Your message could not be sent" means it failed. The reason is in the API's log, and the typed text stays in the form.
+- The API sends at most 30 messages an hour, for all visitors together.
+- `app/utils/validateContact.js` has the same field limits as the API. Change them in both places.
+
+The mail settings (`MAIL_...` and `CONTACT_TO`) belong in the API's `.env`, not here. They are explained in
+`docs/development/contact_form.md` of the `ElevationCenter` project, and the steps are drawn in `contact_flows.drawio`
+next to it.
+
+## API documentation
+
 The API's endpoints are documented in `docs/development/` of the `ElevationCenter` project (OpenAPI files and draw.io
 flow diagrams).
 
