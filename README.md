@@ -49,7 +49,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact form (`/#contact`) | Everyone |
+| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
@@ -69,24 +69,14 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - `app/components/landing/`: the home page, one component per section. `AccountSection.jsx` holds the join and sign-in
   forms. Its styles are in `landing.css`, all nested under `.landing` so they never reach the signed-in pages. It has
   its own palette and loads its fonts from Google Fonts.
-- `ContactSection.jsx` (same folder): the contact form. The API emails each message to the team (`CONTACT_TO` in the
-  API's settings) and stores nothing. "Message sent" means the mail server accepted the email.
 - `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
 
-## Contact form
+## Contact
 
-Visitors write to the program team from `/#contact`, without an account. The API emails the message through Amazon SES.
-
-- "Message sent" means the mail server accepted the email, so the form is also the quickest way to check that SES works.
-- "Your message could not be sent" means it failed. The reason is in the API's log, and the typed text stays in the form.
-- The API sends at most 30 messages an hour, for all visitors together.
-- `app/utils/validateContact.js` has the same field limits as the API. Change them in both places.
-
-The mail settings (`MAIL_...` and `CONTACT_TO`) belong in the API's `.env`, not here. They are explained in
-`docs/development/contact_form.md` of the `ElevationCenter` project, and the steps are drawn in `contact_flows.drawio`
-next to it.
+The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
+link. It is set once, in `CONTACT_EMAIL` in `ContactSection.jsx`.
 
 ## API documentation
 
