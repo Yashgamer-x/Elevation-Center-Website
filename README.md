@@ -49,7 +49,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Public home page. Its last section is where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`) | Everyone |
+| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
@@ -72,6 +72,13 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
+
+## Contact
+
+The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
+link. It is set once, in `CONTACT_EMAIL` in `ContactSection.jsx`.
+
+## API documentation
 
 The API's endpoints are documented in `docs/development/` of the `ElevationCenter` project (OpenAPI files and draw.io
 flow diagrams).

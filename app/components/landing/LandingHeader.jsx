@@ -16,6 +16,7 @@ export default function LandingHeader({ signedIn }) {
                     <Link to="#how">How it works</Link>
                     <Link to="#badge">Badge</Link>
                     <Link to="#events">Events</Link>
+                    <Link to="#contact">Contact</Link>
                     {signedIn ? (
                         <Link className="btn cu" to="/dashboard">Dashboard</Link>
                     ) : (
