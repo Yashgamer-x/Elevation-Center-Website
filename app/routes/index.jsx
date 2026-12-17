@@ -5,6 +5,7 @@ import AccountSection from "../components/landing/AccountSection";
 import BadgeSection from "../components/landing/BadgeSection";
 import { ChainBand } from "../components/landing/BrandMarks";
 import { fontLinks } from "../components/landing/fonts";
+import ContactSection from "../components/landing/ContactSection";
 import EventsSection from "../components/landing/EventsSection";
 import HeroSection from "../components/landing/HeroSection";
 import HowItWorksSection from "../components/landing/HowItWorksSection";
@@ -44,6 +45,7 @@ export default function Home() {
                 <HowItWorksSection/>
                 <EventsSection signedIn={signedIn}/>
                 <AccountSection signedIn={signedIn} onSessionChange={setSignedIn}/>
+                <ContactSection/>
             </main>
             <ChainBand/>
             <LandingFooter/>
