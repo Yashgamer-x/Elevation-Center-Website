@@ -37,7 +37,7 @@ html:has(.landing){scroll-behavior:smooth}
   .brand .vr{width:2px;height:30px;background:var(--copper)}
   .brand small{display:block;font:500 12px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-top:5px}
   nav{display:flex;align-items:center;gap:26px}
-  nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px}
+  nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
   nav a:hover{color:var(--white)}
   .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:6px;font:700 15px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
   .btn.cu{background:var(--copper);color:var(--white)}
@@ -46,7 +46,7 @@ html:has(.landing){scroll-behavior:smooth}
   .btn.gh:hover{border-color:var(--cream)}
   .btn.ol{border-color:var(--navy);color:var(--navy);background:var(--white)}
   nav .btn{height:40px;padding:0 18px;color:var(--white)}
-  @media (max-width:860px){nav a:not(.btn){display:none}}
+  @media (max-width:1080px){nav a:not(.btn){display:none}}
 
   /* hero */
   .hero{padding:64px 0 36px;overflow:hidden}
@@ -130,6 +130,8 @@ html:has(.landing){scroll-behavior:smooth}
   .card h3{font-size:25px;color:var(--navy)}
   .card h4{margin:24px 0 6px;font:600 14px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
   .sub{margin:6px 0 22px;color:var(--muted);font-size:15.5px}
+  /* the address can be wider than a phone */
+  .btn.mail{max-width:100%;overflow-wrap:anywhere;height:auto;min-height:46px;padding-top:8px;padding-bottom:8px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .f{margin-bottom:16px}
   .f label.l{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
@@ -238,7 +240,7 @@ html:has(.landing){scroll-behavior:smooth}
   .notice{background:#e7f1ea;border-bottom:1px solid var(--line);padding:14px 0;font-size:15.5px}
   .notice p{margin:0}
   /* Sign in has to stay reachable on a phone, where the design hides the other links */
-  @media (max-width:860px){nav a.keep{display:inline}nav{gap:16px}}
+  @media (max-width:1080px){nav a.keep{display:inline}nav{gap:16px}}
   @media (max-width:480px){.bar .brand > svg,.bar .brand .vr{display:none}}
   /* The badge section is wider than a phone in the design; let it shrink instead of scrolling the page sideways */
   @media (max-width:860px){.earn .col{grid-template-columns:minmax(0,1fr)}}
