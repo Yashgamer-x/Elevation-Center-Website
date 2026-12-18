@@ -27,6 +27,7 @@ export default function LandingFooter() {
                         <li><Link to="#membership">Membership</Link></li>
                         <li><Link to="#how">How it works</Link></li>
                         <li><Link to="#events">Events and newsletter</Link></li>
+                        <li><Link to="#contact">Contact us</Link></li>
                     </ul>
                 </div>
                 <div>
