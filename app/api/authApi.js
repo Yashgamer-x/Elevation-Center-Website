@@ -23,3 +23,18 @@ export function refreshToken(refreshToken) {
         body: { refreshToken },
     });
 }
+
+// Emails a reset link if the address has an account. The answer is the same either way.
+export function forgotPassword(email) {
+    return request("/api/v1/auth/forgot-password", {
+        method: "POST",
+        body: { email },
+    });
+}
+
+export function resetPassword(token, newPassword) {
+    return request("/api/v1/auth/reset-password", {
+        method: "POST",
+        body: { token, newPassword },
+    });
+}

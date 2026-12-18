@@ -21,7 +21,8 @@ function organizationError(organization, isStudent) {
     return "";
 }
 
-function passwordError(password) {
+// Also used by the reset-password page.
+export function passwordError(password) {
     if (!isBetween(password, 8, 72)) return "Password must be 8 to 72 characters.";
     if (!PASSWORD_PATTERN.test(password)) {
         return "Password needs an uppercase letter, a lowercase letter, a number, and one of _ @ $ ! % * ? & - (no other characters).";

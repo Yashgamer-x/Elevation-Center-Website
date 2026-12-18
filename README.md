@@ -49,8 +49,9 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Public home page. Its last section is where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`) | Everyone |
+| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
+| `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Approved students, paid Ambassadors, admins |
@@ -73,6 +74,55 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
 
+## Password reset
+
+1. "Forgot your password?" on the sign-in form opens a small form that asks for the email address.
+2. The API answers "Check your email" for every address, so the page never shows who has an account.
+3. If an active account uses that address, the API emails a link: `/reset-password#token=...`. It works once, for
+   30 minutes. The token is after the `#`, so it never reaches the website's server.
+4. On `/reset-password` the member chooses a new password, with the same rules as at sign-up.
+5. After a reset, the account's other reset links and every refresh token stop working, and this browser is signed out.
+   Other devices stay signed in until their access token runs out, within 24 hours.
+
+Changing the password in Settings also ends any open reset links. A link that is wrong, expired or used shows "This link
+does not work", with a button to ask for a new one.
+
+**Limits.** An account gets at most 3 links an hour. Further requests still show "Check your email", but nothing is sent.
+
+**Settings.** The website needs none. The API needs these in its `.env`, and its `.env.example` lists them:
+
+| Name | What it is |
+|---|---|
+| `WEBSITE_URL` | This website's address, used in the link. `http://localhost:5173` when running locally |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_TLS` | The Amazon SES SMTP server, port 587, `true` |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | SES SMTP credentials |
+| `MAIL_FROM` | `ambassador@newhaven.edu`, optionally with a name. SES refuses any other sender |
+
+**Testing without real email.** Leave the `MAIL_` settings out of the API's `.env` and run a local test inbox such as
+[Mailpit](https://mailpit.axllent.org/). The API then sends to `localhost:1025`, and the email, with its link, shows up in
+Mailpit's page at `http://localhost:8025`. Nothing leaves your computer. `npm test` covers the pages with a fake API and
+sends nothing.
+
+**Reading the API log.**
+- `Password reset link sent to ...`: the mail server accepted the email.
+- `Password reset email could not be sent to ...`: it failed, and the reason follows. The link is deleted, so it
+  does not count towards the limit.
+- `Password reset requested for an address without an active account`: no email was sent.
+
+**Known limits.**
+- Email from `ambassador@newhaven.edu` to that same address never arrives. The admin account uses that address, so its
+  reset link will not arrive either. Keep the admin password safe, or change it from Settings while signed in.
+- Sign-up does not confirm the email address. A mistyped address can get a reset link and bounce, and bounces count
+  against the university's shared SES account.
+- The flow is drawn in `authentication_flows.drawio` in the API project's `docs/development/`.
+
+## Contact
+
+The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
+link. It is set once, in `CONTACT_EMAIL` in `ContactSection.jsx`.
+
+## API documentation
+
 The API's endpoints are documented in `docs/development/` of the `ElevationCenter` project (OpenAPI files and draw.io
 flow diagrams).
 
@@ -83,4 +133,4 @@ flow diagrams).
 - Priority-line form for Ambassador Plus.
 - Event pages and registration.
 - Student school-email verification link (admin approval stands in for it).
-- Forgot password.
+- Email confirmation at sign-up, so password reset links only go to addresses that work.
