@@ -1,8 +1,8 @@
 const STEPS = [
-    { title: "Join online", text: "Pick a tier and tell us how you want to take part." },
+    { title: "Create your account", text: "Tell us who you are and how you want to take part, then confirm your email." },
     {
-        title: "Get your welcome",
-        text: "An email with your digital badge and upcoming events. The toolkit opens in your account once your membership is active.",
+        title: "Choose your membership",
+        text: "Pick Free, Ambassador or Ambassador Plus on your dashboard. The toolkit opens once your Ambassador membership is active.",
     },
     {
         title: "We follow up",

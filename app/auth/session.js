@@ -13,27 +13,8 @@ export async function signIn(email, password) {
     saveTokens(tokens);
 }
 
-export async function signUp({ firstName, lastName, email, password }) {
-    await authApi.register({
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        email: email.trim(),
-        password,
-    });
-
-    // Registering does not return tokens, so sign in right away.
-    try {
-        await signIn(email, password);
-    } catch (error) {
-        throw new ApiError(
-            "Your account was created, but we could not sign you in. Please use the Sign in tab.",
-            error.status
-        );
-    }
-}
-
 // The signed in user's own information: GET /api/v1/users/me.
-// Returns { id, firstName, lastName, email, enabled, accountNonLocked, roles, createdAt, updatedAt }.
+// Returns { id, firstName, lastName, email, enabled, accountNonLocked, emailVerified, roles, createdAt, updatedAt }.
 export function fetchCurrentUser() {
     return authRequest("/api/v1/users/me");
 }

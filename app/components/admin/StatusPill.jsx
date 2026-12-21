@@ -2,7 +2,6 @@ import { membershipStatusLabel } from "../../utils/memberDisplay";
 
 const STYLES = {
     ACTIVE: "bg-[#e3f4ea] text-[#17703f]",
-    PENDING_VERIFICATION: "bg-[#FBEBDD] text-[#8A3F12]",
     PENDING_PAYMENT: "bg-[#FBEBDD] text-[#8A3F12]",
     LAPSED: "bg-[#EFEAE2] text-[#5A6072]",
 };

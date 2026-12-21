@@ -49,17 +49,30 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 
 | Path | Page | Who |
 |---|---|---|
-| `/` | Public home page. It has a section where people join (`/#join`, four steps: tier, details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
+| `/` | Public home page. It has a section where people join (`/#join`, three steps: details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
-| `/dashboard` | Account, membership, profile and toolkit card; "Finish your membership" when a step is missing | Signed in |
+| `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |
+| `/dashboard` | Account, membership, profile and toolkit card; "Choose your membership" for new members, "Upgrade your membership" for the Free tier, "Finish your profile" when member details are missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
-| `/toolkit` | The Ambassador Toolkit | Approved students, paid Ambassadors, admins |
-| `/admin/members` | Member list with filters and search; approve students, mark dues paid | Admins |
+| `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
+| `/admin/members` | Member list with filters and search; mark dues paid | Admins |
 | `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
 
-Tiers: Ambassador $50, Ambassador Plus $75, Student free (needs a `.edu` email). Students are approved by an admin,
-and Ambassadors' dues are marked paid by an admin. Either one makes the membership active, which opens the toolkit.
+**Everyone signs up the same way.** The join form asks for the person's details and options, never for a tier or a
+payment. Once the account is confirmed, the member signs in and chooses a membership on the dashboard.
+
+**Tiers.** There is no student membership. Students are a member type, not a tier.
+
+| Tier | Price | Starts | Toolkit |
+|---|---|---|---|
+| Free | $0, no end date | As soon as it is chosen | No |
+| Ambassador | $50 for 12 months | When an admin marks the dues paid | Yes |
+| Ambassador, University of New Haven | Free for 12 months | As soon as it is chosen | Yes |
+| Ambassador Plus | $75 for 12 months, for everyone | When an admin marks the dues paid | Yes |
+
+University of New Haven means an address ending in `@newhaven.edu` (professors and staff) or `@unh.newhaven.edu`
+(students). Students of other colleges pay. Free members can upgrade from their dashboard.
 
 ## How it works
 
@@ -73,6 +86,30 @@ and Ambassadors' dues are marked paid by an admin. Either one makes the membersh
 - `app/components/Icon.jsx`: Google Material Icons drawn as inline SVG. The site uses these instead of emoji.
 - The signed-in pages' colours come from the Ambassadors logo: navy `#14213D`, copper `#B87333` / `#A8541F`, light copper `#EBA672`,
   cream `#F7F3EC`.
+
+## Account verification
+
+New accounts are off. Nobody can sign in to one until the owner of the email address confirms it.
+
+1. The join form sends the account and the profile in one call, then shows "Check your email".
+2. The API emails a link: `/verify-account#token=...`. It works once, for 24 hours.
+3. The page asks "Did you register?". Opening it changes nothing, because mail programs open links to scan them.
+   - **Yes, this was me:** the account is enabled. The member signs in and chooses a membership.
+   - **No, delete it:** the account is deleted and the address is free again.
+4. If nobody answers, the account stays off.
+
+Signing in to an account that is not confirmed yet shows why and offers "Send a new link". An account gets at most 3
+links an hour, including the first one. Further requests look the same, but nothing is sent.
+
+**Memberships without dues.** Free, and Ambassador for a confirmed University of New Haven address, start as soon as they
+are chosen and show "Free" as their dues. The API decides who pays (`MembershipServiceImplementation`); `priceFor` in
+`app/data/joinOptions.js` only chooses the price shown, so change both together.
+
+**Accounts from before this feature** stay enabled. Their address was never confirmed, so they do not get the free
+Ambassador membership by themselves.
+
+Settings, testing without real email and the 3-an-hour limit work as described under [Password reset](#password-reset).
+In the API log, look for `Verification link sent to ...` and `Verification email could not be sent to ...`.
 
 ## Password reset
 
@@ -112,8 +149,8 @@ sends nothing.
 **Known limits.**
 - Email from `ambassador@newhaven.edu` to that same address never arrives. The admin account uses that address, so its
   reset link will not arrive either. Keep the admin password safe, or change it from Settings while signed in.
-- Sign-up does not confirm the email address. A mistyped address can get a reset link and bounce, and bounces count
-  against the university's shared SES account.
+- Reset links only go to confirmed accounts, but the verification email goes to whatever address was typed at sign-up. A
+  mistyped one can bounce, and bounces count against the university's shared SES account.
 - The flow is drawn in `authentication_flows.drawio` in the API project's `docs/development/`.
 
 ## Contact
@@ -132,5 +169,4 @@ flow diagrams).
 - Ambassador page listing members who agreed to be listed.
 - Priority-line form for Ambassador Plus.
 - Event pages and registration.
-- Student school-email verification link (admin approval stands in for it).
-- Email confirmation at sign-up, so password reset links only go to addresses that work.
+- Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.

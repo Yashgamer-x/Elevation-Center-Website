@@ -9,6 +9,7 @@ import Home from "../app/routes/index";
 import ResetPassword from "../app/routes/reset-password";
 import Settings from "../app/routes/settings";
 import Toolkit from "../app/routes/toolkit";
+import VerifyAccount from "../app/routes/verify-account";
 
 const encode = (value) => btoa(JSON.stringify(value));
 
@@ -26,7 +27,7 @@ export function storeSession(options) {
 
 export const member = {
     id: 1, firstName: "Jane", lastName: "Doe", email: "jane@school.edu", enabled: true, accountNonLocked: true,
-    roles: ["ROLE_USER"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z",
+    emailVerified: true, roles: ["ROLE_USER"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z",
 };
 export const admin = { ...member, firstName: "Ada", roles: ["ROLE_ADMIN", "ROLE_USER"] };
 
@@ -77,6 +78,7 @@ export function renderSite(path) {
     const Site = createRoutesStub([
         page("/", Home),
         page("/reset-password", ResetPassword),
+        page("/verify-account", VerifyAccount),
         page("/dashboard", Dashboard),
         page("/settings", Settings),
         page("/toolkit", Toolkit),

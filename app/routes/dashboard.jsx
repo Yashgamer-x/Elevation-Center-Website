@@ -1,7 +1,7 @@
-import { useLocation } from "react-router";
 import AdminAccountCard from "../components/dashboard/AdminAccountCard";
+import ChooseMembership from "../components/dashboard/ChooseMembership";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
-import FinishMembership from "../components/dashboard/FinishMembership";
+import FinishProfile from "../components/dashboard/FinishProfile";
 import InfoCard, { InfoRow } from "../components/dashboard/InfoCard";
 import MembershipCard from "../components/dashboard/MembershipCard";
 import ProfileCard from "../components/dashboard/ProfileCard";
@@ -11,25 +11,13 @@ import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisp
 
 export default function Dashboard() {
     const { user, membership, profile, session, error, reload } = useCurrentUser();
-    // Set by the join form when the account was created but the membership choices could not be saved.
-    const joinError = useLocation().state?.joinError;
     // Admins run the program and never need a membership or member details, so they are not asked for them.
     const admin = isAdmin(user);
-    const missingMemberData = !admin && (!membership || !profile);
 
     return(
         <DashboardLayout user={user} error={error} onRetry={reload}>
             {user && (
                 <>
-                    {joinError && missingMemberData && (
-                        <p
-                            role="alert"
-                            className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#b3261e] bg-white px-4 py-3 text-sm text-[#1C2333]"
-                        >
-                            Your account was created, but your membership details could not be saved: {joinError}
-                        </p>
-                    )}
-
                     <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">
                         Welcome, {user.firstName}
                     </h1>
@@ -37,13 +25,14 @@ export default function Dashboard() {
                         You are signed in to your Elevation Center account.
                     </p>
 
-                    {missingMemberData && (
-                        <FinishMembership
-                            user={user}
-                            membership={membership}
-                            profile={profile}
-                            onSaved={reload}
-                        />
+                    {!admin && !profile && <FinishProfile onSaved={reload}/>}
+                    {!admin && (!membership || membership.tier === "FREE") && (
+                        <ChooseMembership user={user} membership={membership} onChosen={reload}/>
+                    )}
+                    {!admin && membership?.status === "PENDING_PAYMENT" && (
+                        <p className="mb-8 rounded-lg border border-[#E3DDD3] bg-white px-5 py-4 text-sm text-[#5A6072]">
+                            We will email you instructions to pay your dues. Your membership starts once they are confirmed.
+                        </p>
                     )}
 
                     <div className="grid gap-5 md:grid-cols-2">

@@ -1,15 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
-import { saveJoinChoices } from "../../auth/memberData";
-import { signUp } from "../../auth/session";
+import { useRef, useState } from "react";
+import { signUp } from "../../auth/memberData";
 import { MENTOR_OPTIONS } from "../../data/joinOptions";
 import { validateConsent, validateDetails } from "../../utils/validateJoinStep";
-import { ConfirmStep, DetailsStep, OptionsStep, TierStep } from "./JoinSteps";
+import { ConfirmStep, DetailsStep, OptionsStep } from "./JoinSteps";
 
-const STEPS = ["Tier", "Details", "Options", "Confirm"];
+const STEPS = ["Details", "Options", "Confirm"];
 
 const initialFormData = {
-    tier: "",
     firstName: "",
     lastName: "",
     email: "",
@@ -22,14 +19,9 @@ const initialFormData = {
     listing: false,
 };
 
-// Each tier has different options, so changing it starts the options over.
-const withTier = (formData, tier) =>
-    formData.tier === tier ? formData : { ...formData, tier, options: [], wantsMentor: false, listing: false };
-
-// onJoined receives { firstName, email, tier } once the account and the membership are saved.
+// The same form for everyone. The membership is chosen on the dashboard, once the account is confirmed.
+// onJoined receives { firstName, email } once everything is saved and the verification email is on its way.
 export default function JoinForm({ onJoined }) {
-    const navigate = useNavigate();
-    const location = useLocation();
     const formRef = useRef(null);
     const [stepIndex, setStepIndex] = useState(0);
     const [formData, setFormData] = useState(initialFormData);
@@ -38,26 +30,10 @@ export default function JoinForm({ onJoined }) {
     const [submitting, setSubmitting] = useState(false);
 
     const step = STEPS[stepIndex];
-    const isStudent = formData.tier === "Student";
-
-    // A tier button in the membership section links here with its tier. Going back to the first step means
-    // the details are checked again, because a student needs a school email.
-    useEffect(() => {
-        const tier = location.state?.tier;
-        if (!tier) return;
-        setFormData((current) => withTier(current, tier));
-        setStepIndex(0);
-        setError("");
-    }, [location.key, location.state]);
 
     function updateField(name, value) {
         setFormData((current) => ({ ...current, [name]: value }));
         setFieldErrors((current) => ({ ...current, [name]: "" }));
-        setError("");
-    }
-
-    function selectTier(tier) {
-        setFormData((current) => withTier(current, tier));
         setError("");
     }
 
@@ -91,10 +67,6 @@ export default function JoinForm({ onJoined }) {
 
     // Shows what is wrong with the current step. Returns true when there is nothing to fix.
     function checkStep() {
-        if (step === "Tier" && !formData.tier) {
-            setError("Choose a membership tier to continue.");
-            return false;
-        }
         if (step === "Details") {
             const errors = validateDetails(formData);
             setFieldErrors(errors);
@@ -121,17 +93,8 @@ export default function JoinForm({ onJoined }) {
             setSubmitting(false);
             return;
         }
-
-        // The account exists and is signed in now. If saving the tier and details fails, still open the
-        // dashboard and say so there, because submitting the form again would only hit "email already exists".
-        try {
-            await saveJoinChoices(formData);
-        } catch (saveError) {
-            navigate("/dashboard", { state: { joinError: saveError.message } });
-            return;
-        }
         scrollToCard();
-        onJoined({ firstName: formData.firstName.trim(), email: formData.email.trim(), tier: formData.tier });
+        onJoined({ firstName: formData.firstName.trim(), email: formData.email.trim() });
     }
 
     function handleSubmit(event) {
@@ -142,8 +105,8 @@ export default function JoinForm({ onJoined }) {
     }
 
     let nextLabel = "Continue";
-    if (step === "Confirm") nextLabel = isStudent ? "Complete registration" : "Submit registration";
-    if (submitting) nextLabel = "Submitting...";
+    if (step === "Confirm") nextLabel = "Create my account";
+    if (submitting) nextLabel = "Creating your account...";
 
     return(
         <form ref={formRef} onSubmit={handleSubmit} noValidate>
@@ -159,7 +122,6 @@ export default function JoinForm({ onJoined }) {
                 ))}
             </ol>
 
-            {step === "Tier" && <TierStep tier={formData.tier} onSelect={selectTier} error={error}/>}
             {step === "Details" && (
                 <DetailsStep
                     formData={formData}

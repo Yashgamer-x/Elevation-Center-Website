@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { signOut } from "../../auth/session";
-import { TIERS } from "../../data/joinOptions";
-import { ProudMemberBadge } from "./BrandMarks";
 import JoinForm from "./JoinForm";
+import ResendVerification from "./ResendVerification";
 import SignInForm from "./SignInForm";
 
 const TABS = [
@@ -12,20 +11,14 @@ const TABS = [
 ];
 
 function Joined({ member }) {
-    const isStudent = member.tier === "Student";
-    const price = TIERS.find((tier) => tier.name === member.tier).price;
-
     return(
         <div className="done" role="status">
-            <ProudMemberBadge/>
-            <h3>{isStudent ? "Welcome to the network" : "Registration received"}</h3>
+            <h3>Check your email</h3>
             <p>
-                {isStudent
-                    ? `Your free Student membership is registered. It becomes active once the program team has verified ${member.email}.`
-                    : `Thank you, ${member.firstName}. We will email ${member.email} with instructions to pay your ${price} dues and activate your membership.`}
+                Thank you, {member.firstName}. We sent a link to {member.email}. Open it within 24 hours to confirm that
+                it was you who registered. Then sign in and choose your membership.
             </p>
-            <p style={{ marginTop: -12 }}>Your Proud Member badge arrives with your welcome email.</p>
-            <Link className="btn cu" to="/dashboard">Go to your dashboard</Link>
+            <ResendVerification email={member.email}/>
         </div>
     );
 }
@@ -62,13 +55,11 @@ export default function AccountSection({ signedIn, onSessionChange }) {
     // location.key changes on every click, so a link works again after the visitor switched tabs by hand.
     useEffect(() => {
         if (location.hash === "#join") setTab("join");
-        if (location.hash === "#signin") setTab("signin");
+        if (location.hash === "#signin") {
+            setTab("signin");
+            setJoinedMember(null);
+        }
     }, [location.key, location.hash]);
-
-    function handleJoined(member) {
-        setJoinedMember(member);
-        onSessionChange(true);
-    }
 
     let content;
     if (joinedMember) {
@@ -96,7 +87,7 @@ export default function AccountSection({ signedIn, onSessionChange }) {
                 <div role="tabpanel" id="account-panel" aria-labelledby={`tab-${tab}`}>
                     {/* The key starts the sign-in form over when a link leads here, since the link decides what it shows. */}
                     {tab === "join"
-                        ? <JoinForm onJoined={handleJoined}/>
+                        ? <JoinForm onJoined={setJoinedMember}/>
                         : <SignInForm key={location.key} onJoin={() => setTab("join")}/>}
                 </div>
             </>
@@ -109,7 +100,8 @@ export default function AccountSection({ signedIn, onSessionChange }) {
                 <aside>
                     <span className="label">Join</span>
                     <h2>Become a Connecticut Manufacturing Ambassador.</h2>
-                    <p>It takes about two minutes. Students join free with their school email.</p>
+                    <p>Creating your account is free and takes about two minutes. You choose your membership after you
+                        sign in.</p>
                     <ul>
                         <li>Your details are only seen by the program team.</li>
                         <li>We contact you only about the options you check.</li>

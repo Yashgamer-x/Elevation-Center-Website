@@ -6,7 +6,6 @@ const labelFor = (map, value) => Object.keys(map).find((label) => map[label] ===
 
 const STATUS_LABELS = {
     PENDING_PAYMENT: "Waiting for payment",
-    PENDING_VERIFICATION: "Waiting for school email verification",
     ACTIVE: "Active",
     LAPSED: "Lapsed",
 };
@@ -23,14 +22,10 @@ export const optionLabels = (options) => options.map((option) => labelFor(OPTION
 export const STATUS_OPTIONS = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }));
 export const TIER_OPTIONS = Object.entries(TIER_TO_API).map(([label, value]) => ({ value, label }));
 
-// A student whose membership an admin can approve.
-export const isAwaitingApproval = (membership) =>
-    membership?.tier === "STUDENT" && membership?.status === "PENDING_VERIFICATION";
-
-// An Ambassador or Ambassador Plus whose dues an admin can mark as paid. Students are free.
+// An Ambassador or Ambassador Plus whose dues an admin can mark as paid.
 export const isAwaitingPayment = (membership) =>
-    Boolean(membership) && membership.tier !== "STUDENT" && membership.status === "PENDING_PAYMENT";
+    membership?.status === "PENDING_PAYMENT";
 
 // A payment an admin recorded and can undo.
 export const isPaidAmbassador = (membership) =>
-    Boolean(membership) && membership.tier !== "STUDENT" && membership.status === "ACTIVE" && Boolean(membership.paidAt);
+    membership?.status === "ACTIVE" && Boolean(membership.paidAt);
