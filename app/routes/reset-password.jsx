@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { resetPassword } from "../auth/session";
-import { ChainLinks, Wordmark } from "../components/landing/BrandMarks";
 import Field from "../components/landing/Field";
 import { fontLinks } from "../components/landing/fonts";
+import SingleCardPage from "../components/landing/SingleCardPage";
 import { passwordError } from "../utils/validateJoinStep";
 import "../components/landing/landing.css";
 
@@ -106,36 +106,23 @@ export default function ResetPassword() {
     useEffect(() => setStatus(token ? "form" : "invalid"), [token]);
 
     return(
-        <div className="landing single">
-            <header>
-                <div className="col bar">
-                    <Link className="brand" to="/" aria-label="Connecticut Manufacturing Ambassadors, home">
-                        <ChainLinks/>
-                        <span className="vr" aria-hidden="true"/>
-                        <Wordmark/>
-                    </Link>
+        <SingleCardPage>
+            {status === "form" && (
+                <NewPasswordForm
+                    key={token}
+                    token={token}
+                    onDone={() => setStatus("done")}
+                    onInvalidLink={() => setStatus("invalid")}
+                />
+            )}
+            {status === "invalid" && <InvalidLink/>}
+            {status === "done" && (
+                <div role="status">
+                    <h3>Your password was changed</h3>
+                    <p className="sub">Sign in with your new password.</p>
+                    <Link className="btn cu" to="/#signin">Sign in</Link>
                 </div>
-            </header>
-            <main className="col">
-                <div className="card">
-                    {status === "form" && (
-                        <NewPasswordForm
-                            key={token}
-                            token={token}
-                            onDone={() => setStatus("done")}
-                            onInvalidLink={() => setStatus("invalid")}
-                        />
-                    )}
-                    {status === "invalid" && <InvalidLink/>}
-                    {status === "done" && (
-                        <div role="status">
-                            <h3>Your password was changed</h3>
-                            <p className="sub">Sign in with your new password.</p>
-                            <Link className="btn cu" to="/#signin">Sign in</Link>
-                        </div>
-                    )}
-                </div>
-            </main>
-        </div>
+            )}
+        </SingleCardPage>
     );
 }

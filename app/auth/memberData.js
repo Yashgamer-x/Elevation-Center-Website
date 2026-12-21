@@ -1,3 +1,4 @@
+import * as authApi from "../api/authApi";
 import { authRequest } from "./session";
 import { MEMBER_TYPE_TO_API, OPTION_TO_API, TIER_TO_API } from "../data/joinOptions";
 
@@ -27,22 +28,21 @@ export function startMembership(tier) {
     });
 }
 
-// Saves the profile: PUT /api/v1/users/me/profile. It replaces any profile saved before.
-// formData is shaped like the join form: tier, memberType, organization, consent, listing, options.
-export function saveProfile(formData) {
-    const isStudent = formData.tier === "Student";
+// What the API stores as the profile. formData is shaped like the join form: memberType, organization,
+// consent, listing, options.
+function toProfile(formData) {
+    return {
+        memberType: MEMBER_TYPE_TO_API[formData.memberType] ?? null,
+        organization: formData.organization.trim(),
+        contactConsent: formData.consent,
+        listingConsent: formData.listing,
+        options: formData.options.map((option) => OPTION_TO_API[option]).filter(Boolean),
+    };
+}
 
-    return authRequest("/api/v1/users/me/profile", {
-        method: "PUT",
-        body: {
-            // Students are not asked what type of member they are
-            memberType: isStudent ? "STUDENT" : (MEMBER_TYPE_TO_API[formData.memberType] ?? null),
-            organization: formData.organization.trim(),
-            contactConsent: formData.consent,
-            listingConsent: formData.listing,
-            options: formData.options.map((option) => OPTION_TO_API[option]).filter(Boolean),
-        },
-    });
+// Saves the profile: PUT /api/v1/users/me/profile. It replaces any profile saved before.
+export function saveProfile(formData) {
+    return authRequest("/api/v1/users/me/profile", { method: "PUT", body: toProfile(formData) });
 }
 
 // Changes the member's options and, when given, the Ambassador page listing, and nothing else:
@@ -54,8 +54,14 @@ export function updatePreferences({ options, listingConsent }) {
     return authRequest("/api/v1/users/me/profile", { method: "PATCH", body });
 }
 
-// Sends everything the join form collected, once the account exists and is signed in.
-export async function saveJoinChoices(formData) {
-    await startMembership(formData.tier);
-    await saveProfile(formData);
+// Sends everything the join form collected in one call. The account cannot sign in until the link in the email
+// it sends is used, so nothing can be saved separately afterwards.
+export function signUp(formData) {
+    return authApi.register({
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+        profile: toProfile(formData),
+    });
 }

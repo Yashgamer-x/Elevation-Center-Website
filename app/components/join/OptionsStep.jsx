@@ -9,9 +9,6 @@ export default function OptionsStep({
     onFieldChange,
     onWantsMentorChange,
 }) {
-    const isStudent = formData.tier === "Student";
-    const showMenteeOptions = isStudent || formData.wantsMentor;
-
     const renderCheckboxes = (list) => list.map((option) => (
         <CheckboxOption
             key={option}
@@ -28,22 +25,18 @@ export default function OptionsStep({
                 description="Check anything you would like. You can change these later."
             />
 
-            {!isStudent && (
-                <>
-                    <OptionList title="Mentors and speakers">
-                        {renderCheckboxes(MENTOR_OPTIONS)}
-                    </OptionList>
-                    <div className="mt-2">
-                        <CheckboxOption
-                            label="I would also like a mentor"
-                            checked={formData.wantsMentor}
-                            onChange={onWantsMentorChange}
-                        />
-                    </div>
-                </>
-            )}
+            <OptionList title="Mentors and speakers">
+                {renderCheckboxes(MENTOR_OPTIONS)}
+            </OptionList>
+            <div className="mt-2">
+                <CheckboxOption
+                    label="I would also like a mentor"
+                    checked={formData.wantsMentor}
+                    onChange={onWantsMentorChange}
+                />
+            </div>
 
-            {showMenteeOptions && (
+            {formData.wantsMentor && (
                 <OptionList title="Students and anyone who wants a mentor">
                     {renderCheckboxes(MENTEE_OPTIONS)}
                 </OptionList>
@@ -52,18 +45,16 @@ export default function OptionsStep({
             <OptionList title="Permissions">
                 <CheckboxOption
                     label="I agree to be contacted and introduced."
-                    hint="Required to complete your membership."
+                    hint="Required to save your details."
                     checked={formData.consent}
                     onChange={(checked) => onFieldChange("consent", checked)}
                 />
-                {!isStudent && (
-                    <CheckboxOption
-                        label="List me on the Ambassador page."
-                        hint="Optional. Your name will appear on the Elevation Center website."
-                        checked={formData.listing}
-                        onChange={(checked) => onFieldChange("listing", checked)}
-                    />
-                )}
+                <CheckboxOption
+                    label="List me on the Ambassador page."
+                    hint="Optional. Your name will appear on the Elevation Center website."
+                    checked={formData.listing}
+                    onChange={(checked) => onFieldChange("listing", checked)}
+                />
             </OptionList>
         </div>
     );

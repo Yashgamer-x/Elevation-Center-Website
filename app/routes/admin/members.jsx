@@ -6,7 +6,7 @@ import MembersTable from "../../components/admin/MembersTable";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import Pagination from "../../components/admin/Pagination";
 import useCurrentUser from "../../auth/useCurrentUser";
-import { approveStudent, listMembers, markDuesPaid } from "../../auth/adminApi";
+import { listMembers, markDuesPaid } from "../../auth/adminApi";
 import { formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
 // The admin's Members page. The filters and the page number live in the address (?status=...&page=2),
@@ -63,7 +63,7 @@ export default function Members() {
         setSearchParams(next);
     }
 
-    // Runs one row action (approve a student or mark dues paid), then shows the result and reloads the list.
+    // Runs one row action (mark dues paid), then shows the result and reloads the list.
     async function runAction(member, action, describe) {
         setBusyId(member.userId);
         setNotice("");
@@ -78,9 +78,6 @@ export default function Members() {
             setBusyId(null);
         }
     }
-
-    const handleApprove = (member) => runAction(member, approveStudent, (membership) =>
-        `Approved ${fullName(member)}. Their membership is active until ${formatDate(membership.expiresAt)}.`);
 
     const handleMarkPaid = (member) => runAction(member, markDuesPaid, (membership) =>
         `Marked ${fullName(member)} as paid. Their membership is active until ${formatDate(membership.expiresAt)}.`);
@@ -113,7 +110,6 @@ export default function Members() {
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>
                             <MembersTable
                                 members={result.members}
-                                onApprove={handleApprove}
                                 onMarkPaid={handleMarkPaid}
                                 busyId={busyId}
                             />

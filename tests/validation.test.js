@@ -3,7 +3,7 @@ import { validateConsent, validateDetails } from "../app/utils/validateJoinStep"
 import validatePasswordChange from "../app/utils/validatePasswordChange";
 
 const details = (changes) => ({
-    tier: "Ambassador", firstName: "Jane", lastName: "Doe", email: "jane@acme.com",
+    firstName: "Jane", lastName: "Doe", email: "jane@acme.com",
     memberType: "Educator", organization: "Acme", password: "Example@123", ...changes,
 });
 const badFields = (changes) => Object.keys(validateDetails(details(changes)));
@@ -23,11 +23,6 @@ describe("validateDetails", () => {
 
     it.each(["jane", "jane@acme", "jane@@acme.com", "ja ne@acme.com", `${"a".repeat(95)}@a.com`])(
         "refuses the email %s", (email) => expect(badFields({ email })).toEqual(["email"]));
-
-    it("needs a .edu email only from students", () => {
-        expect(badFields({ tier: "Student", memberType: "" })).toEqual(["email"]);
-        expect(badFields({ tier: "Student", memberType: "", email: " Jane@School.EDU " })).toEqual([]);
-    });
 
     it("limits the organization to 150 characters", () => {
         expect(badFields({ organization: "a".repeat(150) })).toEqual([]);

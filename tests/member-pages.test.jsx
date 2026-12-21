@@ -45,7 +45,7 @@ describe("dashboard", () => {
         fakeApi(MEMBER_API);
         renderSite("/dashboard");
         expect(await screen.findByText("Waiting for payment")).toBeInTheDocument();
-        expect(screen.queryByText("Finish your membership")).not.toBeInTheDocument();
+        expect(screen.queryByText(/^(Finish|Choose) your/)).not.toBeInTheDocument();
     });
 
     it("does not ask for an admin's membership or profile", async () => {
@@ -54,10 +54,10 @@ describe("dashboard", () => {
         renderSite("/dashboard");
         expect(await screen.findByText("Admin account")).toBeInTheDocument();
         expect(new Set(keys(calls))).toEqual(new Set(["GET /users/me"]));
-        expect(screen.queryByText("Finish your membership")).not.toBeInTheDocument();
+        expect(screen.queryByText(/^(Finish|Choose) your/)).not.toBeInTheDocument();
     });
 
-    it("saves only the profile when the membership already exists", async () => {
+    it("asks only for the member details when just those are missing", async () => {
         storeSession();
         let saved = null;
         const calls = fakeApi({
@@ -66,16 +66,88 @@ describe("dashboard", () => {
             "PUT /users/me/profile": () => (saved = profile()),
         });
         renderSite("/dashboard");
-        await screen.findByText("Finish your membership");
+        await screen.findByText("Finish your profile");
         await userEvent.selectOptions(screen.getByLabelText("I am a"), "Educator");
-        await userEvent.type(screen.getByLabelText("Employer or organization"), "Acme");
-        await click("Save my membership");
+        await userEvent.type(screen.getByLabelText("Employer, school or organization"), "Acme");
+        await click("Save my details");
         expect(screen.getByRole("alert")).toHaveTextContent("agree to be contacted");
 
         await userEvent.click(screen.getByLabelText(/agree to be contacted/));
-        await click("Save my membership");
-        await waitFor(() => expect(screen.queryByText("Finish your membership")).not.toBeInTheDocument());
+        await click("Save my details");
+        await waitFor(() => expect(screen.queryByText("Finish your profile")).not.toBeInTheDocument());
         expect(keys(calls)).not.toContain("POST /users/me/membership");
+    });
+});
+
+describe("choosing a membership", () => {
+    const NEW_API = { ...MEMBER_API, "GET /users/me/membership": [404, {}] };
+
+    it("is the first thing a new member does, and says what happens with the dues", async () => {
+        storeSession();
+        let current = [404, {}];
+        const calls = fakeApi({
+            ...NEW_API, "GET /users/me/membership": () => current,
+            "POST /users/me/membership": () => (current = membership({ tier: "AMBASSADOR_PLUS" })),
+        });
+        renderSite("/dashboard");
+        expect(await screen.findByText("Choose your membership")).toBeInTheDocument();
+        await click("Start my membership");
+        expect(screen.getByRole("alert")).toHaveTextContent("Choose a membership to continue.");
+        expect(keys(calls)).not.toContain("POST /users/me/membership");
+
+        await userEvent.click(screen.getByRole("radio", { name: /^Ambassador Plus\s*\$75/ }));
+        await click("Start my membership");
+        expect(await screen.findByText(/We will email you instructions to pay your dues/)).toBeInTheDocument();
+        expect(screen.queryByText("Choose your membership")).not.toBeInTheDocument();
+        expect(calls.find((call) => call.key === "POST /users/me/membership").body).toEqual({ tier: "AMBASSADOR_PLUS" });
+    });
+
+    it.each([
+        ["jane@unh.newhaven.edu", true, "Free"], ["jane@newhaven.edu", false, "\\$50"], ["jane@yale.edu", true, "\\$50"],
+    ])("shows %s (confirmed: %s) the price of Ambassador: %s", async (email, emailVerified, price) => {
+        storeSession();
+        fakeApi({ ...NEW_API, "GET /users/me": { ...member, email, emailVerified } });
+        renderSite("/dashboard");
+        expect(await screen.findByRole("radio", { name: new RegExp(`^Ambassador\\s*${price}`) })).toBeInTheDocument();
+    });
+});
+
+describe("the Free tier", () => {
+    const FREE_API = { ...MEMBER_API, "GET /users/me/membership": membership({ tier: "FREE", status: "ACTIVE", startedAt: "2026-12-01T12:00:00Z" }) };
+
+    it("shows no dues and no end date, and upgrades from the dashboard", async () => {
+        storeSession();
+        let current = FREE_API["GET /users/me/membership"];
+        const calls = fakeApi({
+            ...FREE_API, "GET /users/me/membership": () => current,
+            "POST /users/me/membership": () => (current = membership()),
+        });
+        renderSite("/dashboard");
+        expect(await screen.findByText("Never runs out")).toBeInTheDocument();
+        expect(screen.getByText(/Upgrade on your dashboard/)).toBeInTheDocument();
+        expect(screen.queryByRole("radio", { name: /^Free/ })).not.toBeInTheDocument();
+        await userEvent.click(screen.getByRole("radio", { name: /^Ambassador\s*\$50/ }));
+        await click("Upgrade");
+        expect(await screen.findByText("Waiting for payment")).toBeInTheDocument();
+        expect(screen.queryByText("Upgrade your membership")).not.toBeInTheDocument();
+        expect(calls.find((call) => call.key === "POST /users/me/membership").body).toEqual({ tier: "AMBASSADOR" });
+    });
+
+    it("shows why an upgrade was refused", async () => {
+        storeSession();
+        fakeApi({ ...FREE_API, "POST /users/me/membership": [409, { message: "You already have a membership" }] });
+        renderSite("/dashboard");
+        await userEvent.click(await screen.findByRole("radio", { name: /^Ambassador Plus/ }));
+        await click("Upgrade");
+        expect(await screen.findByText("You already have a membership")).toBeInTheDocument();
+    });
+
+    it("can change preferences, which say that they come with Ambassador", async () => {
+        storeSession();
+        fakeApi(FREE_API);
+        renderSite("/settings");
+        expect(await screen.findByText(/come with an Ambassador membership/)).toBeInTheDocument();
+        expect(screen.getByLabelText("Mentor students")).toBeEnabled();
     });
 });
 
@@ -172,7 +244,6 @@ describe("admin", () => {
     });
     const list = (current) => ({ members: [row(current)], page: 0, size: 20, totalMembers: 1, totalPages: 1 });
     const detail = (current) => ({ ...row(current), id: 5, createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", memberships: [current], profile: null });
-    const waiting = membership({ tier: "STUDENT", status: "PENDING_VERIFICATION" });
     const paid = membership({ status: "ACTIVE", paidAt: "2026-12-02T12:00:00Z", expiresAt: "2027-12-02T12:00:00Z" });
 
     it.each(["/admin/members", "/admin/members/5"])("%s refuses a member without asking the server", async (path) => {
@@ -183,17 +254,17 @@ describe("admin", () => {
         expect(keys(calls).filter((key) => key.includes("/admin/"))).toEqual([]);
     });
 
-    it("filters the list and approves a student", async () => {
+    it("filters the list and marks dues paid from it", async () => {
         storeSession(ADMIN);
         const calls = fakeApi({
-            "GET /users/me": admin, "GET /admin/members": list(waiting),
-            "POST /admin/members/5/membership/approve": { ...waiting, status: "ACTIVE", expiresAt: "2027-12-02T12:00:00Z" },
+            "GET /users/me": admin, "GET /admin/members": list(membership()),
+            "POST /admin/members/5/membership/mark-paid": paid,
         });
         renderSite("/admin/members");
-        await userEvent.click(await screen.findByRole("button", { name: "Students waiting for approval" }));
-        await waitFor(() => expect(calls.at(-1).search).toContain("status=PENDING_VERIFICATION"));
-        await userEvent.click(await screen.findByRole("button", { name: /Approve/ }));
-        expect(await screen.findByText(/Approved Sam Lee/)).toBeInTheDocument();
+        await userEvent.click(await screen.findByRole("button", { name: "Waiting for payment" }));
+        await waitFor(() => expect(calls.at(-1).search).toContain("status=PENDING_PAYMENT"));
+        await userEvent.click(await screen.findByRole("button", { name: "Mark paid" }));
+        expect(await screen.findByText(/Marked Sam Lee as paid/)).toBeInTheDocument();
     });
 
     it("marks dues paid, and unpaid only after confirming", async () => {
@@ -217,11 +288,11 @@ describe("admin", () => {
     it("shows why an action was refused", async () => {
         storeSession(ADMIN);
         fakeApi({
-            "GET /users/me": admin, "GET /admin/members/5": detail(waiting),
-            "POST /admin/members/5/membership/approve": [409, { message: "Already approved" }],
+            "GET /users/me": admin, "GET /admin/members/5": detail(membership()),
+            "POST /admin/members/5/membership/mark-paid": [409, { message: "Already paid" }],
         });
         renderSite("/admin/members/5");
-        await userEvent.click(await screen.findByRole("button", { name: "Approve student" }));
-        expect(await screen.findByText("Already approved")).toBeInTheDocument();
+        await userEvent.click(await screen.findByRole("button", { name: "Mark paid" }));
+        expect(await screen.findByText("Already paid")).toBeInTheDocument();
     });
 });

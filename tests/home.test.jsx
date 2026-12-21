@@ -7,8 +7,8 @@ import { fakeApi, keys, makeToken, member, membership, profile, renderSite, stor
 
 const TOKENS = { accessToken: makeToken(), refreshToken: "refresh-1", tokenType: "Bearer" };
 const JOIN_API = {
-    "POST /auth/register": [201, {}], "POST /auth/login": TOKENS,
-    "POST /users/me/membership": [201, {}], "PUT /users/me/profile": {}, "GET /users/me": member,
+    "POST /auth/register": [201, {}], "POST /auth/resend-verification": [202, null],
+    "POST /auth/login": TOKENS, "GET /users/me": member,
 };
 
 const click = (name, role = "button") => userEvent.click(screen.getByRole(role, { name }));
@@ -21,134 +21,110 @@ async function fillDetails({ email, organization, memberType }) {
     await userEvent.type(screen.getByLabelText("Last name"), "Doe");
     await userEvent.type(screen.getByLabelText(/email/i, { selector: "#email" }), email);
     if (memberType) await userEvent.selectOptions(screen.getByLabelText("I am a"), memberType);
-    await userEvent.type(screen.getByLabelText(/^School$|Employer/), organization);
+    await userEvent.type(screen.getByLabelText("Employer, school or organization"), organization);
     await userEvent.type(screen.getByLabelText("Password"), "Example@123");
 }
 
-async function goToConfirm(tier, details) {
+async function goToOptions(details) {
     renderSite("/");
-    await userEvent.click(screen.getByRole("radio", { name: new RegExp(`^${tier}\\s*(Free|\\$)`) }));
-    await next();
     await fillDetails(details);
     await next();
     await userEvent.click(screen.getByLabelText(/agree to be contacted/));
 }
 
-const STUDENT = { email: "jane@school.edu", organization: "UNH" };
-const PLUS = { email: "jane@acme.com", organization: "Acme", memberType: "Educator" };
+const EDUCATOR = { email: "jane@acme.com", organization: "Acme", memberType: "Educator" };
 
 describe("joining", () => {
-    it("takes a student from the tier to the welcome panel and the dashboard", async () => {
+    it("is the same form for everyone, and asks them to check their email", async () => {
         const calls = fakeApi(JOIN_API);
-        await goToConfirm("Student", STUDENT);
-        expect(screen.queryByText("Mentors and speakers")).not.toBeInTheDocument();
-        expect(screen.queryByLabelText(/List me/)).not.toBeInTheDocument();
-        await userEvent.click(screen.getByLabelText("A mentor in manufacturing"));
-        await next();
-        await click("Complete registration");
-
-        expect(await screen.findByText("Welcome to the network")).toBeInTheDocument();
-        expect(keys(calls)).toEqual([
-            "POST /auth/register", "POST /auth/login", "POST /users/me/membership", "PUT /users/me/profile",
-        ]);
-        expect(calls[0].body).toEqual({ firstName: "Jane", lastName: "Doe", email: "jane@school.edu", password: "Example@123" });
-        expect(calls[2].body).toEqual({ tier: "STUDENT" });
-        expect(calls[3].body).toMatchObject({ memberType: "STUDENT", options: ["FIND_A_MENTOR"], contactConsent: true });
-
-        await userEvent.click(account().getByRole("link", { name: "Go to your dashboard" }));
-        expect(await screen.findByText("Welcome, Jane")).toBeInTheDocument();
-    });
-
-    it("registers an Ambassador Plus with the listing and tells them how to pay", async () => {
-        const calls = fakeApi(JOIN_API);
-        await goToConfirm("Ambassador Plus", PLUS);
+        await goToOptions(EDUCATOR);
         await userEvent.click(screen.getByLabelText("Mentor students"));
         await userEvent.click(screen.getByLabelText(/List me/));
         await next();
-        expect(screen.getByText("Ambassador Plus ($75 for 12 months)")).toBeInTheDocument();
         expect(screen.getByText("Yes, list me")).toBeInTheDocument();
-        await click("Submit registration");
+        expect(screen.getByText("Nothing to pay now.")).toBeInTheDocument();
+        await click("Create my account");
 
-        expect(await screen.findByText(/instructions to pay your \$75 dues/)).toBeInTheDocument();
-        expect(calls[2].body).toEqual({ tier: "AMBASSADOR_PLUS" });
-        expect(calls[3].body).toMatchObject({ memberType: "EDUCATOR", listingConsent: true, options: ["MENTOR_STUDENTS"] });
+        expect(await screen.findByText("Check your email")).toBeInTheDocument();
+        expect(screen.getByText(/We sent a link to jane@acme.com/)).toBeInTheDocument();
+        expect(keys(calls)).toEqual(["POST /auth/register"]);
+        // No tier: the membership is chosen on the dashboard.
+        expect(calls[0].body).toEqual({
+            firstName: "Jane", lastName: "Doe", email: "jane@acme.com", password: "Example@123",
+            profile: {
+                memberType: "EDUCATOR", organization: "Acme", contactConsent: true, listingConsent: true,
+                options: ["MENTOR_STUDENTS"],
+            },
+        });
+        // The account is off until the link is used, so nobody is signed in yet.
+        expect(hasSession()).toBe(false);
+        expect(screen.queryByRole("link", { name: "Dashboard" })).not.toBeInTheDocument();
+    });
+
+    it("sends a new link from the check-your-email panel", async () => {
+        const calls = fakeApi(JOIN_API);
+        await goToOptions(EDUCATOR);
+        await next();
+        await click("Create my account");
+        await userEvent.click(await screen.findByRole("button", { name: "Send a new link" }));
+        expect(await screen.findByText(/A new link is on its way/)).toBeInTheDocument();
+        expect(calls[1]).toMatchObject({ key: "POST /auth/resend-verification", body: { email: "jane@acme.com" } });
     });
 
     it("stops at each step until it is complete, and sends nothing", async () => {
         const calls = fakeApi(JOIN_API);
         renderSite("/");
         await next();
-        expect(screen.getByRole("alert")).toHaveTextContent("Choose a membership tier");
-
-        await click(/^Ambassador\s*\$50/, "radio");
-        await next();
-        await next();
         expect(screen.getByText("Enter a valid email address.")).toBeInTheDocument();
         expect(screen.getByLabelText("First name")).toHaveFocus();
         expect(screen.getByLabelText("First name")).toBeInvalid();
 
-        await fillDetails(PLUS);
+        await fillDetails(EDUCATOR);
         await next();
         await next();
         expect(screen.getByRole("alert")).toHaveTextContent("agree to be contacted");
         expect(calls).toEqual([]);
     });
 
-    it("keeps the answers when going back, but starts the options over for another tier", async () => {
+    it("keeps the answers when going back", async () => {
         fakeApi(JOIN_API);
-        await goToConfirm("Ambassador", PLUS);
+        await goToOptions(EDUCATOR);
         await userEvent.click(screen.getByLabelText("Mentor students"));
         await click("Back");
         expect(screen.getByLabelText("First name")).toHaveValue(" Jane ");
         await next();
         expect(screen.getByLabelText("Mentor students")).toBeChecked();
-
-        await click("Back");
-        await click("Back");
-        await click(/^Ambassador Plus\s*\$75/, "radio");
-        await next();
-        await next();
-        expect(screen.getByLabelText("Mentor students")).not.toBeChecked();
     });
 
     it("drops mentee options when they no longer want a mentor", async () => {
         const calls = fakeApi(JOIN_API);
-        await goToConfirm("Ambassador", PLUS);
+        await goToOptions(EDUCATOR);
         const wantsMentor = screen.getByLabelText("I would also like a mentor");
         await userEvent.click(wantsMentor);
         await userEvent.click(screen.getByLabelText("A mentor in manufacturing"));
         await userEvent.click(wantsMentor);
         await next();
-        await click("Submit registration");
-        await waitFor(() => expect(calls).toHaveLength(4));
-        expect(calls[3].body.options).toEqual([]);
+        await click("Create my account");
+        await waitFor(() => expect(calls).toHaveLength(1));
+        expect(calls[0].body.profile.options).toEqual([]);
     });
 
     it("shows a duplicate email and lets them try again", async () => {
         const calls = fakeApi({ ...JOIN_API, "POST /auth/register": [409, { message: "Email already exists" }] });
-        await goToConfirm("Student", STUDENT);
+        await goToOptions(EDUCATOR);
         await next();
-        await click("Complete registration");
+        await click("Create my account");
         expect(await screen.findByRole("alert")).toHaveTextContent("Email already exists");
-        expect(screen.getByRole("button", { name: "Complete registration" })).toBeEnabled();
+        expect(screen.getByRole("button", { name: "Create my account" })).toBeEnabled();
         expect(keys(calls)).toEqual(["POST /auth/register"]);
     });
 
-    it("opens the dashboard to finish when the account was created but the membership was not saved", async () => {
-        fakeApi({ ...JOIN_API, "POST /users/me/membership": [500, { message: "Database is down" }] });
-        await goToConfirm("Student", STUDENT);
-        await next();
-        await click("Complete registration");
-        expect(await screen.findByText(/could not be saved: Database is down/)).toBeInTheDocument();
-        expect(screen.getByText("Finish your membership")).toBeInTheDocument();
-    });
-
-    it("a membership button opens the form with its tier chosen", async () => {
+    it("the membership section leads to the form", async () => {
         fakeApi({});
         renderSite("/");
-        await click("Join as Ambassador Plus", "link");
+        await click("Create your account", "link");
         expect(address()).toBe("/#join");
-        expect(account().getByRole("radio", { name: /^Ambassador Plus/ })).toBeChecked();
+        expect(screen.getByText("Your details")).toBeInTheDocument();
     });
 });
 
@@ -180,6 +156,25 @@ describe("signing in", () => {
         await signInWith();
         expect(await screen.findByRole("alert")).toHaveTextContent("Invalid email or password");
         expect(hasSession()).toBe(false);
+    });
+
+    it("offers a new link when the account is not confirmed yet", async () => {
+        const calls = fakeApi({
+            ...JOIN_API,
+            "POST /auth/login": [403, { error: "Account Not Verified", message: "Please confirm your email address first." }],
+        });
+        await signInWith();
+        expect(await screen.findByRole("alert")).toHaveTextContent("Please confirm your email address first.");
+        await click("Send a new link");
+        expect(await screen.findByText(/A new link is on its way/)).toBeInTheDocument();
+        expect(calls[1].body).toEqual({ email: "jane@school.edu" });
+    });
+
+    it("offers no new link for an account that is disabled for another reason", async () => {
+        fakeApi({ "POST /auth/login": [403, { error: "Forbidden", message: "Account is disabled" }] });
+        await signInWith();
+        expect(await screen.findByRole("alert")).toHaveTextContent("Account is disabled");
+        expect(screen.queryByRole("button", { name: "Send a new link" })).not.toBeInTheDocument();
     });
 
     it("switches between joining and signing in", async () => {

@@ -8,8 +8,8 @@ import ProfileCard from "../../components/dashboard/ProfileCard";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import StatusPill from "../../components/admin/StatusPill";
 import useCurrentUser from "../../auth/useCurrentUser";
-import { approveStudent, fetchMember, markDuesPaid, markDuesUnpaid } from "../../auth/adminApi";
-import { isAwaitingApproval, isAwaitingPayment, isPaidAmbassador, tierLabel } from "../../utils/memberDisplay";
+import { fetchMember, markDuesPaid, markDuesUnpaid } from "../../auth/adminApi";
+import { isAwaitingPayment, isPaidAmbassador, tierLabel } from "../../utils/memberDisplay";
 import { accountStatus, formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
 const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "");
@@ -34,8 +34,8 @@ function ActionPanel({ title, text, label, busyLabel, onClick, busy }) {
     );
 }
 
-// One member, for an admin: the account, the current membership with an Approve button for a waiting
-// student, the profile, and every membership they have had.
+// One member, for an admin: the account, the current membership with a Mark paid button when its dues
+// are not paid yet, the profile, and every membership they have had.
 export default function Member() {
     const { userId } = useParams();
     const { user, error, reload } = useCurrentUser();
@@ -80,8 +80,6 @@ export default function Member() {
         }
     }
 
-    const handleApprove = () => runAction(approveStudent, (membership) =>
-        `Approved. The membership is active until ${formatDate(membership.expiresAt)}.`);
     const handleMarkPaid = () => runAction(markDuesPaid, (membership) =>
         `Marked as paid. The membership is active until ${formatDate(membership.expiresAt)}.`);
     const handleMarkUnpaid = () => runAction(markDuesUnpaid, () =>
@@ -110,17 +108,6 @@ export default function Member() {
                                 {fullName(member)}
                             </h1>
                             <p className="mb-6 break-all text-[#5A6072]">{member.email}</p>
-
-                            {isAwaitingApproval(current) && (
-                                <ActionPanel
-                                    title="Waiting for approval"
-                                    text="Student memberships are free. Approving starts the membership today, and it renews in 12 months."
-                                    label="Approve student"
-                                    busyLabel="Approving..."
-                                    onClick={handleApprove}
-                                    busy={busy}
-                                />
-                            )}
 
                             {isAwaitingPayment(current) && (
                                 <ActionPanel
