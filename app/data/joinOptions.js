@@ -1,8 +1,18 @@
 export const TIERS = [
-    { name: "Student", price: "Free", note: "School email required" },
-    { name: "Ambassador", price: "$50", note: "12-month membership" },
-    { name: "Ambassador Plus", price: "$75", note: "12-month membership" },
+    { name: "Free", price: "$0", note: "Newsletter, program updates and spotlights. No end date, and no toolkit." },
+    { name: "Ambassador", price: "$50", note: "The Ambassador Toolkit, member events, mentoring and introductions, for 12 months." },
+    { name: "Ambassador Plus", price: "$75", note: "Everything in Ambassador, with early registration and priority requests, for 12 months." },
 ];
+
+// Professors and staff use newhaven.edu, students unh.newhaven.edu.
+const isNewHavenEmail = (email) => /@(unh\.)?newhaven\.edu$/i.test(email);
+
+// What a tier costs this member. Ambassador is free for the University of New Haven,
+// once the address is confirmed. The API has the same rule and decides.
+export function priceFor(tierName, user) {
+    if (tierName === "Ambassador" && user.emailVerified && isNewHavenEmail(user.email)) return "Free";
+    return TIERS.find((tier) => tier.name === tierName).price;
+}
 
 export const MEMBER_TYPES = [
     "Manufacturing employee",
@@ -29,7 +39,7 @@ export const MENTEE_OPTIONS = [
 
 // What the API calls each choice. The form shows the text on the left; the API stores the name on the right.
 export const TIER_TO_API = {
-    "Student": "STUDENT",
+    "Free": "FREE",
     "Ambassador": "AMBASSADOR",
     "Ambassador Plus": "AMBASSADOR_PLUS",
 };

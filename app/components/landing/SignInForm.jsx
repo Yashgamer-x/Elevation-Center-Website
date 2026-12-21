@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { signIn } from "../../auth/session";
 import Field from "./Field";
 import ForgotPasswordForm from "./ForgotPasswordForm";
+import ResendVerification from "./ResendVerification";
 
 export default function SignInForm({ onJoin }) {
     const navigate = useNavigate();
@@ -14,11 +15,14 @@ export default function SignInForm({ onJoin }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    // The address of an account that still has to be confirmed, after trying to sign in to it.
+    const [unverified, setUnverified] = useState("");
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(event) {
         event.preventDefault();
         setError("");
+        setUnverified("");
         setLoading(true);
 
         try {
@@ -26,6 +30,7 @@ export default function SignInForm({ onJoin }) {
             navigate(next);
         } catch (apiError) {
             setError(apiError.message);
+            if (apiError.code === "Account Not Verified") setUnverified(email.trim());
             setLoading(false);
         }
     }
@@ -55,6 +60,7 @@ export default function SignInForm({ onJoin }) {
                 required
             />
             {error && <p className="alert" role="alert">{error}</p>}
+            {unverified && <ResendVerification email={unverified}/>}
             <div className="nav">
                 <button type="submit" className="btn cu full" disabled={loading}>
                     {loading ? "Signing in..." : "Sign in"}
