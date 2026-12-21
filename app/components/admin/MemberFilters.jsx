@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { STATUS_OPTIONS, TIER_OPTIONS } from "../../utils/memberDisplay";
 
-// The two lists an admin works through: students to approve and Ambassadors whose dues to record.
+// The list an admin works through: Ambassadors whose dues to record.
 const QUICK_FILTERS = [
-    { status: "PENDING_VERIFICATION", label: "Students waiting for approval" },
     { status: "PENDING_PAYMENT", label: "Waiting for payment" },
 ];
 

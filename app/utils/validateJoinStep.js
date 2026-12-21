@@ -8,15 +8,14 @@ export const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[_@$!%*?&-]
 
 const isBetween = (text, min, max) => text.length >= min && text.length <= max;
 
-function emailError(email, isStudent) {
+function emailError(email) {
     if (!EMAIL_PATTERN.test(email)) return "Enter a valid email address.";
     if (email.length > 100) return "Email must be 100 characters or fewer.";
-    if (isStudent && !email.toLowerCase().endsWith(".edu")) return "Use your school email address, ending in .edu.";
     return "";
 }
 
-function organizationError(organization, isStudent) {
-    if (!organization) return isStudent ? "Enter your school." : "Enter your employer or organization.";
+function organizationError(organization) {
+    if (!organization) return "Enter your employer, school or organization.";
     if (organization.length > 150) return "Use 150 characters or fewer.";
     return "";
 }
@@ -32,13 +31,12 @@ export function passwordError(password) {
 
 // Checks the Details step. Returns { fieldName: message } with only the fields that need fixing, in page order.
 export function validateDetails(formData) {
-    const isStudent = formData.tier === "Student";
     const errors = {
         firstName: isBetween(formData.firstName.trim(), 2, 50) ? "" : "Enter your first name (2 to 50 characters).",
         lastName: isBetween(formData.lastName.trim(), 2, 50) ? "" : "Enter your last name (2 to 50 characters).",
-        email: emailError(formData.email.trim(), isStudent),
-        memberType: isStudent || formData.memberType ? "" : "Select the option that fits you best.",
-        organization: organizationError(formData.organization.trim(), isStudent),
+        email: emailError(formData.email.trim()),
+        memberType: formData.memberType ? "" : "Select the option that fits you best.",
+        organization: organizationError(formData.organization.trim()),
         password: passwordError(formData.password),
     };
     return Object.fromEntries(Object.entries(errors).filter(([, message]) => message));

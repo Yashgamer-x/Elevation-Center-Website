@@ -20,14 +20,6 @@ export function fetchMember(userId) {
     return authRequest(`/api/v1/admin/members/${encodeURIComponent(userId)}`);
 }
 
-// POST /api/v1/admin/members/{userId}/membership/approve. Only works for a student waiting for verification
-// (a 409 otherwise). Returns the membership, now ACTIVE for 12 months.
-export function approveStudent(userId) {
-    return authRequest(`/api/v1/admin/members/${encodeURIComponent(userId)}/membership/approve`, {
-        method: "POST",
-    });
-}
-
 // POST /api/v1/admin/members/{userId}/membership/mark-paid. Only for an Ambassador or Ambassador Plus waiting
 // for payment (a 409 otherwise). Returns the membership, now ACTIVE and paid for 12 months.
 export function markDuesPaid(userId) {

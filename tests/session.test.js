@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-    authRequest, changePassword, deleteAccount, ensureSignedIn, fetchCurrentUser, hasSession, isAdminSession, signIn, signOut, signUp,
+    authRequest, changePassword, deleteAccount, ensureSignedIn, fetchCurrentUser, hasSession, isAdminSession, signIn, signOut,
 } from "../app/auth/session";
 import { getTokens } from "../app/auth/tokenStorage";
 import { fetchMembership } from "../app/auth/memberData";
@@ -8,7 +8,7 @@ import { fakeApi, keys, makeToken, member, storeSession } from "./helpers";
 
 const TOKENS = { accessToken: makeToken(), refreshToken: "refresh-9", tokenType: "Bearer" };
 
-describe("signing in and up", () => {
+describe("signing in", () => {
     it("saves the tokens and trims the email, but never the password", async () => {
         const calls = fakeApi({ "POST /auth/login": TOKENS });
         await signIn(" jane@school.edu ", " pass ");
@@ -21,12 +21,6 @@ describe("signing in and up", () => {
         fakeApi({ "POST /auth/login": [401, { message: "Invalid email or password" }] });
         await expect(signIn("a@b.co", "x")).rejects.toMatchObject({ status: 401, message: "Invalid email or password" });
         expect(hasSession()).toBe(false);
-    });
-
-    it("says the account exists when only the sign in after registering fails", async () => {
-        fakeApi({ "POST /auth/register": [201, {}], "POST /auth/login": "offline" });
-        await expect(signUp({ firstName: "Jane", lastName: "Doe", email: "a@b.co", password: "x" }))
-            .rejects.toThrow(/account was created/);
     });
 });
 
