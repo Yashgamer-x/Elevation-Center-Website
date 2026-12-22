@@ -1,4 +1,4 @@
-import { MEMBER_TYPES, MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
+import { LISTING_HINT, MEMBER_TYPES, MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
 import Field from "./Field";
 
 // The three steps of the join form. JoinForm holds the answers and decides which step is shown.
@@ -91,7 +91,7 @@ export function OptionsStep({ formData, error, onToggleOption, onWantsMentorChan
                 />
                 <Checkbox
                     label="List me on the Ambassador page."
-                    note="Optional. Your name will appear on the program website."
+                    note={LISTING_HINT}
                     checked={formData.listing}
                     onChange={(checked) => onFieldChange("listing", checked)}
                 />
@@ -109,7 +109,7 @@ export function ConfirmStep({ formData }) {
         ["Member type", formData.memberType],
         ["Options", formData.options.join(", ") || "None selected"],
         ["Contact and introductions", "Agreed"],
-        ["Ambassador page", formData.listing ? "Yes, list me" : "No, do not list me"],
+        ["Ambassador page", formData.listing ? "Yes, show my name, occupation and organization" : "No, do not list me"],
     ];
 
     return(

@@ -14,7 +14,7 @@ export function fetchMembership() {
     return authRequest("/api/v1/users/me/membership").catch(nullWhenMissing);
 }
 
-// { id, memberType, organization, contactConsent, listingConsent, options, createdAt, updatedAt }
+// { id, memberType, organization, contactConsent, listingConsent, listingDetailsConsent, options, createdAt, updatedAt }
 export function fetchProfile() {
     return authRequest("/api/v1/users/me/profile").catch(nullWhenMissing);
 }
@@ -36,6 +36,8 @@ function toProfile(formData) {
         organization: formData.organization.trim(),
         contactConsent: formData.consent,
         listingConsent: formData.listing,
+        // The form names every detail the Ambassador page shows (LISTING_HINT), so one checkbox agrees to them all.
+        listingDetailsConsent: formData.listing,
         options: formData.options.map((option) => OPTION_TO_API[option]).filter(Boolean),
     };
 }
@@ -47,9 +49,11 @@ export function saveProfile(formData) {
 
 // Changes the member's options and, when given, the Ambassador page listing, and nothing else:
 // PATCH /api/v1/users/me/profile. options is the complete list to keep, in the form's wording.
-export function updatePreferences({ options, listingConsent }) {
+// listingDetailsConsent is whether the page also shows the occupation and organization, not only the name.
+export function updatePreferences({ options, listingConsent, listingDetailsConsent }) {
     const body = { options: options.map((option) => OPTION_TO_API[option]).filter(Boolean) };
     if (listingConsent !== undefined) body.listingConsent = listingConsent;
+    if (listingDetailsConsent !== undefined) body.listingDetailsConsent = listingDetailsConsent;
 
     return authRequest("/api/v1/users/me/profile", { method: "PATCH", body });
 }
