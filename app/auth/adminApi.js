@@ -68,8 +68,20 @@ export function deleteEvent(eventId) {
     return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`, { method: "DELETE" });
 }
 
-// GET /api/v1/admin/events/{eventId}/registrations: who has a place, by last name.
-// Returns { members: [{ userId, firstName, lastName, email, tier, registeredAt }], page, size, totalMembers, totalPages }.
-export function listRegistrations(eventId, { page = 0, size = 50 } = {}) {
-    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}/registrations?${new URLSearchParams({ page, size })}`);
+// GET /api/v1/admin/events/{eventId}/registrations: who has a place, by last name. search is part of a name or email.
+// Returns { members: [{ userId, firstName, lastName, email, tier, registeredAt, attendedAt }], attended, checkInOpen,
+// page, size, totalMembers, totalPages }. attended counts everyone who is checked in, whatever the search is.
+export function listRegistrations(eventId, { search, page = 0, size = 50 } = {}) {
+    const params = new URLSearchParams({ page, size });
+    if (search?.trim()) params.set("search", search.trim());
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}/registrations?${params}`);
+}
+
+// PUT (check in) or DELETE (undo) /api/v1/admin/events/{eventId}/registrations/{userId}/attendance. A 409 before the day
+// of the event or when it is cancelled, and a 404 when the member is no longer registered.
+export function setAttendance(eventId, userId, attended) {
+    return authRequest(
+        `/api/v1/admin/events/${encodeURIComponent(eventId)}/registrations/${encodeURIComponent(userId)}/attendance`,
+        { method: attended ? "PUT" : "DELETE" },
+    );
 }
