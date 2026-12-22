@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { suggestedDates, toEventRequest, validateEvent } from "../app/utils/eventForm";
+import { closedReason, suggestedDates, toEventForm, toEventRequest, validateEvent } from "../app/utils/eventForm";
 import { formatEventTime, fromConnecticutInput, toConnecticutInput } from "../app/utils/eventTime";
 import { admin, fakeApi, keys, member, renderSite, storeSession } from "./helpers";
 
@@ -86,7 +86,7 @@ describe("checking an event", () => {
 const saved = {
     id: 12, title: "Tour of Acme", format: "PLANT_EXPERIENCE", description: "Walk the shop floor.", host: "Acme",
     location: "West Haven, CT", startsAt: "2098-03-18T22:00:00Z", capacity: 25,
-    plusRegistrationOpensAt: "2098-02-01T14:00:00Z", registrationOpensAt: "2098-02-04T14:00:00Z",
+    plusRegistrationOpensAt: "2098-02-01T14:00:00Z", registrationOpensAt: "2098-02-04T14:00:00Z", cancelledAt: null,
 };
 const page = (events, changes) => ({ events, page: 0, size: 20, totalEvents: events.length, totalPages: 1, ...changes });
 
@@ -99,7 +99,7 @@ function signInAsAdmin(routes) {
 const setDate = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("the Events page", () => {
-    it.each(["/admin/events", "/admin/events/new"])("%s refuses a member without asking the server", async (path) => {
+    it.each(["/admin/events", "/admin/events/new", "/admin/events/12"])("%s refuses a member without asking the server", async (path) => {
         storeSession();
         const calls = fakeApi({ "GET /users/me": member });
         renderSite(path);
@@ -200,5 +200,102 @@ describe("the New event form", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent("Title is not allowed");
         expect(screen.getByLabelText("Title")).toHaveValue("Tour of Acme");
         await waitFor(() => expect(screen.getByRole("button", { name: "Create event" })).toBeEnabled());
+    });
+});
+
+describe("one event", () => {
+    const cancelled = { ...saved, cancelledAt: "2098-01-10T15:30:00Z" };
+    const ONE = "GET /admin/events/12";
+
+    it("is closed once it is cancelled or has started", () => {
+        const start = Date.parse(saved.startsAt);
+        expect(closedReason(saved, start - 1)).toBe("");
+        expect(closedReason(saved, start)).toMatch(/already started/);
+        expect(closedReason(cancelled, start - 1)).toMatch(/is cancelled/);
+    });
+
+    it("comes out of the form as it went in", () => {
+        for (const event of [saved, { ...saved, plusRegistrationOpensAt: null }]) {
+            const { id, cancelledAt, ...details } = event;
+            const request = toEventRequest(toEventForm(event));
+            for (const [field, value] of Object.entries(request)) {
+                expect(typeof value === "string" ? value.replace(".000Z", "Z") : value).toEqual(details[field]);
+            }
+            expect(Object.keys(request).sort()).toEqual(Object.keys(details).sort());
+        }
+    });
+
+    it("can be changed from the list", async () => {
+        const calls = signInAsAdmin({
+            "GET /admin/events": page([saved]), [ONE]: saved,
+            "PUT /admin/events/12": ({ body }) => ({ ...saved, ...body }),
+        });
+        renderSite("/admin/events");
+        await userEvent.click(await screen.findByRole("link", { name: "Tour of Acme" }));
+        const title = await screen.findByLabelText("Title");
+        await userEvent.clear(title);
+        await userEvent.type(title, "Tour of Zenith");
+        setDate("Starts", "2098-04-18T18:00");
+        await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
+        expect(await screen.findByText("Tour of Zenith was updated.")).toBeInTheDocument();
+        expect(calls.find((call) => call.key === "PUT /admin/events/12").body).toMatchObject({
+            title: "Tour of Zenith", startsAt: "2098-04-18T22:00:00.000Z", capacity: 25,
+            // Moving the event never moves dates that were saved before.
+            registrationOpensAt: "2098-02-04T14:00:00.000Z", plusRegistrationOpensAt: "2098-02-01T14:00:00.000Z",
+        });
+    });
+
+    it("is cancelled only after asking again", async () => {
+        const calls = signInAsAdmin({
+            [ONE]: saved, "POST /admin/events/12/cancel": cancelled, "GET /admin/events": page([cancelled]),
+        });
+        renderSite("/admin/events/12");
+        await userEvent.click(await screen.findByRole("button", { name: "Cancel event" }));
+        await userEvent.click(screen.getByRole("button", { name: "Keep event" }));
+        expect(keys(calls)).not.toContain("POST /admin/events/12/cancel");
+        await userEvent.click(screen.getByRole("button", { name: "Cancel event" }));
+        await userEvent.click(screen.getByRole("button", { name: "Yes, cancel it for good" }));
+        expect(await screen.findByText("Tour of Acme was cancelled.")).toBeInTheDocument();
+        expect(await screen.findByText("Cancelled")).toBeInTheDocument();
+    });
+
+    it("is deleted only after asking again", async () => {
+        const calls = signInAsAdmin({
+            [ONE]: saved, "DELETE /admin/events/12": [204], "GET /admin/events": page([], { totalPages: 0 }),
+        });
+        renderSite("/admin/events/12");
+        await userEvent.click(await screen.findByRole("button", { name: "Delete event" }));
+        expect(screen.getByRole("button", { name: "Keep event" })).toHaveFocus();
+        expect(keys(calls)).not.toContain("DELETE /admin/events/12");
+        await userEvent.click(screen.getByRole("button", { name: "Yes, delete it for good" }));
+        expect(await screen.findByText("Tour of Acme was deleted.")).toBeInTheDocument();
+        expect(await screen.findByText("No events yet.")).toBeInTheDocument();
+    });
+
+    it("shows why the server refused to cancel", async () => {
+        signInAsAdmin({ [ONE]: saved, "POST /admin/events/12/cancel": [409, { message: "Already started" }] });
+        renderSite("/admin/events/12");
+        await userEvent.click(await screen.findByRole("button", { name: "Cancel event" }));
+        await userEvent.click(screen.getByRole("button", { name: "Yes, cancel it for good" }));
+        expect(await screen.findByRole("alert")).toHaveTextContent("Already started");
+        expect(address()).toBe("/admin/events/12");
+    });
+
+    it.each([
+        ["cancelled", cancelled, /is cancelled/],
+        ["started", { ...saved, startsAt: "2026-01-10T15:30:00Z" }, /already started/],
+    ])("only shows the details of a %s event", async (_, event, reason) => {
+        signInAsAdmin({ [ONE]: event });
+        renderSite("/admin/events/12");
+        expect(await screen.findByText(reason)).toBeInTheDocument();
+        expect(screen.getByText("Walk the shop floor.")).toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: /Save|Cancel/ })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Delete event" })).toBeInTheDocument();
+    });
+
+    it("says so when it does not exist", async () => {
+        signInAsAdmin({ [ONE]: [404, { message: "No event with id 12" }] });
+        renderSite("/admin/events/12");
+        expect(await screen.findByRole("alert")).toHaveTextContent("No event with id 12");
     });
 });

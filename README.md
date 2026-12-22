@@ -61,6 +61,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first | Admins |
 | `/admin/events/new` | Create an event | Admins |
+| `/admin/events/:eventId` | Change, cancel or delete an event | Admins |
 
 **Everyone signs up the same way.** The join form asks for the person's details and options, never for a tier or a
 payment. Once the account is confirmed, the member signs in and chooses a membership on the dashboard.
@@ -182,6 +183,11 @@ also suggests early registration for Ambassador Plus 3 days before that. A date 
 never suggested: registration then opens today, without early registration if no head start is left. Admins can change
 both, or leave early registration empty. The numbers are in `app/utils/eventForm.js`.
 
+**Changing and cancelling.** Admins can do both until the event starts. A cancelled event stays in the list, marked
+"Cancelled". Cancelling cannot be undone, and nobody is emailed about it, so the team has to tell people.
+
+**Deleting** removes an event completely, for one that was created by mistake. It works at any time and cannot be undone.
+
 ## Contact
 
 The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
@@ -197,5 +203,5 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Events: editing and cancelling, public event pages, registration and check-in.
+- Events: public event pages, registration and check-in.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.

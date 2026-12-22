@@ -14,6 +14,13 @@ export const EMPTY_EVENT = {
     registrationOpensAt: "", plusRegistrationOpensAt: "",
 };
 
+// Why an event can no longer be changed, or "" when it still can.
+export function closedReason(event, now = Date.now()) {
+    if (event.cancelledAt) return "This event is cancelled, so it can no longer be changed.";
+    if (Date.parse(event.startsAt) <= now) return "This event has already started, so it can no longer be changed.";
+    return "";
+}
+
 // Registration opens about 6 weeks before an event. For plant experiences, Ambassador Plus members get a few days more.
 const OPENS_DAYS_BEFORE = 42;
 const PLUS_EXTRA_DAYS = 3;
@@ -79,6 +86,19 @@ export function validateEvent(form, now = Date.now()) {
     }
     return errors;
 }
+
+// A saved event as the form shows it.
+export const toEventForm = (event) => ({
+    title: event.title,
+    format: formatLabel(event.format),
+    description: event.description,
+    host: event.host,
+    location: event.location,
+    startsAt: toConnecticutInput(event.startsAt),
+    capacity: String(event.capacity),
+    registrationOpensAt: toConnecticutInput(event.registrationOpensAt),
+    plusRegistrationOpensAt: event.plusRegistrationOpensAt ? toConnecticutInput(event.plusRegistrationOpensAt) : "",
+});
 
 // The checked form as the API takes it.
 export const toEventRequest = (form) => ({
