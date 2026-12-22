@@ -47,7 +47,7 @@ export default function Events() {
                     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                         <div>
                             <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">Events</h1>
-                            <p className="text-[#5A6072]">Every event, latest first. Open one to change, cancel or delete it. Times are Connecticut time.</p>
+                            <p className="text-[#5A6072]">Every event, latest first. Open one to change, cancel or delete it, or its count to see who registered. Times are Connecticut time.</p>
                         </div>
                         <Link
                             to="/admin/events/new"
