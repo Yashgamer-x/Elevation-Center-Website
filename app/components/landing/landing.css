@@ -145,6 +145,14 @@ html:has(.landing){scroll-behavior:smooth}
   .event .note{margin:28px 0 0}
   .event .about{margin:24px 0 28px;white-space:pre-line;overflow-wrap:anywhere}
   .event .sum{background:var(--white)}
+  .flag.full{background:var(--navy)}
+  .event .reg p{margin:0}
+  .event .reg .btn,.event .note .alert+.btn{margin-top:14px}
+  .event .reg a.btn{color:var(--white);text-decoration:none}
+  .event .reg > p{margin-top:14px}
+  .choices{display:flex;flex-wrap:wrap;gap:0 12px}
+  .btn.danger{background:var(--err);color:var(--white)}
+  .btn.danger:hover{background:#8f1f19}
 
   /* join and sign in */
   .join .col{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
