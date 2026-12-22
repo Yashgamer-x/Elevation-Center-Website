@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { hasSession } from "../app/auth/session";
@@ -149,6 +149,17 @@ describe("the Free tier", () => {
         expect(await screen.findByText(/come with an Ambassador membership/)).toBeInTheDocument();
         expect(screen.getByLabelText("Mentor students")).toBeEnabled();
     });
+});
+
+it("can visit the main website and come back without signing out", async () => {
+    storeSession();
+    fakeApi(MEMBER_API);
+    renderSite("/dashboard");
+    await userEvent.click(await screen.findByRole("link", { name: "Main website" }));
+    await waitFor(() => expect(address()).toBe("/"));
+    expect(hasSession()).toBe(true);
+    await userEvent.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Dashboard" }));
+    await waitFor(() => expect(address()).toBe("/dashboard"));
 });
 
 describe("settings", () => {
