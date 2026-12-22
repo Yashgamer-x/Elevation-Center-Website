@@ -35,3 +35,14 @@ export function markDuesUnpaid(userId) {
         method: "POST",
     });
 }
+
+// GET /api/v1/admin/events: every event, latest start date first.
+// Returns { events, page, size, totalEvents, totalPages }.
+export function listEvents({ page = 0, size = 20 } = {}) {
+    return authRequest(`/api/v1/admin/events?${new URLSearchParams({ page, size })}`);
+}
+
+// POST /api/v1/admin/events. Takes what toEventRequest (utils/eventForm.js) returns, and returns the saved event.
+export function createEvent(event) {
+    return authRequest("/api/v1/admin/events", { method: "POST", body: event });
+}

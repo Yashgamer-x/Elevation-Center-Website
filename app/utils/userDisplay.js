@@ -9,6 +9,12 @@ export const roleNames = (roles) => roles.map((role) => ROLE_NAMES[role] ?? role
 // Takes a user from /users/me (roles) or from the admin endpoints (role).
 export const isAdmin = (user) => Boolean(user?.roles?.includes("ROLE_ADMIN") || user?.role === "ADMIN");
 
+// The admin screens, for the menus.
+export const ADMIN_PAGES = [
+    { to: "/admin/members", label: "Members" },
+    { to: "/admin/events", label: "Events" },
+];
+
 export const fullName = (user) => [user.firstName, user.lastName].filter(Boolean).join(" ");
 
 // "ML" for Maria Lopez. Array.from keeps letters that JavaScript stores as two characters whole.

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import Icon from "../Icon";
-import { isAdmin } from "../../utils/userDisplay";
+import { ADMIN_PAGES, isAdmin } from "../../utils/userDisplay";
 
 function initials(user) {
     const letters = `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`;
@@ -64,15 +64,16 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                         {name && <p className="text-sm font-semibold">{name}</p>}
                         <p className="break-all text-[13px] text-[#5A6072]">{user.email}</p>
                     </div>
-                    {isAdmin(user) && (
+                    {isAdmin(user) && ADMIN_PAGES.map(({ to, label }) => (
                         <Link
-                            to="/admin/members"
+                            key={to}
+                            to={to}
                             onClick={() => setOpen(false)}
                             className="block px-4 py-2.5 text-sm hover:bg-[#F7F3EC]"
                         >
-                            Members
+                            {label}
                         </Link>
-                    )}
+                    ))}
                     <Link
                         to="/settings"
                         onClick={() => setOpen(false)}

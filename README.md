@@ -1,7 +1,7 @@
 # The Elevation Center: member website
 
 The website for Connecticut Manufacturing Ambassadors: the public home page, joining, signing in, the member dashboard, settings, the
-Ambassador Toolkit and the admin Members screen. Built with React Router (server-side rendering), Vite and
+Ambassador Toolkit and the admin Members and Events screens. Built with React Router (server-side rendering), Vite and
 Tailwind CSS.
 
 The website stores no member data itself. Everything goes through the Spring Boot API in the `ElevationCenter`
@@ -59,6 +59,8 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with filters and search; mark dues paid | Admins |
 | `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
+| `/admin/events` | Every event, latest first | Admins |
+| `/admin/events/new` | Create an event | Admins |
 
 **Everyone signs up the same way.** The join form asks for the person's details and options, never for a tier or a
 payment. Once the account is confirmed, the member signs in and chooses a membership on the dashboard.
@@ -167,6 +169,19 @@ permission, so it has to name everything a card shows. Members who ticked it whe
 by name only, until they tick "Also show my occupation..." in Settings. To show something new on the cards, ask for it the
 same way first.
 
+## Events
+
+Admins create events on `/admin/events/new`. Only active Ambassador and Ambassador Plus members will be able to register;
+that part, and the public event pages, are not built yet.
+
+**Times are Connecticut time**, on the form and in the list, whatever the computer's own time zone is. The API stores exact
+moments (`app/utils/eventTime.js` converts between the two).
+
+**Registration dates.** The form suggests opening registration at 9 AM, 6 weeks before the event. For plant experiences it
+also suggests early registration for Ambassador Plus 3 days before that. A date that has already passed is
+never suggested: registration then opens today, without early registration if no head start is left. Admins can change
+both, or leave early registration empty. The numbers are in `app/utils/eventForm.js`.
+
 ## Contact
 
 The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
@@ -182,5 +197,5 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Event pages and registration.
+- Events: editing and cancelling, public event pages, registration and check-in.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.
