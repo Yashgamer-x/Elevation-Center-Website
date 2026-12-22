@@ -46,3 +46,24 @@ export function listEvents({ page = 0, size = 20 } = {}) {
 export function createEvent(event) {
     return authRequest("/api/v1/admin/events", { method: "POST", body: event });
 }
+
+// GET /api/v1/admin/events/{eventId}
+export function fetchEvent(eventId) {
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`);
+}
+
+// PUT /api/v1/admin/events/{eventId}. Replaces every detail and returns the event. A 409 when it is cancelled or has
+// started.
+export function updateEvent(eventId, event) {
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`, { method: "PUT", body: event });
+}
+
+// POST /api/v1/admin/events/{eventId}/cancel. Cannot be undone. A 409 as above.
+export function cancelEvent(eventId) {
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}/cancel`, { method: "POST" });
+}
+
+// DELETE /api/v1/admin/events/{eventId}. Removes it for good, whatever its state.
+export function deleteEvent(eventId) {
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`, { method: "DELETE" });
+}

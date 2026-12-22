@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { formatLabel } from "../../utils/eventForm";
 import { formatEventTime } from "../../utils/eventTime";
 
@@ -24,7 +25,14 @@ export default function EventsTable({ events }) {
                     {events.map((event) => (
                         <tr key={event.id} className="align-top">
                             <td className="max-w-xs px-4 py-3 break-words">
-                                <span className="font-semibold">{event.title}</span>
+                                <Link to={`/admin/events/${event.id}`} className="font-semibold text-[#2B3F66] hover:underline">
+                                    {event.title}
+                                </Link>
+                                {event.cancelledAt && (
+                                    <span className="ml-2 rounded bg-[#b3261e] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                        Cancelled
+                                    </span>
+                                )}
                                 <span className="block text-[13px] text-[#5A6072]">{event.host}, {event.location}</span>
                             </td>
                             <td className="px-4 py-3">{formatLabel(event.format)}</td>

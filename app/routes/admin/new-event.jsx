@@ -12,7 +12,7 @@ export default function NewEvent() {
 
     async function handleSave(event) {
         const created = await createEvent(event);
-        navigate("/admin/events", { state: { createdTitle: created.title } });
+        navigate("/admin/events", { state: { notice: `${created.title} was created.` } });
     }
 
     return(

@@ -12,7 +12,7 @@ import { isAdmin } from "../../utils/userDisplay";
 export default function Events() {
     const { user, error, reload } = useCurrentUser();
     const admin = isAdmin(user);
-    const createdTitle = useLocation().state?.createdTitle; // set by the New event page
+    const notice = useLocation().state?.notice; // set by the pages that create, change, cancel or delete an event
 
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Math.max(0, Number.parseInt(searchParams.get("page") ?? "0", 10) || 0);
@@ -47,7 +47,7 @@ export default function Events() {
                     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                         <div>
                             <h1 className="mb-1.5 text-3xl font-normal font-[Georgia] text-[#14213D]">Events</h1>
-                            <p className="text-[#5A6072]">Every event, latest first. Times are Connecticut time.</p>
+                            <p className="text-[#5A6072]">Every event, latest first. Open one to change, cancel or delete it. Times are Connecticut time.</p>
                         </div>
                         <Link
                             to="/admin/events/new"
@@ -57,9 +57,9 @@ export default function Events() {
                         </Link>
                     </div>
 
-                    {createdTitle && (
+                    {notice && (
                         <p role="status" className="mb-4 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm break-words">
-                            {createdTitle} was created.
+                            {notice}
                         </p>
                     )}
                     {listError && (

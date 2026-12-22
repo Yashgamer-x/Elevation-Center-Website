@@ -13,4 +13,5 @@ export default [
   route("admin/members/:userId", "routes/admin/member.jsx"),
   route("admin/events", "routes/admin/events.jsx"),
   route("admin/events/new", "routes/admin/new-event.jsx"),
+  route("admin/events/:eventId", "routes/admin/event.jsx"),
 ];

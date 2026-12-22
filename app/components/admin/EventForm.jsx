@@ -3,16 +3,20 @@ import { Link } from "react-router";
 import FormInput from "../FormInput";
 import PrimaryButton from "../PrimaryButton";
 import SelectInput from "../SelectInput";
-import { EMPTY_EVENT, EVENT_FORMATS, suggestedDates, toEventRequest, validateEvent } from "../../utils/eventForm";
+import { EMPTY_EVENT, EVENT_FORMATS, suggestedDates, toEventForm, toEventRequest, validateEvent } from "../../utils/eventForm";
 
 const LAST_TIME = "2999-12-31T23:59";
 
-// onSave gets the event as the API takes it. When it throws, its message is shown and the form stays as it was.
-export default function EventForm({ onSave, submitLabel }) {
+// Pass the saved event to change it, or none for a new one. onSave gets the event as the API takes it. When it throws,
+// its message is shown and the form stays as it was.
+export default function EventForm({ event: savedEvent, onSave, submitLabel }) {
     const formRef = useRef(null);
-    const [form, setForm] = useState(EMPTY_EVENT);
+    const [form, setForm] = useState(() => (savedEvent ? toEventForm(savedEvent) : EMPTY_EVENT));
     // The registration dates follow the format and start date until the admin types their own.
-    const [ownDates, setOwnDates] = useState({});
+    // A saved event has its own already.
+    const [ownDates, setOwnDates] = useState(() => (
+        savedEvent ? { registrationOpensAt: true, plusRegistrationOpensAt: true } : {}
+    ));
     const [errors, setErrors] = useState({});
     const [saveError, setSaveError] = useState("");
     const [saving, setSaving] = useState(false);
@@ -91,7 +95,7 @@ export default function EventForm({ onSave, submitLabel }) {
 
             <div className="flex flex-wrap items-center gap-5">
                 <PrimaryButton type="submit" disabled={saving}>{saving ? "Saving..." : submitLabel}</PrimaryButton>
-                <Link to="/admin/events" className="text-sm font-semibold text-[#2B3F66] hover:underline">Cancel</Link>
+                <Link to="/admin/events" className="text-sm font-semibold text-[#2B3F66] hover:underline">Back to events</Link>
             </div>
         </form>
     );
