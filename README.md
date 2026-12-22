@@ -52,7 +52,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/` | Public home page. It has a section where people join (`/#join`, three steps: details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/ambassadors` | The members who agreed to be listed: name, occupation, and employer or school | Everyone |
 | `/events` | Upcoming events, soonest first, cancelled ones marked | Everyone |
-| `/events/:eventId` | One event: details and when registration opens. Keeps working after the event | Everyone |
+| `/events/:eventId` | One event: details, registering and cancelling. Keeps working after the event | Everyone; active Ambassador and Ambassador Plus members register |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |
@@ -174,8 +174,11 @@ same way first.
 
 ## Events
 
-Admins create events on `/admin/events/new`. Only active Ambassador and Ambassador Plus members will be able to register;
-that part is not built yet. Everyone can see the events on `/events`, without signing in.
+Admins create events on `/admin/events/new`. Everyone can see them on `/events`, without signing in.
+
+**Registering.** Active Ambassador and Ambassador Plus members register on the event's page, and can cancel there until it
+starts. Everyone else sees why they cannot, with a link to their membership when that is the reason. The API decides all of
+this (`GET /api/v1/events/{eventId}/registration`); the website only shows the answer. No emails are sent.
 
 **Times are Connecticut time**, on the form and in the list, whatever the computer's own time zone is. The API stores exact
 moments (`app/utils/eventTime.js` converts between the two).
@@ -188,7 +191,8 @@ both, or leave early registration empty. The numbers are in `app/utils/eventForm
 **Changing and cancelling.** Admins can do both until the event starts. A cancelled event stays in the list, marked
 "Cancelled". Cancelling cannot be undone, and nobody is emailed about it, so the team has to tell people.
 
-**Deleting** removes an event completely, for one that was created by mistake. It works at any time and cannot be undone.
+**Deleting** removes an event completely, for one that was created by mistake. It works at any time and cannot be undone,
+but not once members have registered: cancel the event instead.
 
 ## Contact
 
@@ -205,5 +209,5 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Events: registration and check-in.
+- Events: who registered, and check-in.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.
