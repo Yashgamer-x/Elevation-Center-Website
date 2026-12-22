@@ -3,6 +3,7 @@ import { index, route } from "@react-router/dev/routes";
 export default [
   index("routes/index.jsx"),
   route("signin", "routes/signin.jsx"),
+  route("ambassadors", "routes/ambassadors.jsx"),
   route("reset-password", "routes/reset-password.jsx"),
   route("verify-account", "routes/verify-account.jsx"),
   route("dashboard", "routes/dashboard.jsx"),
