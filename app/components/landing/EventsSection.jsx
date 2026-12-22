@@ -65,6 +65,7 @@ export default function EventsSection({ signedIn }) {
                         </div>
                     ))}
                 </div>
+                <p style={{ margin: "28px 0 0" }}><Link className="btn ol" to="/events">See upcoming events</Link></p>
                 <div className="news">
                     <div className="panel">
                         <span className="label">Newsletter</span>

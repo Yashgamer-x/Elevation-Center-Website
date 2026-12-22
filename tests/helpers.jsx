@@ -2,9 +2,14 @@ import { render } from "@testing-library/react";
 import { createRoutesStub, useLocation } from "react-router";
 import { vi } from "vitest";
 import { saveTokens } from "../app/auth/tokenStorage";
+import Event from "../app/routes/admin/event";
+import Events from "../app/routes/admin/events";
 import Member from "../app/routes/admin/member";
 import Members from "../app/routes/admin/members";
+import NewEvent from "../app/routes/admin/new-event";
 import Ambassadors from "../app/routes/ambassadors";
+import PublicEvent from "../app/routes/event";
+import PublicEvents from "../app/routes/events";
 import Dashboard from "../app/routes/dashboard";
 import Home from "../app/routes/index";
 import ResetPassword from "../app/routes/reset-password";
@@ -79,6 +84,8 @@ export function renderSite(path) {
     const Site = createRoutesStub([
         page("/", Home),
         page("/ambassadors", Ambassadors),
+        page("/events", PublicEvents),
+        page("/events/:eventId", PublicEvent),
         page("/reset-password", ResetPassword),
         page("/verify-account", VerifyAccount),
         page("/dashboard", Dashboard),
@@ -86,6 +93,9 @@ export function renderSite(path) {
         page("/toolkit", Toolkit),
         page("/admin/members", Members),
         page("/admin/members/:userId", Member),
+        page("/admin/events", Events),
+        page("/admin/events/new", NewEvent),
+        page("/admin/events/:eventId", Event),
     ]);
     return render(<Site initialEntries={[path]}/>);
 }

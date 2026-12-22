@@ -1,3 +1,6 @@
+import FieldNotes, { notesFor } from "./FieldNotes";
+
+// Extra props, such as min and max, go to the input. multiline makes it a text area.
 export default function FormInput({
     label,
     name,
@@ -7,7 +10,13 @@ export default function FormInput({
     placeholder = "",
     autoComplete,
     required = false,
+    hint,
+    error,
+    multiline = false,
+    ...inputProps
 }) {
+    const Input = multiline ? "textarea" : "input";
+
     return(
         <div className="flex flex-col gap-2">
             <label 
@@ -17,16 +26,21 @@ export default function FormInput({
                 {label}
             </label>
 
-            <input 
+            <Input
             id={name}
             name={name}
-            type={type}
+            type={multiline ? undefined : type}
+            rows={multiline ? 5 : undefined}
             value={value}
             onChange={onChange}
             placeholder={placeholder}
             autoComplete={autoComplete}
             required={required}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={notesFor(name, hint, error)}
+            {...inputProps}
             className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20" />
+            <FieldNotes name={name} hint={hint} error={error}/>
         </div>
     );
 }
