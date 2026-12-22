@@ -60,7 +60,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with filters and search; mark dues paid | Admins |
-| `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
+| `/admin/members/:userId` | One member: account, membership history, event history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
 | `/admin/events/:eventId` | Change, cancel or delete an event | Admins |
@@ -188,6 +188,9 @@ each member's email and their membership today. The list stays after an event is
 how many are in, such as "12 of 18 checked in". It can be undone, and there is no end date, so attendance can be corrected
 later. A member who is checked in can no longer cancel. The page is laid out to be used at the door on a phone.
 
+**Event history.** A member's page in the Members screen lists the events they registered for and whether they came. "Not
+checked in" means the event has started and nobody checked them in. A registration they cancelled is not kept.
+
 **Times are Connecticut time**, on the form and in the list, whatever the computer's own time zone is. The API stores exact
 moments (`app/utils/eventTime.js` converts between the two).
 
@@ -217,5 +220,4 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Events: a member's event history.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.
