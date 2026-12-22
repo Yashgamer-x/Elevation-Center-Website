@@ -319,8 +319,38 @@ describe("admin", () => {
         accountNonLocked: true, registeredAt: "2026-12-01T12:00:00Z", membership: current, memberType: "STUDENT", organization: "UNH",
     });
     const list = (current) => ({ members: [row(current)], page: 0, size: 20, totalMembers: 1, totalPages: 1 });
-    const detail = (current) => ({ ...row(current), id: 5, createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", memberships: [current], profile: null });
+    const detail = (current) => ({ ...row(current), id: 5, createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", memberships: [current], profile: null, events: [] });
     const paid = membership({ status: "ACTIVE", paidAt: "2026-12-02T12:00:00Z", expiresAt: "2027-12-02T12:00:00Z" });
+
+    it("shows a member's events and whether they came", async () => {
+        storeSession({ roles: ["ROLE_ADMIN", "ROLE_USER"] });
+        const event = (eventId, title, changes) => ({
+            eventId, title, startsAt: "2026-03-18T22:00:00Z", cancelled: false, registeredAt: "2026-02-04T14:00:00Z",
+            attendedAt: null, ...changes,
+        });
+        fakeApi({ "GET /users/me": admin, "GET /admin/members/5": { ...detail(paid), events: [
+            event(4, "Next tour", { startsAt: "2098-03-18T22:00:00Z" }),
+            event(3, "Evening", { attendedAt: "2026-03-18T21:48:00Z" }),
+            event(2, "Called off", { cancelled: true }),
+            event(1, "Old tour"),
+        ] } });
+        renderSite("/admin/members/5");
+        expect(await screen.findByText("Registered for 4, attended 1.")).toBeInTheDocument();
+        for (const [title, label] of [["Next tour", "Registered"], ["Evening", "Attended"],
+            ["Called off", "Event cancelled"], ["Old tour", "Not checked in"]]) {
+            const row = screen.getByRole("link", { name: title }).closest("tr");
+            expect(row.lastChild.textContent).toBe(label);
+            expect(row).toHaveTextContent(/Mar 18, 20(26|98), 6:00.PM/);
+        }
+        expect(screen.getByRole("link", { name: "Evening" })).toHaveAttribute("href", "/admin/events/3");
+    });
+
+    it("says so when a member has no events", async () => {
+        storeSession({ roles: ["ROLE_ADMIN", "ROLE_USER"] });
+        fakeApi({ "GET /users/me": admin, "GET /admin/members/5": detail(paid) });
+        renderSite("/admin/members/5");
+        expect(await screen.findByText("This member is not registered for any event.")).toBeInTheDocument();
+    });
 
     it.each(["/admin/members", "/admin/members/5"])("%s refuses a member without asking the server", async (path) => {
         storeSession();

@@ -15,7 +15,8 @@ export function listMembers({ status, tier, search, page = 0, size = 20 } = {}) 
     return authRequest(`/api/v1/admin/members?${params}`);
 }
 
-// GET /api/v1/admin/members/{userId}: the account, every membership (newest first) and the profile.
+// GET /api/v1/admin/members/{userId}: the account, every membership (newest first), the profile, and
+// events, latest first: [{ eventId, title, startsAt, cancelled, registeredAt, attendedAt }].
 export function fetchMember(userId) {
     return authRequest(`/api/v1/admin/members/${encodeURIComponent(userId)}`);
 }

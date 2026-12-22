@@ -5,6 +5,7 @@ import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import InfoCard, { InfoRow } from "../../components/dashboard/InfoCard";
 import MembershipCard from "../../components/dashboard/MembershipCard";
 import ProfileCard from "../../components/dashboard/ProfileCard";
+import EventHistory from "../../components/admin/EventHistory";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import StatusPill from "../../components/admin/StatusPill";
 import useCurrentUser from "../../auth/useCurrentUser";
@@ -35,7 +36,7 @@ function ActionPanel({ title, text, label, busyLabel, onClick, busy }) {
 }
 
 // One member, for an admin: the account, the current membership with a Mark paid button when its dues
-// are not paid yet, the profile, and every membership they have had.
+// are not paid yet, the profile, their events, and every membership they have had.
 export default function Member() {
     const { userId } = useParams();
     const { user, error, reload } = useCurrentUser();
@@ -190,6 +191,8 @@ export default function Member() {
                                     emptyText="This member has not filled in their details."
                                 />
                             </div>
+
+                            <EventHistory events={member.events}/>
 
                             {member.memberships.length > 0 && (
                                 <section className="mt-8">
