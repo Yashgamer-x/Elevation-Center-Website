@@ -4,6 +4,8 @@ export default [
   index("routes/index.jsx"),
   route("signin", "routes/signin.jsx"),
   route("ambassadors", "routes/ambassadors.jsx"),
+  route("events", "routes/events.jsx"),
+  route("events/:eventId", "routes/event.jsx"),
   route("reset-password", "routes/reset-password.jsx"),
   route("verify-account", "routes/verify-account.jsx"),
   route("dashboard", "routes/dashboard.jsx"),

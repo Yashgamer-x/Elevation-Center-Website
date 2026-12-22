@@ -51,6 +51,8 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 |---|---|---|
 | `/` | Public home page. It has a section where people join (`/#join`, three steps: details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
 | `/ambassadors` | The members who agreed to be listed: name, occupation, and employer or school | Everyone |
+| `/events` | Upcoming events, soonest first, cancelled ones marked | Everyone |
+| `/events/:eventId` | One event: details and when registration opens. Keeps working after the event | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |
@@ -173,7 +175,7 @@ same way first.
 ## Events
 
 Admins create events on `/admin/events/new`. Only active Ambassador and Ambassador Plus members will be able to register;
-that part, and the public event pages, are not built yet.
+that part is not built yet. Everyone can see the events on `/events`, without signing in.
 
 **Times are Connecticut time**, on the form and in the list, whatever the computer's own time zone is. The API stores exact
 moments (`app/utils/eventTime.js` converts between the two).
@@ -203,5 +205,5 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Events: public event pages, registration and check-in.
+- Events: registration and check-in.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.

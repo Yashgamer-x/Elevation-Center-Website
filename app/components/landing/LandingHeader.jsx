@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ChainLinks, Wordmark } from "./BrandMarks";
 
-// Used on the home page and on the Ambassador page, so the section links start with "/".
+// Used on every public page, so the section links start with "/".
 export default function LandingHeader({ signedIn }) {
     return(
         <header>
@@ -16,7 +16,7 @@ export default function LandingHeader({ signedIn }) {
                     <Link to="/#membership">Membership</Link>
                     <Link to="/#how">How it works</Link>
                     <Link to="/#badge">Badge</Link>
-                    <Link to="/#events">Events</Link>
+                    <Link to="/events">Events</Link>
                     <Link to="/ambassadors">Ambassadors</Link>
                     <Link to="/#contact">Contact</Link>
                     {signedIn ? (
