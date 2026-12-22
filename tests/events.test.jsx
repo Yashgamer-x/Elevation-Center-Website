@@ -304,9 +304,11 @@ describe("who registered", () => {
     const LIST = "GET /admin/events/12/registrations";
     const maria = {
         userId: 7, firstName: "Maria", lastName: "Lopez", email: "maria@example.com", tier: "AMBASSADOR_PLUS",
-        registeredAt: "2098-02-01T15:00:00Z",
+        registeredAt: "2098-02-01T15:00:00Z", attendedAt: null,
     };
-    const people = (members, changes) => ({ members, page: 0, size: 50, totalMembers: members.length, totalPages: 1, ...changes });
+    const people = (members, changes) => ({
+        members, attended: 0, checkInOpen: false, page: 0, size: 50, totalMembers: members.length, totalPages: 1, ...changes,
+    });
 
     it("opens from the count in the list", async () => {
         signInAsAdmin({
@@ -318,9 +320,11 @@ describe("who registered", () => {
         expect(await screen.findByRole("heading", { name: "Who registered for Tour of Acme" })).toBeInTheDocument();
         expect(screen.getByText("18 of 25 places taken.")).toBeInTheDocument();
         const row = screen.getByRole("link", { name: "Maria Lopez" }).closest("tr");
-        expect(row).toHaveTextContent(/maria@example.comAmbassador Plus.*Feb 1, 2098, 10:00.AM/);
+        expect(row).toHaveTextContent(/maria@example.com.*Ambassador Plus.*Feb 1, 2098, 10:00.AM/);
         expect(screen.getByRole("link", { name: "Maria Lopez" })).toHaveAttribute("href", "/admin/members/7");
         expect(screen.getByRole("link", { name: "Ben Lopez" }).closest("tr")).toHaveTextContent("None");
+        expect(screen.getByText("You can check members in here on the day of the event.")).toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: /Check in/ })).not.toBeInTheDocument();
     });
 
     it("opens from the event, also a cancelled one, and says so when nobody registered", async () => {
@@ -353,5 +357,54 @@ describe("who registered", () => {
         up = true;
         await userEvent.click(screen.getByRole("button", { name: "Try again" }));
         expect(await screen.findByText("Maria Lopez")).toBeInTheDocument();
+    });
+
+    const ATTENDANCE = "/admin/events/12/registrations/7/attendance";
+    const checkIn = { name: "Check in Maria Lopez" };
+
+    it("checks a member in and undoes it", async () => {
+        let attendedAt = null;
+        const calls = signInAsAdmin({
+            "GET /admin/events/12": saved,
+            [LIST]: () => people([{ ...maria, attendedAt }], { checkInOpen: true, attended: attendedAt ? 5 : 4 }),
+            [`PUT ${ATTENDANCE}`]: () => { attendedAt = "2098-03-18T21:48:00Z"; return { ...maria, attendedAt }; },
+            [`DELETE ${ATTENDANCE}`]: () => { attendedAt = null; return maria; },
+        });
+        renderSite("/admin/events/12/registrations");
+        await userEvent.click(await screen.findByRole("button", checkIn));
+        expect(await screen.findByText(/In at 5:48.PM/)).toBeInTheDocument();
+        expect(screen.getByText("5 of 18 checked in.")).toBeInTheDocument();
+        await userEvent.click(screen.getByRole("button", { name: "Undo check-in of Maria Lopez" }));
+        expect(await screen.findByRole("button", checkIn)).toBeEnabled();
+        expect(screen.getByText("4 of 18 checked in.")).toBeInTheDocument();
+        expect(keys(calls).filter((key) => key.endsWith("attendance"))).toEqual([`PUT ${ATTENDANCE}`, `DELETE ${ATTENDANCE}`]);
+    });
+
+    it("says why a check-in did not work, and shows the list as it is now", async () => {
+        let cancelled = false;
+        signInAsAdmin({
+            "GET /admin/events/12": saved,
+            [LIST]: () => people(cancelled ? [] : [maria], { checkInOpen: true }),
+            [`PUT ${ATTENDANCE}`]: () => { cancelled = true; return [404, { message: "This member is not registered for the event." }]; },
+        });
+        renderSite("/admin/events/12/registrations");
+        await userEvent.click(await screen.findByRole("button", checkIn));
+        expect(await screen.findByRole("alert")).toHaveTextContent("Maria Lopez: This member is not registered for the event.");
+        expect(screen.getByText("Nobody is registered.")).toBeInTheDocument();
+    });
+
+    it("finds someone by name, from the first page", async () => {
+        const calls = signInAsAdmin({
+            "GET /admin/events/12": saved,
+            [LIST]: ({ search }) => people(search.includes("search=zoe") ? [] : [maria], { totalPages: 2 }),
+        });
+        renderSite("/admin/events/12/registrations");
+        await userEvent.click(await screen.findByRole("button", { name: "Next" }));
+        await userEvent.type(screen.getByLabelText("Name or email"), " zoe {Enter}");
+        expect(await screen.findByText("Nobody on this list matches your search.")).toBeInTheDocument();
+        expect(calls.findLast(({ key }) => key === LIST).search).toBe("?page=0&size=50&search=zoe");
+        await userEvent.click(screen.getByRole("button", { name: "Show everyone" }));
+        expect(await screen.findByText("Maria Lopez")).toBeInTheDocument();
+        expect(screen.getByLabelText("Name or email")).toHaveValue("");
     });
 });
