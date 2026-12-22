@@ -217,6 +217,7 @@ Draw.io files in `docs/wireframes/`. Open them at [app.diagrams.net](https://app
 | File | What it shows |
 |---|---|
 | `website_flow.drawio` | A map of every page, and the paths for joining, a forgotten password, events (members and admins) and dues. One tab each |
+| `low_fidelity.drawio` | The layout of the public pages in grey boxes, with the states of each form, and Home and one event on a phone |
 
 When a page is added or a path changes, update these too.
 
