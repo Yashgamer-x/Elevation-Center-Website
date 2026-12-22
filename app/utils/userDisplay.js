@@ -11,6 +11,10 @@ export const isAdmin = (user) => Boolean(user?.roles?.includes("ROLE_ADMIN") || 
 
 export const fullName = (user) => [user.firstName, user.lastName].filter(Boolean).join(" ");
 
+// "ML" for Maria Lopez. Array.from keeps letters that JavaScript stores as two characters whole.
+export const initials = (user) =>
+    [user.firstName, user.lastName].map((name) => Array.from(name?.trim() ?? "")[0] ?? "").join("").toUpperCase();
+
 export function accountStatus(user) {
     if (!user.enabled) return "Disabled";
     if (!user.accountNonLocked) return "Locked";

@@ -4,6 +4,7 @@ import { vi } from "vitest";
 import { saveTokens } from "../app/auth/tokenStorage";
 import Member from "../app/routes/admin/member";
 import Members from "../app/routes/admin/members";
+import Ambassadors from "../app/routes/ambassadors";
 import Dashboard from "../app/routes/dashboard";
 import Home from "../app/routes/index";
 import ResetPassword from "../app/routes/reset-password";
@@ -77,6 +78,7 @@ const page = (path, Page) => ({ path, Component: () => <><Page/><Address/></> })
 export function renderSite(path) {
     const Site = createRoutesStub([
         page("/", Home),
+        page("/ambassadors", Ambassadors),
         page("/reset-password", ResetPassword),
         page("/verify-account", VerifyAccount),
         page("/dashboard", Dashboard),
