@@ -40,7 +40,8 @@ describe("what is sent to the API", () => {
         const calls = fakeApi({ "PUT /users/me/profile": {} });
         await saveProfile(answers({ memberType: "Student", listing: false }));
         expect(calls[0].body).toEqual({
-            memberType: "STUDENT", organization: "Acme", contactConsent: true, listingConsent: false, options: [],
+            memberType: "STUDENT", organization: "Acme", contactConsent: true, listingConsent: false,
+            listingDetailsConsent: false, options: [],
         });
     });
 

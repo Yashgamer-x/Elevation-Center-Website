@@ -37,7 +37,7 @@ export const membership = (changes) => ({
 });
 export const profile = (changes) => ({
     id: 9, memberType: "EDUCATOR", organization: "Acme", contactConsent: true, listingConsent: false,
-    options: ["NETWORKING"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", ...changes,
+    listingDetailsConsent: false, options: ["NETWORKING"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", ...changes,
 });
 
 // Answers fetch from a table such as { "GET /users/me": member }. A value is a body (200), a [status, body] pair,
