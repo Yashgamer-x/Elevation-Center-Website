@@ -133,6 +133,19 @@ html:has(.landing){scroll-behavior:smooth}
   @media (max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
 
+  /* the event pages */
+  .ev h2{font-size:21px;line-height:1.3;margin:10px 0 8px;overflow-wrap:anywhere}
+  .ev h2 a{text-decoration:none}.ev h2 a:hover{text-decoration:underline}
+  .ev .when{color:var(--ink);font-weight:600}
+  .flag{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:4px;background:var(--err);color:var(--white);font:600 14px/1 var(--label);letter-spacing:.1em;text-transform:uppercase}
+  .event .col > *{max-width:760px}
+  .event .col{max-width:1120px}
+  .event h1{overflow-wrap:anywhere}
+  .event .back{margin:0 0 28px;font-size:15.5px;font-weight:700;color:var(--copper)}
+  .event .note{margin:28px 0 0}
+  .event .about{margin:24px 0 28px;white-space:pre-line;overflow-wrap:anywhere}
+  .event .sum{background:var(--white)}
+
   /* join and sign in */
   .join .col{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
   .join aside p{color:var(--muted)}
