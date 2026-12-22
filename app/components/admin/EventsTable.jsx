@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { formatLabel } from "../../utils/eventForm";
+import { formatLabel, registeredCount } from "../../utils/eventForm";
 import { formatEventTime } from "../../utils/eventTime";
 
 // One row per event. Every time is Connecticut time.
@@ -13,7 +13,7 @@ export default function EventsTable({ events }) {
                         <th className="px-4 py-3 font-semibold">Format</th>
                         <th className="px-4 py-3 font-semibold">Starts</th>
                         <th className="px-4 py-3 font-semibold">Registration opens</th>
-                        <th className="px-4 py-3 text-right font-semibold">Capacity</th>
+                        <th className="px-4 py-3 text-right font-semibold">Registered</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -45,7 +45,15 @@ export default function EventsTable({ events }) {
                                     </span>
                                 )}
                             </td>
-                            <td className="px-4 py-3 text-right tabular-nums">{event.capacity}</td>
+                            <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums">
+                                <Link
+                                    to={`/admin/events/${event.id}/registrations`}
+                                    aria-label={`${registeredCount(event)} registered for ${event.title}`}
+                                    className="font-semibold text-[#2B3F66] hover:underline"
+                                >
+                                    {registeredCount(event)}
+                                </Link>
+                            </td>
                         </tr>
                     ))}
                 </tbody>

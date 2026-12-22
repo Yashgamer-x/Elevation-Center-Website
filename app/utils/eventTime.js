@@ -36,6 +36,11 @@ export function fromConnecticutInput(value) {
 // "Thu, Mar 18, 2027, 6:00 PM"
 export const formatEventTime = (moment) => display.format(new Date(moment));
 
+const timeOnly = new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit" });
+
+// "5:48 PM"
+export const formatTimeOfDay = (moment) => timeOnly.format(new Date(moment));
+
 // 9 AM, this many days before an event. Takes and returns the datetime-local form.
 export function morningDaysBefore(value, days) {
     const date = new Date(Date.parse(`${value.slice(0, 10)}T00:00:00Z`) - days * DAY);

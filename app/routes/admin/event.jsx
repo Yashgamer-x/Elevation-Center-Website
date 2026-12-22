@@ -7,7 +7,7 @@ import EventForm from "../../components/admin/EventForm";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import useCurrentUser from "../../auth/useCurrentUser";
 import { cancelEvent, deleteEvent, fetchEvent, updateEvent } from "../../auth/adminApi";
-import { closedReason, formatLabel } from "../../utils/eventForm";
+import { closedReason, formatLabel, registeredCount } from "../../utils/eventForm";
 import { formatEventTime } from "../../utils/eventTime";
 import { isAdmin } from "../../utils/userDisplay";
 
@@ -95,7 +95,13 @@ export default function Event() {
 
                     {event && (
                         <>
-                            <h1 className="mb-6 text-3xl font-normal break-words font-[Georgia] text-[#14213D]">{event.title}</h1>
+                            <h1 className="mb-1.5 text-3xl font-normal break-words font-[Georgia] text-[#14213D]">{event.title}</h1>
+                            <p className="mb-6 text-[#5A6072]">
+                                {registeredCount(event)} places taken.{" "}
+                                <Link to={`/admin/events/${eventId}/registrations`} className="font-semibold text-[#2B3F66] hover:underline">
+                                    See who registered
+                                </Link>
+                            </p>
                             {closed ? (
                                 <>
                                     <p className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#B87333] bg-white px-4 py-3 text-sm">
