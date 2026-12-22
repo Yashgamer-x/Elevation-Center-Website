@@ -63,7 +63,7 @@ export function cancelEvent(eventId) {
     return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}/cancel`, { method: "POST" });
 }
 
-// DELETE /api/v1/admin/events/{eventId}. Removes it for good, whatever its state.
+// DELETE /api/v1/admin/events/{eventId}. Removes it for good. A 409 when members have registered for it.
 export function deleteEvent(eventId) {
     return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`, { method: "DELETE" });
 }

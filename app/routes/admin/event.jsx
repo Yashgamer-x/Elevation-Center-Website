@@ -127,6 +127,7 @@ export default function Event() {
                                 onConfirm={handleDelete}
                             >
                                 For an event that was created by mistake. It disappears completely, and this cannot be undone.
+                                An event that members have registered for cannot be deleted, only cancelled.
                             </ConfirmSection>
                         </>
                     )}
