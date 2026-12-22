@@ -116,7 +116,8 @@ export default function Members() {
                             <Pagination
                                 page={result.page}
                                 totalPages={result.totalPages}
-                                totalMembers={result.totalMembers}
+                                total={result.totalMembers}
+                                noun="member"
                                 onPage={goToPage}
                             />
                         </div>

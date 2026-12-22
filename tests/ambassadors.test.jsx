@@ -85,6 +85,6 @@ describe("the Ambassador page", () => {
         expect(screen.getByRole("link", { name: "Our Ambassadors" })).toHaveAttribute("href", "/ambassadors");
         await userEvent.click(screen.getByRole("link", { name: "Ambassadors" }));
         await cardOf("Maria Lopez");
-        expect(within(screen.getByRole("navigation")).getByRole("link", { name: "Events" })).toHaveAttribute("href", "/#events");
+        expect(within(screen.getByRole("navigation")).getByRole("link", { name: "How it works" })).toHaveAttribute("href", "/#how");
     });
 });

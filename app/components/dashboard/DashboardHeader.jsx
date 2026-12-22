@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import ProfileMenu from "./ProfileMenu";
-import { isAdmin } from "../../utils/userDisplay";
+import { ADMIN_PAGES, isAdmin } from "../../utils/userDisplay";
 
 export default function DashboardHeader({ user, onSignOut, signingOut = false }) {
     return(
@@ -19,12 +19,12 @@ export default function DashboardHeader({ user, onSignOut, signingOut = false })
                 <Link to="/" className="text-sm whitespace-nowrap font-semibold text-white hover:underline">
                     Main website
                 </Link>
-                {/* Phones have no room for it; it is in the profile menu too. */}
-                {isAdmin(user) && (
-                    <Link to="/admin/members" className="hidden text-sm font-semibold text-white hover:underline sm:inline">
-                        Members
+                {/* Phones have no room for these; they are in the profile menu too. */}
+                {isAdmin(user) && ADMIN_PAGES.map(({ to, label }) => (
+                    <Link key={to} to={to} className="hidden text-sm font-semibold text-white hover:underline sm:inline">
+                        {label}
                     </Link>
-                )}
+                ))}
                 {user ? (
                     <ProfileMenu user={user} onSignOut={onSignOut} signingOut={signingOut}/>
                 ) : (
