@@ -9,6 +9,9 @@ export const EVENT_FORMATS = {
 export const formatLabel = (format) =>
     Object.keys(EVENT_FORMATS).find((label) => EVENT_FORMATS[label] === format) ?? format;
 
+// "18 of 25"
+export const registeredCount = (event) => `${event.registered} of ${event.capacity}`;
+
 export const EMPTY_EVENT = {
     title: "", format: "", description: "", host: "", location: "", startsAt: "", capacity: "",
     registrationOpensAt: "", plusRegistrationOpensAt: "",

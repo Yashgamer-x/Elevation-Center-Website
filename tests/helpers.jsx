@@ -6,6 +6,7 @@ import Event from "../app/routes/admin/event";
 import Events from "../app/routes/admin/events";
 import Member from "../app/routes/admin/member";
 import Members from "../app/routes/admin/members";
+import Registrations from "../app/routes/admin/registrations";
 import NewEvent from "../app/routes/admin/new-event";
 import Ambassadors from "../app/routes/ambassadors";
 import PublicEvent from "../app/routes/event";
@@ -96,6 +97,7 @@ export function renderSite(path) {
         page("/admin/events", Events),
         page("/admin/events/new", NewEvent),
         page("/admin/events/:eventId", Event),
+        page("/admin/events/:eventId/registrations", Registrations),
     ]);
     return render(<Site initialEntries={[path]}/>);
 }

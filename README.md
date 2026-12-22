@@ -61,9 +61,10 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with filters and search; mark dues paid | Admins |
 | `/admin/members/:userId` | One member: account, membership history, profile, actions | Admins |
-| `/admin/events` | Every event, latest first | Admins |
+| `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
 | `/admin/events/:eventId` | Change, cancel or delete an event | Admins |
+| `/admin/events/:eventId/registrations` | Who registered for an event | Admins |
 
 **Everyone signs up the same way.** The join form asks for the person's details and options, never for a tier or a
 payment. Once the account is confirmed, the member signs in and chooses a membership on the dashboard.
@@ -180,6 +181,9 @@ Admins create events on `/admin/events/new`. Everyone can see them on `/events`,
 starts. Everyone else sees why they cannot, with a link to their membership when that is the reason. The API decides all of
 this (`GET /api/v1/events/{eventId}/registration`); the website only shows the answer. No emails are sent.
 
+**Who registered.** The admin list shows a count for each event, such as "18 of 25". It opens the names, by last name, with
+each member's email and their membership today. The list stays after an event is cancelled, so the team can tell people.
+
 **Times are Connecticut time**, on the form and in the list, whatever the computer's own time zone is. The API stores exact
 moments (`app/utils/eventTime.js` converts between the two).
 
@@ -209,5 +213,5 @@ flow diagrams).
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
 - A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
-- Events: who registered, and check-in.
+- Events: check-in, and a member's event history.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.

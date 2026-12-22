@@ -36,7 +36,7 @@ export function markDuesUnpaid(userId) {
     });
 }
 
-// GET /api/v1/admin/events: every event, latest start date first.
+// GET /api/v1/admin/events: every event, latest start date first. Each has registered, the number of members registered.
 // Returns { events, page, size, totalEvents, totalPages }.
 export function listEvents({ page = 0, size = 20 } = {}) {
     return authRequest(`/api/v1/admin/events?${new URLSearchParams({ page, size })}`);
@@ -66,4 +66,10 @@ export function cancelEvent(eventId) {
 // DELETE /api/v1/admin/events/{eventId}. Removes it for good. A 409 when members have registered for it.
 export function deleteEvent(eventId) {
     return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}`, { method: "DELETE" });
+}
+
+// GET /api/v1/admin/events/{eventId}/registrations: who has a place, by last name.
+// Returns { members: [{ userId, firstName, lastName, email, tier, registeredAt }], page, size, totalMembers, totalPages }.
+export function listRegistrations(eventId, { page = 0, size = 50 } = {}) {
+    return authRequest(`/api/v1/admin/events/${encodeURIComponent(eventId)}/registrations?${new URLSearchParams({ page, size })}`);
 }
