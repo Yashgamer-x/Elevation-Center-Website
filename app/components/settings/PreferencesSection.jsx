@@ -2,7 +2,7 @@ import { useState } from "react";
 import CheckboxOption from "../CheckboxOption";
 import OptionList from "../OptionList";
 import PrimaryButton from "../PrimaryButton";
-import { MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
+import { LISTING_HINT, MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
 import { updatePreferences } from "../../auth/memberData";
 import { optionLabels } from "../../utils/memberDisplay";
 
@@ -17,11 +17,19 @@ export default function PreferencesSection({ profile, membership, onSaved }) {
         savedOptions.some((option) => MENTEE_OPTIONS.includes(option) && !MENTOR_OPTIONS.includes(option))
     );
     const [listing, setListing] = useState(profile.listingConsent);
+    const [showDetails, setShowDetails] = useState(false);
     const [error, setError] = useState("");
     const [saved, setSaved] = useState(false);
     const [saving, setSaving] = useState(false);
 
-    const changed = !sameItems(options, savedOptions) || listing !== profile.listingConsent;
+    // Members who agreed before the form named every detail only agreed to their name. They get a checkbox of their own
+    // for the rest, so saving something else here never shows more about them.
+    const nameOnly = profile.listingConsent && !profile.listingDetailsConsent;
+    const listingDetails = listing && (nameOnly ? showDetails : true);
+
+    const changed = !sameItems(options, savedOptions)
+        || listing !== profile.listingConsent
+        || listingDetails !== Boolean(profile.listingDetailsConsent);
 
     function edited(change) {
         setSaved(false);
@@ -50,7 +58,7 @@ export default function PreferencesSection({ profile, membership, onSaved }) {
         setSaving(true);
 
         try {
-            await updatePreferences({ options, listingConsent: listing });
+            await updatePreferences({ options, listingConsent: listing, listingDetailsConsent: listingDetails });
             await onSaved();
             setSaved(true);
         } catch (apiError) {
@@ -98,10 +106,18 @@ export default function PreferencesSection({ profile, membership, onSaved }) {
                 <OptionList title="Ambassador page">
                     <CheckboxOption
                         label="List me on the Ambassador page."
-                        hint="Optional. Your name will appear on the Elevation Center website."
+                        hint={nameOnly ? "Right now the page shows only your name." : LISTING_HINT}
                         checked={listing}
                         onChange={(checked) => edited(() => setListing(checked))}
                     />
+                    {nameOnly && listing && (
+                        <CheckboxOption
+                            label="Also show my occupation and my employer, school or organization."
+                            hint="Optional. Anyone can see them on the program website."
+                            checked={showDetails}
+                            onChange={(checked) => edited(() => setShowDetails(checked))}
+                        />
+                    )}
                 </OptionList>
 
                 {error && (

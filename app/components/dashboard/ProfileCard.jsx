@@ -14,6 +14,7 @@ export default function ProfileCard({
     }
 
     const options = optionLabels(profile.options);
+    const listing = profile.listingDetailsConsent ? "Listed" : "Listed, name only";
 
     return(
         <InfoCard title={title}>
@@ -31,7 +32,7 @@ export default function ProfileCard({
             )}
             <InfoRow label="Contact" value={profile.contactConsent ? "Agreed to be contacted and introduced" : "Not agreed"}/>
             {!hidePreferences && (
-                <InfoRow label="Ambassador page" value={profile.listingConsent ? "Listed" : "Not listed"}/>
+                <InfoRow label="Ambassador page" value={profile.listingConsent ? listing : "Not listed"}/>
             )}
         </InfoCard>
     );

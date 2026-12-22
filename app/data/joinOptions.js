@@ -37,6 +37,11 @@ export const MENTEE_OPTIONS = [
     "A short welcome conversation with the team",
 ];
 
+// Shown under "List me on the Ambassador page." It has to name everything the page shows, because ticking the box is
+// the member's permission to show it.
+export const LISTING_HINT = "Optional. Your name, occupation (what you chose under \"I am a\") and employer, school or " +
+    "organization will appear on the program website, where anyone can see them.";
+
 // What the API calls each choice. The form shows the text on the left; the API stores the name on the right.
 export const TIER_TO_API = {
     "Free": "FREE",

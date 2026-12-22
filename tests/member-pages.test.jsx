@@ -160,7 +160,72 @@ describe("settings", () => {
         await click("Save preferences");
         expect(await screen.findByText("Your preferences were saved.")).toBeInTheDocument();
         expect(calls.find((call) => call.key === "PATCH /users/me/profile").body)
-            .toEqual({ options: ["NETWORKING", "MENTOR_STUDENTS"], listingConsent: false });
+            .toEqual({
+                options: ["NETWORKING", "MENTOR_STUDENTS"], listingConsent: false, listingDetailsConsent: false,
+            });
+    });
+
+    // Opens Settings with this listing saved, and returns the listing sent by each save.
+    async function openListing(saved) {
+        storeSession();
+        let current = profile(saved);
+        const calls = fakeApi({
+            ...MEMBER_API,
+            "GET /users/me/profile": () => current,
+            "PATCH /users/me/profile": ({ body }) => (current = { ...current, ...body }),
+        });
+        renderSite("/settings");
+        await screen.findByLabelText(/^List me/);
+        return () => calls.filter((call) => call.key === "PATCH /users/me/profile")
+            .map(({ body }) => [body.listingConsent, body.listingDetailsConsent]);
+    }
+    const alsoShow = () => screen.queryByLabelText(/^Also show my occupation/);
+
+    it("agrees to every detail with the one box, which names them all", async () => {
+        const saves = await openListing({ listingConsent: false });
+        expect(alsoShow()).not.toBeInTheDocument();
+        await userEvent.click(screen.getByLabelText(/^List me.*name, occupation .* and employer, school or organization/));
+        await click("Save preferences");
+        expect(await screen.findByText("Your preferences were saved.")).toBeInTheDocument();
+        expect(saves()).toEqual([[true, true]]);
+        expect(screen.getByRole("button", { name: "Save preferences" })).toBeDisabled();
+    });
+
+    it("keeps showing only the name of someone who agreed to that, until they tick the rest", async () => {
+        const saves = await openListing({ listingConsent: true, listingDetailsConsent: false });
+        expect(screen.getByText("Right now the page shows only your name.")).toBeInTheDocument();
+        expect(alsoShow()).not.toBeChecked();
+
+        // Saving something else does not show more about them.
+        await userEvent.click(screen.getByLabelText("Mentor students"));
+        await click("Save preferences");
+        expect(await screen.findByText("Your preferences were saved.")).toBeInTheDocument();
+        expect(saves()).toEqual([[true, false]]);
+
+        await userEvent.click(alsoShow());
+        await click("Save preferences");
+        await waitFor(() => expect(alsoShow()).not.toBeInTheDocument());
+        expect(saves()).toEqual([[true, false], [true, true]]);
+        expect(screen.getByRole("button", { name: "Save preferences" })).toBeDisabled();
+    });
+
+    it("leaves the Ambassador page completely", async () => {
+        const saves = await openListing({ listingConsent: true, listingDetailsConsent: true });
+        await userEvent.click(screen.getByLabelText(/^List me/));
+        await click("Save preferences");
+        expect(await screen.findByText("Your preferences were saved.")).toBeInTheDocument();
+        expect(saves()).toEqual([[false, false]]);
+    });
+
+    it.each([
+        [true, true, "Listed"],
+        [true, false, "Listed, name only"],
+        [false, false, "Not listed"],
+    ])("shows listing %s with details %s as %s on the dashboard", async (listingConsent, listingDetailsConsent, text) => {
+        storeSession();
+        fakeApi({ ...MEMBER_API, "GET /users/me/profile": profile({ listingConsent, listingDetailsConsent }) });
+        renderSite("/dashboard");
+        expect(await screen.findByText(text)).toBeInTheDocument();
     });
 
     it("changes the password, and explains a wrong current one", async () => {
