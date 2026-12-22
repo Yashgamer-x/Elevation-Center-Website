@@ -6,6 +6,7 @@ import { ChainBand } from "../components/landing/BrandMarks";
 import { fontLinks } from "../components/landing/fonts";
 import LandingFooter from "../components/landing/LandingFooter";
 import LandingHeader from "../components/landing/LandingHeader";
+import RegistrationPanel from "../components/landing/RegistrationPanel";
 import { formatLabel } from "../utils/eventForm";
 import { formatEventTime } from "../utils/eventTime";
 import "../components/landing/landing.css";
@@ -14,7 +15,7 @@ export const meta = () => [{ title: "Event | Connecticut Manufacturing Ambassado
 
 export const links = () => fontLinks;
 
-function EventDetails({ event, signedIn }) {
+function EventDetails({ event, signedIn, onRegistrationChange, onSignedOut }) {
     const started = Date.parse(event.startsAt) <= Date.now();
 
     return(
@@ -30,7 +31,7 @@ function EventDetails({ event, signedIn }) {
                 <div><dt>When</dt><dd>{formatEventTime(event.startsAt)}, Connecticut time</dd></div>
                 <div><dt>Where</dt><dd>{event.location}</dd></div>
                 <div><dt>Host</dt><dd>{event.host}</dd></div>
-                <div><dt>Places</dt><dd>{event.capacity}</dd></div>
+                <div><dt>Places</dt><dd>{event.capacity}{event.full && !event.cancelled && !started && " (all taken)"}</dd></div>
                 {!event.cancelled && !started && (
                     <>
                         {event.plusRegistrationOpensAt && (
@@ -47,12 +48,21 @@ function EventDetails({ event, signedIn }) {
                 )}
             </dl>
 
-            {!event.cancelled && !started && (
+            {!event.cancelled && !started && (signedIn ? (
+                <RegistrationPanel
+                    key={event.id}
+                    eventId={event.id}
+                    onChange={onRegistrationChange}
+                    onSignedOut={onSignedOut}
+                />
+            ) : (
                 <div className="note">
-                    <b>Who can register?</b> Members with an active Ambassador or Ambassador Plus membership.
-                    {!signedIn && <>{" "}<Link to="/#join">Join the program</Link> or <Link to="/#signin">sign in</Link>.</>}
+                    {event.full && <><b>This event is full.</b> A place may open up if someone cancels.<br/></>}
+                    <b>Who can register?</b> Members with an active Ambassador or Ambassador Plus membership.{" "}
+                    <Link to="/#join">Join the program</Link> or{" "}
+                    <Link to="/#signin" state={{ next: `/events/${event.id}` }}>sign in</Link>.
                 </div>
-            )}
+            ))}
         </>
     );
 }
@@ -92,7 +102,15 @@ export default function EventPage() {
                 <section className="people event">
                     <div className="col">
                         <p className="back"><Link to="/events">All upcoming events</Link></p>
-                        {event && <EventDetails event={event} signedIn={signedIn}/>}
+                        {event && (
+                            <EventDetails
+                                event={event}
+                                signedIn={signedIn}
+                                onRegistrationChange={({ placesLeft }) =>
+                                    setEvent((current) => ({ ...current, full: placesLeft === 0 }))}
+                                onSignedOut={() => setSignedIn(false)}
+                            />
+                        )}
                         {!event && !error && <p className="status" role="status">Loading event...</p>}
                         {missing && (
                             <>
