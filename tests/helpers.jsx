@@ -4,6 +4,7 @@ import { vi } from "vitest";
 import { saveTokens } from "../app/auth/tokenStorage";
 import Member from "../app/routes/admin/member";
 import Members from "../app/routes/admin/members";
+import Ambassadors from "../app/routes/ambassadors";
 import Dashboard from "../app/routes/dashboard";
 import Home from "../app/routes/index";
 import ResetPassword from "../app/routes/reset-password";
@@ -37,7 +38,7 @@ export const membership = (changes) => ({
 });
 export const profile = (changes) => ({
     id: 9, memberType: "EDUCATOR", organization: "Acme", contactConsent: true, listingConsent: false,
-    options: ["NETWORKING"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", ...changes,
+    listingDetailsConsent: false, options: ["NETWORKING"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", ...changes,
 });
 
 // Answers fetch from a table such as { "GET /users/me": member }. A value is a body (200), a [status, body] pair,
@@ -77,6 +78,7 @@ const page = (path, Page) => ({ path, Component: () => <><Page/><Address/></> })
 export function renderSite(path) {
     const Site = createRoutesStub([
         page("/", Home),
+        page("/ambassadors", Ambassadors),
         page("/reset-password", ResetPassword),
         page("/verify-account", VerifyAccount),
         page("/dashboard", Dashboard),

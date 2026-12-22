@@ -1,7 +1,7 @@
 import CheckboxOption from "../CheckboxOption";
 import OptionList from "../OptionList";
 import StepHeader from "../StepHeader";
-import { MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
+import { LISTING_HINT, MENTEE_OPTIONS, MENTOR_OPTIONS } from "../../data/joinOptions";
 
 export default function OptionsStep({
     formData,
@@ -51,7 +51,7 @@ export default function OptionsStep({
                 />
                 <CheckboxOption
                     label="List me on the Ambassador page."
-                    hint="Optional. Your name will appear on the Elevation Center website."
+                    hint={LISTING_HINT}
                     checked={formData.listing}
                     onChange={(checked) => onFieldChange("listing", checked)}
                 />

@@ -23,11 +23,12 @@ export default function LandingFooter() {
                 <div>
                     <h3>Program</h3>
                     <ul>
-                        <li><Link to="#why">Why manufacturing</Link></li>
-                        <li><Link to="#membership">Membership</Link></li>
-                        <li><Link to="#how">How it works</Link></li>
-                        <li><Link to="#events">Events and newsletter</Link></li>
-                        <li><Link to="#contact">Contact us</Link></li>
+                        <li><Link to="/#why">Why manufacturing</Link></li>
+                        <li><Link to="/#membership">Membership</Link></li>
+                        <li><Link to="/#how">How it works</Link></li>
+                        <li><Link to="/#events">Events and newsletter</Link></li>
+                        <li><Link to="/ambassadors">Our Ambassadors</Link></li>
+                        <li><Link to="/#contact">Contact us</Link></li>
                     </ul>
                 </div>
                 <div>

@@ -103,9 +103,9 @@ export default function AccountSection({ signedIn, onSessionChange }) {
                     <p>Creating your account is free and takes about two minutes. You choose your membership after you
                         sign in.</p>
                     <ul>
-                        <li>Your details are only seen by the program team.</li>
+                        <li>Only the program team sees your details, unless you ask to be on the Ambassador page.</li>
                         <li>We contact you only about the options you check.</li>
-                        <li>You choose whether your name appears on the Ambassador page.</li>
+                        <li>The Ambassador page shows your name, occupation and organization, never your email.</li>
                     </ul>
                 </aside>
                 <div className="card" id="signin">{content}</div>

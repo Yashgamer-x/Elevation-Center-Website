@@ -39,9 +39,10 @@ describe("joining", () => {
         const calls = fakeApi(JOIN_API);
         await goToOptions(EDUCATOR);
         await userEvent.click(screen.getByLabelText("Mentor students"));
-        await userEvent.click(screen.getByLabelText(/List me/));
+        // The box is the permission to show these details, so it has to name them.
+        await userEvent.click(screen.getByLabelText(/List me.*name, occupation .* and employer, school or organization/));
         await next();
-        expect(screen.getByText("Yes, list me")).toBeInTheDocument();
+        expect(screen.getByText("Yes, show my name, occupation and organization")).toBeInTheDocument();
         expect(screen.getByText("Nothing to pay now.")).toBeInTheDocument();
         await click("Create my account");
 
@@ -53,7 +54,7 @@ describe("joining", () => {
             firstName: "Jane", lastName: "Doe", email: "jane@acme.com", password: "Example@123",
             profile: {
                 memberType: "EDUCATOR", organization: "Acme", contactConsent: true, listingConsent: true,
-                options: ["MENTOR_STUDENTS"],
+                listingDetailsConsent: true, options: ["MENTOR_STUDENTS"],
             },
         });
         // The account is off until the link is used, so nobody is signed in yet.

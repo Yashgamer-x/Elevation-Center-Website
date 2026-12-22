@@ -50,6 +50,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | Path | Page | Who |
 |---|---|---|
 | `/` | Public home page. It has a section where people join (`/#join`, three steps: details, options, confirm) and sign in (`/#signin`), followed by the contact address (`/#contact`) | Everyone |
+| `/ambassadors` | The members who agreed to be listed: name, occupation, and employer or school | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |
@@ -153,6 +154,19 @@ sends nothing.
   mistyped one can bounce, and bounces count against the university's shared SES account.
 - The flow is drawn in `authentication_flows.drawio` in the API project's `docs/development/`.
 
+## Ambassador page
+
+`/ambassadors` shows a card for each member who agreed to it, 24 at a time, from `GET /api/v1/ambassadors`. A card has the
+name, the occupation ("I am a" on the join form) and the employer, school or organization. Emails are never sent to it.
+
+**Who is on it.** The API decides: members who ticked "List me on the Ambassador page" and have an active Ambassador or
+Ambassador Plus membership. They disappear as soon as they untick it or the membership runs out.
+
+**What they agreed to.** The text under that checkbox (`LISTING_HINT` in `app/data/joinOptions.js`) is the member's
+permission, so it has to name everything a card shows. Members who ticked it when it only mentioned their name are shown
+by name only, until they tick "Also show my occupation..." in Settings. To show something new on the cards, ask for it the
+same way first.
+
 ## Contact
 
 The home page's contact section (`/#contact`) shows the program team's address, `ambassador@newhaven.edu`, as a mailto
@@ -166,7 +180,7 @@ flow diagrams).
 ## Still to do
 
 - Newsletter: the home page form only checks the address. It is not saved or sent anywhere yet.
-- Ambassador page listing members who agreed to be listed.
+- A way for admins to take a listing off the Ambassador page.
 - Priority-line form for Ambassador Plus.
 - Event pages and registration.
 - Delete accounts that were never confirmed after a while. They stay off, but keep their email address taken.

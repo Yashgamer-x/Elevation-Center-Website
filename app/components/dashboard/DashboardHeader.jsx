@@ -14,24 +14,29 @@ export default function DashboardHeader({ user, onSignOut, signingOut = false })
                 </span>
             </Link>
 
-            {user ? (
-                <div className="flex items-center gap-4">
-                    {isAdmin(user) && (
-                        <Link to="/admin/members" className="text-sm font-semibold text-white hover:underline">
-                            Members
-                        </Link>
-                    )}
+            <div className="flex items-center gap-4">
+                {/* The public pages. Their header has a Dashboard button that leads back here. */}
+                <Link to="/" className="text-sm whitespace-nowrap font-semibold text-white hover:underline">
+                    Main website
+                </Link>
+                {/* Phones have no room for it; it is in the profile menu too. */}
+                {isAdmin(user) && (
+                    <Link to="/admin/members" className="hidden text-sm font-semibold text-white hover:underline sm:inline">
+                        Members
+                    </Link>
+                )}
+                {user ? (
                     <ProfileMenu user={user} onSignOut={onSignOut} signingOut={signingOut}/>
-                </div>
-            ) : (
-                <button
-                    onClick={onSignOut}
-                    disabled={signingOut}
-                    className="rounded-md border border-white/40 px-4 py-2 text-sm font-semibold cursor-pointer hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    {signingOut ? "Signing out..." : "Sign out"}
-                </button>
-            )}
+                ) : (
+                    <button
+                        onClick={onSignOut}
+                        disabled={signingOut}
+                        className="rounded-md border border-white/40 px-4 py-2 text-sm font-semibold cursor-pointer hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {signingOut ? "Signing out..." : "Sign out"}
+                    </button>
+                )}
+            </div>
         </header>
     );
 }
