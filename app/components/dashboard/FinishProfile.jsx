@@ -83,7 +83,7 @@ export default function FinishProfile({ onSaved }) {
             </p>
 
             <form onSubmit={handleSubmit} className="max-w-xl" noValidate>
-                <div className="flex flex-col gap-4.5">
+                <div className="mb-8 flex flex-col gap-4.5">
                     <SelectInput
                         label="I am a"
                         name="memberType"
