@@ -10,7 +10,7 @@ const actionClass = "cursor-pointer rounded-md bg-[#17703f] px-3 py-1.5 text-xs 
 // One row per member. Ambassadors waiting for payment get a Mark paid button right in the list. busyId is the member an action is running for.
 export default function MembersTable({ members, onMarkPaid, busyId }) {
     return(
-        <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
+        <div className="relative overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
             <table className="w-full min-w-[820px] text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
@@ -46,7 +46,7 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                                     </span>
                                 )}
                             </td>
-                            <td className="px-4 py-3 break-all">{member.email}</td>
+                            <td className="max-w-xs px-4 py-3 break-words">{member.email}</td>
                             <td className="px-4 py-3">{member.membership ? tierLabel(member.membership.tier) : ""}</td>
                             <td className="px-4 py-3"><StatusPill membership={member.membership}/></td>
                             <td className="px-4 py-3">{member.organization ?? ""}</td>
