@@ -71,7 +71,7 @@ export default function RegistrationsTable({ members, checkInOpen, busyId, onChe
                                     {member.tier ? tierLabel(member.tier) : "No membership"}
                                 </span>
                             </td>
-                            <td className={`${wideCell} break-all`}>{member.email}</td>
+                            <td className={`${wideCell} max-w-56 break-words`}>{member.email}</td>
                             <td className={wideCell}>{member.tier ? tierLabel(member.tier) : "None"}</td>
                             <td className={`${wideCell} tabular-nums`}>{formatEventTime(member.registeredAt)}</td>
                             {checkInOpen && (
