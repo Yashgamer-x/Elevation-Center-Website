@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import ContactsTable from "../../components/admin/ContactsTable";
+import CopyEmails from "../../components/admin/CopyEmails";
 import MemberFilters from "../../components/admin/MemberFilters";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import Pagination from "../../components/admin/Pagination";
@@ -77,16 +78,21 @@ export default function Contacts() {
                         searchHint="For example jane or Acme"
                     />
 
-                    <div className="mb-4 flex items-center gap-2 text-sm">
-                        <label htmlFor="contactSort" className="font-semibold text-[#1C2333]">Sort by</label>
-                        <select
-                            id="contactSort"
-                            value={sort}
-                            onChange={(event) => changeFilters({ sort: event.target.value })}
-                            className="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
-                        >
-                            {SORTS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-                        </select>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 text-sm">
+                            <label htmlFor="contactSort" className="font-semibold text-[#1C2333]">Sort by</label>
+                            <select
+                                id="contactSort"
+                                value={sort}
+                                onChange={(event) => changeFilters({ sort: event.target.value })}
+                                className="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
+                            >
+                                {SORTS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                            </select>
+                        </div>
+                        {result && !loading && !listError && (
+                            <CopyEmails key={JSON.stringify(filters)} filters={filters} total={result.totalContacts}/>
+                        )}
                     </div>
 
                     {notice && (

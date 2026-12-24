@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Link } from "react-router";
 import ContactRecordForm from "./ContactRecordForm";
 import StatusPill from "./StatusPill";
-import { formatContactDay } from "../../utils/contactRecords";
+import { formatContactDay, mailtoLink } from "../../utils/contactRecords";
 import { interestLabels, memberTypeLabel, tierLabel } from "../../utils/memberDisplay";
 import { fullName } from "../../utils/userDisplay";
 
@@ -11,7 +11,7 @@ import { fullName } from "../../utils/userDisplay";
 export default function ContactsTable({ contacts, recordingId, onRecord, onRecorded }) {
     return(
         <div className="relative overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
-            <table className="w-full min-w-[900px] text-left text-sm">
+            <table className="w-full min-w-[960px] text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
                         <th className="px-4 py-3 font-semibold">Name</th>
@@ -53,15 +53,24 @@ export default function ContactsTable({ contacts, recordingId, onRecord, onRecor
                                     <span className="block whitespace-nowrap">
                                         {contact.lastContactedOn ? formatContactDay(contact.lastContactedOn) : "Never"}
                                     </span>
-                                    <button
-                                        type="button"
-                                        onClick={() => onRecord(recordingId === contact.userId ? null : contact.userId)}
-                                        aria-expanded={recordingId === contact.userId}
-                                        aria-label={`Record contact with ${fullName(contact)}`}
-                                        className="cursor-pointer py-1 text-[13px] font-semibold whitespace-nowrap text-[#2B3F66] hover:underline"
-                                    >
-                                        Record contact
-                                    </button>
+                                    <span className="flex gap-4 whitespace-nowrap">
+                                        <a
+                                            href={mailtoLink(contact.email)}
+                                            aria-label={`Email ${fullName(contact)}`}
+                                            className="py-1 text-[13px] font-semibold text-[#2B3F66] hover:underline"
+                                        >
+                                            Email
+                                        </a>
+                                        <button
+                                            type="button"
+                                            onClick={() => onRecord(recordingId === contact.userId ? null : contact.userId)}
+                                            aria-expanded={recordingId === contact.userId}
+                                            aria-label={`Record contact with ${fullName(contact)}`}
+                                            className="cursor-pointer py-1 text-[13px] font-semibold whitespace-nowrap text-[#2B3F66] hover:underline"
+                                        >
+                                            Record contact
+                                        </button>
+                                    </span>
                                 </td>
                             </tr>
                             {recordingId === contact.userId && (

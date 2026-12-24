@@ -19,13 +19,20 @@ export function listMembers({ status, tier, memberType, option, permission, sear
 }
 
 // GET /api/v1/admin/contacts: the members who agreed to be contacted. Every filter is optional. contacted is NEVER,
-// NOT_IN_30_DAYS or NOT_IN_90_DAYS. sort is NAME, NEWEST, OCCUPATION, ORGANIZATION, LONGEST_AGO or RECENTLY_CONTACTED. Returns { contacts, page, size, totalContacts, totalPages }.
+// NOT_IN_30_DAYS or NOT_IN_90_DAYS. sort is NAME, NEWEST, OCCUPATION, ORGANIZATION, LONGEST_AGO or RECENTLY_CONTACTED.
+// Returns { contacts, page, size, totalContacts, totalPages }.
 export function listContacts({ page = 0, size = 20, ...filters } = {}) {
     const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
     params.set("page", String(page));
     params.set("size", String(size));
 
     return authRequest(`/api/v1/admin/contacts?${params}`);
+}
+
+// GET /api/v1/admin/contacts/emails: takes the same filters, and returns { emails } for everyone who matches, not one page.
+export function listContactEmails(filters = {}) {
+    const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+    return authRequest(`/api/v1/admin/contacts/emails?${params}`);
 }
 
 // /api/v1/admin/contacts/{userId}/records: every time the team contacted this member, latest first.

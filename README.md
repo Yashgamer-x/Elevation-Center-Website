@@ -180,7 +180,11 @@ same way first.
 confirmed yet are left out. The join form promises that we contact people only about the options they check, so the page
 shows those for each person.
 
-**Recording a contact.** The website sends nothing. After an email or a call, "Record contact" saves the day (Connecticut
+**Emailing.** The website sends nothing itself. "Email" opens a new message in the admin's own email app. "Copy email
+addresses" copies everyone who matches the filters, on all pages; paste them into Bcc, so members do not see each other's
+addresses.
+
+**Recording a contact.** After an email or a call, "Record contact" saves the day (Connecticut
 time), how, and an optional note, together with the admin's name. The list can then be sorted by the last contact, or show
 only people not contacted ever, in 30 days or in 90 days. A member's page in the Members screen has their whole contact
 history, where a mistake can be deleted. Deleting a member's account deletes their history too.
