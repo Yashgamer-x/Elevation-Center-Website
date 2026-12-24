@@ -45,6 +45,15 @@ a.skip-link.skip-link:focus { top: 12px; outline-color: var(--copper-light); }
 .menu-icon.open span:nth-child(2) { opacity: 0; }
 .menu-icon.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* The menu of the signed-in pages on a phone. The page behind it does not scroll. */
+@media (max-width: 639px) {
+  html:has(.menu-sheet) { overflow: hidden; }
+  .menu-fade { animation: menu-fade 0.2s ease; }
+  .menu-sheet { animation: menu-sheet 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+}
+@keyframes menu-fade { from { opacity: 0; } }
+@keyframes menu-sheet { from { clip-path: inset(0 0 100% 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
