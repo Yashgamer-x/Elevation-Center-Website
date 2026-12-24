@@ -56,7 +56,7 @@ export default function CopyEmails({ filters, total }) {
                         rows={3}
                         value={toCopy}
                         onFocus={(event) => event.target.select()}
-                        className="mt-2 block w-full rounded-lg border border-[#E3DDD3] bg-white px-3 py-2 text-sm"
+                        className="mt-2 block w-full rounded-lg border border-[#7D7668] bg-white px-3 py-2 text-sm"
                     />
                 </label>
             )}

@@ -77,7 +77,7 @@ export default function DeleteAccountSection({ email }) {
                             onChange={(event) => setPassword(event.target.value)}
                             autoComplete="current-password"
                             disabled={submitting}
-                            className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#b3261e] focus:ring-2 focus:ring-[#b3261e]/20 disabled:opacity-50"
+                            className="w-full rounded-lg border border-[#7D7668] aria-invalid:border-[#b3261e] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#b3261e] focus:ring-2 focus:ring-[#b3261e]/20 disabled:opacity-50"
                         />
                     </div>
 

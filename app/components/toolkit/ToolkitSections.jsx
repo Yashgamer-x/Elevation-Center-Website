@@ -210,7 +210,7 @@ export function SocialPostsSection({ data }) {
                             <p className="font-semibold text-[#14213D]">
                                 Template {index + 1}: {template.title}
                                 {template.ambassadorPlus && (
-                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Ambassador Plus
                                     </span>
                                 )}
