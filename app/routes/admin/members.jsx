@@ -16,9 +16,8 @@ export default function Members() {
     const admin = isAdmin(user);
 
     const [searchParams, setSearchParams] = useSearchParams();
-    const status = searchParams.get("status") ?? "";
-    const tier = searchParams.get("tier") ?? "";
-    const search = searchParams.get("search") ?? "";
+    const filters = Object.fromEntries(
+        ["status", "tier", "memberType", "option", "permission", "search"].map((name) => [name, searchParams.get(name) ?? ""]));
     const page = Math.max(0, Number.parseInt(searchParams.get("page") ?? "0", 10) || 0);
 
     const [result, setResult] = useState(null);
@@ -31,7 +30,7 @@ export default function Members() {
         setLoading(true);
         setListError("");
         try {
-            setResult(await listMembers({ status, tier, search, page }));
+            setResult(await listMembers({ ...filters, page }));
         } catch (apiError) {
             setListError(apiError.message);
         } finally {
@@ -42,7 +41,7 @@ export default function Members() {
     useEffect(() => {
         if (admin) loadMembers();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [admin, status, tier, search, page]);
+    }, [admin, ...Object.values(filters), page]);
 
     // Any filter change starts again from the first page.
     function changeFilters(changes) {
@@ -93,7 +92,7 @@ export default function Members() {
                         Everyone with an Elevation Center account. Open a member to see their details.
                     </p>
 
-                    <MemberFilters status={status} tier={tier} search={search} onChange={changeFilters}/>
+                    <MemberFilters filters={filters} onChange={changeFilters}/>
 
                     {notice && (
                         <p role="status" className="mb-4 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
