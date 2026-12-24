@@ -7,6 +7,7 @@ import { ChainBand } from "../components/landing/BrandMarks";
 import { fontLinks } from "../components/landing/fonts";
 import LandingFooter from "../components/landing/LandingFooter";
 import LandingHeader from "../components/landing/LandingHeader";
+import useFocusNewItems from "../utils/useFocusNewItems";
 import "../components/landing/landing.css";
 
 export const meta = () => [{ title: "Our Ambassadors | Connecticut Manufacturing Ambassadors" }];
@@ -27,6 +28,8 @@ export default function Ambassadors() {
     // The tokens live in the browser, so this is only known after the page has loaded there.
     const [signedIn, setSignedIn] = useState(false);
 
+    const { listRef, markNewItems } = useFocusNewItems(ambassadors.length);
+
     async function loadPage(page) {
         setLoading(true);
         setError("");
@@ -40,6 +43,11 @@ export default function Ambassadors() {
         } finally {
             setLoading(false);
         }
+    }
+
+    function showMore() {
+        markNewItems();
+        loadPage(nextPage);
     }
 
     useEffect(() => {
@@ -60,7 +68,7 @@ export default function Ambassadors() {
                         <p className="lede">Members of the program who chose to be listed here.</p>
 
                         {ambassadors.length > 0 && (
-                            <ul className="cards">
+                            <ul className="cards" ref={listRef}>
                                 {/* The API sends no id, and the list only ever grows at the end. */}
                                 {ambassadors.map((ambassador, index) => (
                                     <AmbassadorCard key={index} ambassador={ambassador}/>
@@ -73,7 +81,7 @@ export default function Ambassadors() {
                         {error && <p className="alert" role="alert">{error}</p>}
 
                         {!loading && (error || hasMore) && (
-                            <button type="button" className="btn ol more" onClick={() => loadPage(nextPage)}>
+                            <button type="button" className="btn ol more" onClick={showMore}>
                                 {error ? "Try again" : "Show more"}
                             </button>
                         )}
