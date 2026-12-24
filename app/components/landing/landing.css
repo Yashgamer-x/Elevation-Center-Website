@@ -20,7 +20,11 @@ html:has(.landing){scroll-behavior:smooth}
   .label{font:600 15px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
   .navy .label,.panel .label{color:var(--sand)}
   a{color:inherit}
-  :focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+  :focus-visible{outline:3px solid var(--focus,var(--navy));outline-offset:3px}
+  .navy,.panel,header{--focus:var(--sand)}
+  main{scroll-margin-top:72px}
+  /* keeps what the Tab key reaches out from under the sticky header */
+  main :is(a,button,input,select){scroll-margin-top:96px}
   .navy{background:var(--navy);color:var(--cream)}
   section{padding:88px 0}
   .lede{max-width:62ch;color:var(--muted);margin:14px 0 0}
@@ -39,7 +43,8 @@ html:has(.landing){scroll-behavior:smooth}
   nav{display:flex;align-items:center;gap:20px}
   nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
   nav a:hover{color:var(--white)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:6px;font:700 15px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
+  nav a[aria-current="page"]{color:var(--white);text-decoration:underline;text-underline-offset:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:6px;font:700 15px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
   .btn.cu{background:var(--copper);color:var(--white)}
   .btn.cu:hover{background:#874d26}
   .btn.gh{border-color:rgba(245,240,232,.4);color:var(--cream);background:transparent}

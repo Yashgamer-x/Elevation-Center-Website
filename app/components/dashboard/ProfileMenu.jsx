@@ -59,7 +59,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
             </button>
 
             {open && (
-                <div className="absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#E3DDD3] bg-white text-[#1C2333] shadow-lg">
+                <div className="on-light absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#E3DDD3] bg-white text-[#1C2333] shadow-lg">
                     <div className="border-b border-[#E3DDD3] px-4 py-3">
                         {name && <p className="text-sm font-semibold">{name}</p>}
                         <p className="break-all text-[13px] text-[#5A6072]">{user.email}</p>
