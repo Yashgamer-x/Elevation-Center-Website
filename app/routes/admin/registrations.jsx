@@ -126,7 +126,7 @@ export default function Registrations() {
                             </button>
                         </div>
                     )}
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading registrations...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading registrations...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

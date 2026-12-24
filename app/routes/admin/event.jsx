@@ -93,7 +93,7 @@ export default function Event() {
                             </button>
                         </div>
                     )}
-                    {!event && !eventError && <p className="text-sm text-[#5A6072]">Loading event...</p>}
+                    {!event && !eventError && <p role="status" className="text-sm text-[#5A6072]">Loading event...</p>}
 
                     {event && (
                         <>

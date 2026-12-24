@@ -115,7 +115,7 @@ export default function Contacts() {
                         </div>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading contacts...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading contacts...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

@@ -91,7 +91,7 @@ export default function Members() {
                         <p role="alert" className="mb-4 text-sm text-[#b3261e]">{listError}</p>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading members...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading members...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>
