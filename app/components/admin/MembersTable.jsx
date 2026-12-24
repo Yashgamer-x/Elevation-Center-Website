@@ -14,13 +14,13 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
             <table className="w-full min-w-[820px] text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
-                        <th className="px-4 py-3 font-semibold">Name</th>
-                        <th className="px-4 py-3 font-semibold">Email</th>
-                        <th className="px-4 py-3 font-semibold">Tier</th>
-                        <th className="px-4 py-3 font-semibold">Status</th>
-                        <th className="px-4 py-3 font-semibold">Organization</th>
-                        <th className="px-4 py-3 font-semibold">Registered</th>
-                        <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Name</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Email</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Tier</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Organization</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Registered</th>
+                        <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -33,19 +33,20 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                     )}
                     {members.map((member) => (
                         <tr key={member.userId}>
-                            <td className="px-4 py-3">
+                            <th scope="row" className="px-4 py-3 font-normal">
                                 <Link
+                                    id={`member-${member.userId}`}
                                     to={`/admin/members/${member.userId}`}
                                     className="font-semibold text-[#2B3F66] hover:underline"
                                 >
                                     {fullName(member)}
                                 </Link>
                                 {member.role === "ADMIN" && (
-                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Admin
                                     </span>
                                 )}
-                            </td>
+                            </th>
                             <td className="max-w-xs px-4 py-3 break-words">{member.email}</td>
                             <td className="px-4 py-3">{member.membership ? tierLabel(member.membership.tier) : ""}</td>
                             <td className="px-4 py-3"><StatusPill membership={member.membership}/></td>
@@ -60,6 +61,7 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                                         className={actionClass}
                                     >
                                         {busyId === member.userId ? "Saving..." : "Mark paid"}
+                                        <span className="sr-only"> {fullName(member)}</span>
                                     </button>
                                 )}
                             </td>

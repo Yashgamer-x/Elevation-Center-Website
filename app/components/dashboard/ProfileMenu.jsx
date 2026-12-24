@@ -44,8 +44,6 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                 type="button"
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
-                aria-haspopup="true"
-                aria-label="Open profile menu"
                 className="flex cursor-pointer items-center gap-2.5 rounded-md border border-white/40 py-1.5 pl-1.5 pr-3 text-sm font-semibold hover:bg-white/10"
             >
                 <span
@@ -54,12 +52,14 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                 >
                     {initials(user)}
                 </span>
-                <span className="hidden sm:inline">{user.firstName || user.email}</span>
+                {/* Phones have no room for the name, so there only screen readers get it. */}
+                <span className="sr-only sm:not-sr-only">{user.firstName || user.email}</span>
+                <span className="sr-only">, profile menu</span>
                 <Icon name={open ? "expand_less" : "expand_more"} size={18}/>
             </button>
 
             {open && (
-                <div className="absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#E3DDD3] bg-white text-[#1C2333] shadow-lg">
+                <div className="on-light absolute right-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-lg border border-[#E3DDD3] bg-white text-[#1C2333] shadow-lg">
                     <div className="border-b border-[#E3DDD3] px-4 py-3">
                         {name && <p className="text-sm font-semibold">{name}</p>}
                         <p className="break-all text-[13px] text-[#5A6072]">{user.email}</p>

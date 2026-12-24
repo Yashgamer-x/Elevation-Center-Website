@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { EMAIL_PATTERN } from "../../utils/validateJoinStep";
 
@@ -24,10 +24,15 @@ const EVENTS = [
 function NewsletterForm() {
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
+    const [invalid, setInvalid] = useState(false);
+    const inputRef = useRef(null);
 
     function handleSubmit(event) {
         event.preventDefault();
-        setMessage(EMAIL_PATTERN.test(email.trim())
+        const valid = EMAIL_PATTERN.test(email.trim());
+        setInvalid(!valid);
+        if (!valid) inputRef.current.focus();
+        setMessage(valid
             ? "Thanks. You will get the first issue in February 2027."
             : "Enter a valid email address to subscribe.");
     }
@@ -35,17 +40,20 @@ function NewsletterForm() {
     return(
         <>
             <form className="inl" onSubmit={handleSubmit} noValidate>
+                <label htmlFor="newsletter-email">Your email address</label>
                 <input
+                    ref={inputRef}
+                    id="newsletter-email"
                     type="email"
-                    aria-label="Email address"
-                    placeholder="Your email address"
+                    aria-invalid={invalid ? true : undefined}
+                    aria-describedby={invalid ? "newsletter-message" : undefined}
                     autoComplete="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                 />
                 <button className="btn cu" type="submit">Subscribe</button>
             </form>
-            <div className="okline" role="status">{message}</div>
+            <div id="newsletter-message" className="okline" role="status">{message}</div>
         </>
     );
 }

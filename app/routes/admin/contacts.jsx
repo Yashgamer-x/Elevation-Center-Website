@@ -10,6 +10,8 @@ import { listContacts } from "../../auth/adminApi";
 import useListFilters from "../../utils/useListFilters";
 import { fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Contacts | Connecticut Manufacturing Ambassadors" }];
+
 const FILTERS = ["option", "contacted", "memberType", "tier", "status", "search"];
 
 // NAME is what the API does without a sort, so it stays out of the address.
@@ -85,7 +87,7 @@ export default function Contacts() {
                                 id="contactSort"
                                 value={sort}
                                 onChange={(event) => changeFilters({ sort: event.target.value })}
-                                className="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
+                                className="rounded-lg border border-[#7D7668] bg-white px-3 py-2 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
                             >
                                 {SORTS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                             </select>
@@ -113,7 +115,7 @@ export default function Contacts() {
                         </div>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading contacts...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading contacts...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

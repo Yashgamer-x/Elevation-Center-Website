@@ -9,6 +9,8 @@ import ToolkitCard from "../components/dashboard/ToolkitCard";
 import useCurrentUser from "../auth/useCurrentUser";
 import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
 
+export const meta = () => [{ title: "Dashboard | Connecticut Manufacturing Ambassadors" }];
+
 export default function Dashboard() {
     const { user, membership, profile, session, error, reload } = useCurrentUser();
     // Admins run the program and never need a membership or member details, so they are not asked for them.

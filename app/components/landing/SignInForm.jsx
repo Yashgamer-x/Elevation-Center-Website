@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { signIn } from "../../auth/session";
+import FocusedHeading from "../FocusedHeading";
 import Field from "./Field";
 import ForgotPasswordForm from "./ForgotPasswordForm";
 import ResendVerification from "./ResendVerification";
@@ -12,6 +13,7 @@ export default function SignInForm({ onJoin }) {
     const next = state?.next ?? "/dashboard";
     // The reset-password page links here for a new link.
     const [forgot, setForgot] = useState(Boolean(state?.forgot));
+    const [cameBack, setCameBack] = useState(false); // from the "Forgot your password?" view
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -35,11 +37,16 @@ export default function SignInForm({ onJoin }) {
         }
     }
 
-    if (forgot) return <ForgotPasswordForm initialEmail={email} onBack={() => setForgot(false)}/>;
+    function handleBack() {
+        setForgot(false);
+        setCameBack(true);
+    }
+
+    if (forgot) return <ForgotPasswordForm initialEmail={email} onBack={handleBack}/>;
 
     return(
         <form onSubmit={handleSubmit}>
-            <h3>Welcome back</h3>
+            {cameBack ? <FocusedHeading>Welcome back</FocusedHeading> : <h3>Welcome back</h3>}
             <p className="sub">Sign in to your Ambassadors account.</p>
             <Field
                 label="Email address"

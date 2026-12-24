@@ -14,9 +14,9 @@ export default function InfoCard({ title, children, emptyText }) {
 
 export function InfoRow({ label, value }) {
     return(
-        <div className="grid grid-cols-[130px_1fr] gap-3 py-2.5 text-sm">
+        <div className="grid grid-cols-[130px_minmax(0,1fr)] gap-3 py-2.5 text-sm">
             <dt className="text-[#5A6072]">{label}</dt>
-            <dd className="font-medium break-words text-[#1C2333]">{value}</dd>
+            <dd className="min-w-0 font-medium wrap-anywhere text-[#1C2333]">{value}</dd>
         </div>
     );
 }

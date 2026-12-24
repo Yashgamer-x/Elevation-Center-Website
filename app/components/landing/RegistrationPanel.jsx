@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { cancelRegistration, fetchRegistration, registerForEvent } from "../../auth/registrationApi";
 import { isAdminSession } from "../../auth/session";
 import { formatEventTime } from "../../utils/eventTime";
+import useReturnFocus from "../../utils/useReturnFocus";
 
 // The reasons a member can do something about, on their dashboard.
 const MEMBERSHIP_LINKS = {
@@ -21,6 +22,15 @@ export default function RegistrationPanel({ eventId, onChange, onSignedOut }) {
     const [confirming, setConfirming] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+    const panelRef = useRef(null);
+    const cancelRef = useReturnFocus(confirming);
+
+    // The button that was used is often gone after an answer. Then the keyboard continues at this panel.
+    const wasBusy = useRef(false);
+    useEffect(() => {
+        if (wasBusy.current && !busy && document.activeElement === document.body) panelRef.current?.focus();
+        wasBusy.current = busy;
+    }, [busy]);
 
     function show(result) {
         setRegistration(result);
@@ -81,7 +91,7 @@ export default function RegistrationPanel({ eventId, onChange, onSignedOut }) {
     const membershipLink = !adminWithoutMembership && MEMBERSHIP_LINKS[reason];
 
     return(
-        <div className="note reg">
+        <div className="note reg" ref={panelRef} tabIndex={-1}>
             <div role="status">
                 {registered && <p><b>You are registered.</b> We look forward to seeing you there.</p>}
                 {canRegister && <p><b>Registration is open.</b> {places(placesLeft)}.</p>}
@@ -103,7 +113,9 @@ export default function RegistrationPanel({ eventId, onChange, onSignedOut }) {
             )}
             {membershipLink && <Link className="btn cu" to="/dashboard">{membershipLink}</Link>}
             {registered && !confirming && (
-                <button type="button" className="btn ol" onClick={() => setConfirming(true)}>Cancel my registration</button>
+                <button type="button" className="btn ol" ref={cancelRef} onClick={() => setConfirming(true)}>
+                    Cancel my registration
+                </button>
             )}
             {registered && confirming && (
                 <>

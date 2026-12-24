@@ -92,13 +92,19 @@ export default function EventPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [eventId]);
 
+    // Tabs and screen readers show the name of the event once it is known.
+    const title = event?.title;
+    useEffect(() => {
+        if (title) document.title = `${title} | Connecticut Manufacturing Ambassadors`;
+    }, [title]);
+
     // 400: the address has something other than a number in it.
     const missing = error?.status === 404 || error?.status === 400;
 
     return(
         <div className="landing" id="top">
             <LandingHeader signedIn={signedIn}/>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <section className="people event">
                     <div className="col">
                         <p className="back"><Link to="/events">All upcoming events</Link></p>

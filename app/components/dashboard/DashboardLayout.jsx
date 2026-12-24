@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import PrimaryButton from "../PrimaryButton";
+import SkipLink from "../SkipLink";
 import DashboardHeader from "./DashboardHeader";
 import { signOut } from "../../auth/session";
 
@@ -20,9 +21,10 @@ export default function DashboardLayout({ user, error, onRetry, children }) {
 
     return(
         <div className="min-h-screen bg-[#F7F3EC]">
+            <SkipLink/>
             <DashboardHeader user={user} onSignOut={handleSignOut} signingOut={signingOut}/>
 
-            <main className="mx-auto max-w-5xl px-6 py-10">
+            <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-6 py-10">
                 {error ? (
                     <>
                         <p role="alert" className="mb-4 text-sm text-[#b3261e]">{error}</p>

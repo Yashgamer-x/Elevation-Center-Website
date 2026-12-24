@@ -10,10 +10,10 @@ export default function LandingFooter() {
                         className="brand lock"
                         to="#top"
                         style={{ alignItems: "flex-start", maxWidth: 300 }}
-                        aria-label="Back to top"
                     >
                         <Wordmark/>
                         <span className="tag" style={{ fontSize: 14 }}>Built in Connecticut</span>
+                        <span className="sr-only">Back to top</span>
                     </Link>
                     <p style={{ marginTop: 16, maxWidth: "36ch" }}>
                         A University of New Haven Elevation Center program, in partnership with ManufactureCT.
@@ -21,19 +21,21 @@ export default function LandingFooter() {
                     <div style={{ marginTop: 18 }}><LinkedInLink/></div>
                 </div>
                 <div>
-                    <h3>Program</h3>
+                    <h2>Program</h2>
                     <ul>
                         <li><Link to="/#why">Why manufacturing</Link></li>
                         <li><Link to="/#membership">Membership</Link></li>
                         <li><Link to="/#how">How it works</Link></li>
+                        <li><Link to="/#badge">Member badge</Link></li>
                         <li><Link to="/events">Upcoming events</Link></li>
                         <li><Link to="/#events">Events and newsletter</Link></li>
                         <li><Link to="/ambassadors">Our Ambassadors</Link></li>
                         <li><Link to="/#contact">Contact us</Link></li>
+                        <li><Link to="/accessibility">Accessibility</Link></li>
                     </ul>
                 </div>
                 <div>
-                    <h3>Visit</h3>
+                    <h2>Visit</h2>
                     <p>
                         The Elevation Center<br/>
                         University of New Haven<br/>

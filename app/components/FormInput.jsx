@@ -39,7 +39,7 @@ export default function FormInput({
             aria-invalid={error ? true : undefined}
             aria-describedby={notesFor(name, hint, error)}
             {...inputProps}
-            className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20" />
+            className="w-full rounded-lg border border-[#7D7668] aria-invalid:border-[#b3261e] bg-white px-4 py-3 text-[#1C2333] placeholder:text-[#5A6072] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20" />
             <FieldNotes name={name} hint={hint} error={error}/>
         </div>
     );

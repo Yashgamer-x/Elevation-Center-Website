@@ -11,6 +11,8 @@ import PreferencesSection from "../components/settings/PreferencesSection";
 import useCurrentUser from "../auth/useCurrentUser";
 import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
 
+export const meta = () => [{ title: "Settings | Connecticut Manufacturing Ambassadors" }];
+
 export default function Settings() {
     const { user, membership, profile, error, reload } = useCurrentUser();
 

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { deleteAccount } from "../../auth/session";
+import useReturnFocus from "../../utils/useReturnFocus";
 
 export default function DeleteAccountSection({ email }) {
     const navigate = useNavigate();
     const passwordRef = useRef(null);
     const [confirming, setConfirming] = useState(false);
+    const deleteRef = useReturnFocus(confirming);
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -27,6 +29,7 @@ export default function DeleteAccountSection({ email }) {
 
         if (!password.trim()) {
             setError("Enter your password to confirm.");
+            passwordRef.current.focus();
             return;
         }
 
@@ -57,6 +60,7 @@ export default function DeleteAccountSection({ email }) {
             {!confirming ? (
                 <button
                     type="button"
+                    ref={deleteRef}
                     onClick={() => setConfirming(true)}
                     className="cursor-pointer rounded-lg border border-[#b3261e] px-5 py-2.5 text-sm font-semibold text-[#b3261e] hover:bg-[#b3261e]/5"
                 >
@@ -76,13 +80,16 @@ export default function DeleteAccountSection({ email }) {
                             value={password}
                             onChange={(event) => setPassword(event.target.value)}
                             autoComplete="current-password"
+                            required
+                            aria-invalid={error ? true : undefined}
+                            aria-describedby={error ? "delete-account-error" : undefined}
                             disabled={submitting}
-                            className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#b3261e] focus:ring-2 focus:ring-[#b3261e]/20 disabled:opacity-50"
+                            className="w-full rounded-lg border border-[#7D7668] aria-invalid:border-[#b3261e] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#b3261e] focus:ring-2 focus:ring-[#b3261e]/20 disabled:opacity-50"
                         />
                     </div>
 
                     {error && (
-                        <p role="alert" className="text-sm text-[#b3261e]">{error}</p>
+                        <p id="delete-account-error" role="alert" className="text-sm text-[#b3261e]">{error}</p>
                     )}
 
                     <div className="flex flex-wrap gap-3">

@@ -11,6 +11,8 @@ import { closedReason, formatLabel, registeredCount } from "../../utils/eventFor
 import { formatEventTime } from "../../utils/eventTime";
 import { isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Edit event | Connecticut Manufacturing Ambassadors" }];
+
 function EventDetails({ event }) {
     return(
         <InfoCard title="Details">
@@ -91,14 +93,14 @@ export default function Event() {
                             </button>
                         </div>
                     )}
-                    {!event && !eventError && <p className="text-sm text-[#5A6072]">Loading event...</p>}
+                    {!event && !eventError && <p role="status" className="text-sm text-[#5A6072]">Loading event...</p>}
 
                     {event && (
                         <>
                             <h1 className="mb-1.5 text-3xl font-normal break-words font-[Georgia] text-[#14213D]">{event.title}</h1>
                             <p className="mb-6 text-[#5A6072]">
                                 {registeredCount(event)} places taken.{" "}
-                                <Link to={`/admin/events/${eventId}/registrations`} className="font-semibold text-[#2B3F66] hover:underline">
+                                <Link to={`/admin/events/${eventId}/registrations`} className="font-semibold text-[#2B3F66] underline">
                                     See who registered
                                 </Link>
                             </p>
