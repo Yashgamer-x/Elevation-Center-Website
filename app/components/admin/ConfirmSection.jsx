@@ -1,10 +1,12 @@
 import { useState } from "react";
+import useReturnFocus from "../../utils/useReturnFocus";
 
 const buttonClass = "cursor-pointer rounded-lg border px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50";
 
 // A box for something that cannot be undone. Its button asks once more, with confirmLabel, before running onConfirm.
 export default function ConfirmSection({ title, children, label, confirmLabel, busyLabel, onConfirm }) {
     const [confirming, setConfirming] = useState(false);
+    const openRef = useReturnFocus(confirming);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
 
@@ -50,6 +52,7 @@ export default function ConfirmSection({ title, children, label, confirmLabel, b
             ) : (
                 <button
                     type="button"
+                    ref={openRef}
                     onClick={() => setConfirming(true)}
                     className={`${buttonClass} border-[#b3261e] text-[#b3261e] hover:bg-[#b3261e]/5`}
                 >

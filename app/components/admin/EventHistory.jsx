@@ -25,10 +25,10 @@ export default function EventHistory({ events }) {
                         <table className="w-full text-left text-sm">
                             <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                                 <tr>
-                                    <th className="px-4 py-3 font-semibold">Event</th>
-                                    <th className="hidden px-4 py-3 font-semibold md:table-cell">Starts</th>
-                                    <th className="hidden px-4 py-3 font-semibold md:table-cell">Registered on</th>
-                                    <th className="px-4 py-3 font-semibold">Attendance</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">Event</th>
+                                    <th scope="col" className="hidden px-4 py-3 font-semibold md:table-cell">Starts</th>
+                                    <th scope="col" className="hidden px-4 py-3 font-semibold md:table-cell">Registered on</th>
+                                    <th scope="col" className="px-4 py-3 font-semibold">Attendance</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -36,14 +36,14 @@ export default function EventHistory({ events }) {
                                     const { label, style } = attendance(event);
                                     return(
                                         <tr key={event.eventId}>
-                                            <td className="px-4 py-3 break-words">
+                                            <th scope="row" className="px-4 py-3 break-words font-normal">
                                                 <Link to={`/admin/events/${event.eventId}`} className="font-semibold text-[#2B3F66] hover:underline">
                                                     {event.title}
                                                 </Link>
                                                 <span className="block text-[13px] text-[#5A6072] md:hidden">
                                                     {formatEventTime(event.startsAt)}
                                                 </span>
-                                            </td>
+                                            </th>
                                             <td className="hidden px-4 py-3 tabular-nums md:table-cell">{formatEventTime(event.startsAt)}</td>
                                             <td className="hidden px-4 py-3 tabular-nums md:table-cell">{formatEventTime(event.registeredAt)}</td>
                                             <td className="px-4 py-3">

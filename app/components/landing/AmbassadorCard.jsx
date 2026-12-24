@@ -8,7 +8,7 @@ export default function AmbassadorCard({ ambassador }) {
     const occupation = memberType && memberType !== "OTHER" ? memberTypeLabel(memberType) : "";
 
     return(
-        <li className="person">
+        <li className="person" tabIndex={-1}>
             <span className="face" aria-hidden="true">{initials(ambassador)}</span>
             <div>
                 <h2>{fullName(ambassador)}</h2>

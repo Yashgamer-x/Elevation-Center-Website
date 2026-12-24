@@ -53,6 +53,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/ambassadors` | The members who agreed to be listed: name, occupation, and employer or school | Everyone |
 | `/events` | Upcoming events, soonest first, cancelled ones marked | Everyone |
 | `/events/:eventId` | One event: details, registering and cancelling. Keeps working after the event | Everyone; active Ambassador and Ambassador Plus members register |
+| `/accessibility` | What we aim for in accessibility, and how to report a barrier | Everyone |
 | `/signin` | Redirects to `/#signin` | Everyone |
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |

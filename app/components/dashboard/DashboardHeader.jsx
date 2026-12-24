@@ -1,10 +1,10 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import ProfileMenu from "./ProfileMenu";
 import { ADMIN_PAGES, isAdmin } from "../../utils/userDisplay";
 
 export default function DashboardHeader({ user, onSignOut, signingOut = false }) {
     return(
-        <header className="flex items-center justify-between gap-4 bg-[#14213D] px-6 py-4 text-white">
+        <header className="on-navy flex items-center justify-between gap-4 bg-[#14213D] px-6 py-4 text-white">
             <Link to="/dashboard" className="flex flex-col gap-1 no-underline">
                 <span className="font-serif text-[15px] font-semibold leading-tight text-white">
                     The Elevation Center
@@ -15,16 +15,22 @@ export default function DashboardHeader({ user, onSignOut, signingOut = false })
             </Link>
 
             <div className="flex items-center gap-4">
-                {/* The public pages. Their header has a Dashboard button that leads back here. */}
-                <Link to="/" className="text-sm whitespace-nowrap font-semibold text-white hover:underline">
-                    Main website
-                </Link>
-                {/* Phones have no room for these; they are in the profile menu too. */}
-                {isAdmin(user) && ADMIN_PAGES.map(({ to, label }) => (
-                    <Link key={to} to={to} className="hidden text-sm font-semibold text-white hover:underline sm:inline">
-                        {label}
+                <nav aria-label="Main" className="flex items-center gap-4">
+                    {/* The public pages. Their header has a Dashboard button that leads back here. */}
+                    <Link to="/" className="text-sm whitespace-nowrap font-semibold text-white hover:underline">
+                        Main website
                     </Link>
-                ))}
+                    {/* Phones have no room for these; they are in the profile menu too. */}
+                    {isAdmin(user) && ADMIN_PAGES.map(({ to, label }) => (
+                        <NavLink
+                            key={to}
+                            to={to}
+                            className="hidden text-sm font-semibold text-white underline-offset-4 hover:underline aria-[current=page]:underline sm:inline"
+                        >
+                            {label}
+                        </NavLink>
+                    ))}
+                </nav>
                 {user ? (
                     <ProfileMenu user={user} onSignOut={onSignOut} signingOut={signingOut}/>
                 ) : (

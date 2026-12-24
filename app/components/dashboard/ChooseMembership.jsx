@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { startMembership } from "../../auth/memberData";
 import { priceFor, TIERS } from "../../data/joinOptions";
 import PrimaryButton from "../PrimaryButton";
@@ -9,6 +9,7 @@ export default function ChooseMembership({ user, membership, onChosen }) {
     const isUpgrade = Boolean(membership);
     const tiers = TIERS.filter((tier) => !isUpgrade || tier.name !== "Free");
 
+    const formRef = useRef(null);
     const [chosen, setChosen] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -17,6 +18,7 @@ export default function ChooseMembership({ user, membership, onChosen }) {
         event.preventDefault();
         if (!chosen) {
             setError("Choose a membership to continue.");
+            formRef.current.querySelector("input").focus();
             return;
         }
 
@@ -42,8 +44,12 @@ export default function ChooseMembership({ user, membership, onChosen }) {
                 of New Haven email.
             </p>
 
-            <form onSubmit={handleSubmit} noValidate>
-                <div className="grid gap-3 md:grid-cols-3" role="radiogroup" aria-label="Membership">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate>
+                <fieldset
+                    className="grid min-w-0 gap-3 md:grid-cols-3"
+                    aria-describedby={error ? "membership-error" : undefined}
+                >
+                    <legend className="sr-only">Membership</legend>
                     {tiers.map((tier) => (
                         <label
                             key={tier.name}
@@ -69,9 +75,9 @@ export default function ChooseMembership({ user, membership, onChosen }) {
                             </span>
                         </label>
                     ))}
-                </div>
+                </fieldset>
 
-                {error && <p role="alert" className="mt-4 text-sm text-[#b3261e]">{error}</p>}
+                {error && <p id="membership-error" role="alert" className="mt-4 text-sm text-[#b3261e]">{error}</p>}
 
                 <PrimaryButton type="submit" disabled={submitting} className="mt-5">
                     {submitting ? "Saving..." : (isUpgrade ? "Upgrade" : "Start my membership")}

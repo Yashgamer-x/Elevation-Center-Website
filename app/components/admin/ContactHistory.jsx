@@ -1,15 +1,52 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ContactRecordForm from "./ContactRecordForm";
 import { deleteContactRecord, listContactRecords } from "../../auth/adminApi";
 import { formatContactDay, methodLabel } from "../../utils/contactRecords";
+import useReturnFocus from "../../utils/useReturnFocus";
 
 const linkClass = "cursor-pointer text-[13px] font-semibold text-[#2B3F66] hover:underline disabled:cursor-not-allowed disabled:opacity-50";
+
+// The Delete button of one record, which asks once more.
+function DeleteRecord({ record, confirming, deleting, onAsk, onKeep, onDelete }) {
+    const deleteRef = useReturnFocus(confirming);
+
+    if (!confirming) {
+        return(
+            <button
+                type="button"
+                ref={deleteRef}
+                onClick={onAsk}
+                disabled={deleting}
+                aria-label={`Delete the contact of ${formatContactDay(record.contactedOn)}`}
+                className={linkClass}
+            >
+                Delete
+            </button>
+        );
+    }
+
+    return(
+        <div className="flex items-center gap-4">
+            <button
+                type="button"
+                onClick={onDelete}
+                disabled={deleting}
+                className="cursor-pointer text-[13px] font-semibold text-[#b3261e] hover:underline disabled:opacity-50"
+            >
+                {deleting ? "Deleting..." : "Yes, delete"}
+            </button>
+            <button type="button" autoFocus onClick={onKeep} disabled={deleting} className={linkClass}>Keep</button>
+        </div>
+    );
+}
 
 // Every time the team contacted this member, latest first, with a form to add one. agreed is whether they may be contacted.
 export default function ContactHistory({ userId, agreed }) {
     const [records, setRecords] = useState(null);
     const [error, setError] = useState("");
     const [adding, setAdding] = useState(false);
+    const addRef = useReturnFocus(adding);
+    const headingRef = useRef(null);
     const [confirmingId, setConfirmingId] = useState(null); // the record "Delete" was clicked on
     const [deleting, setDeleting] = useState(false);
 
@@ -32,6 +69,7 @@ export default function ContactHistory({ userId, agreed }) {
         setError("");
         try {
             await deleteContactRecord(userId, id);
+            headingRef.current.focus(); // the record and its buttons are gone
             setConfirmingId(null);
             await loadRecords();
         } catch (apiError) {
@@ -44,9 +82,9 @@ export default function ContactHistory({ userId, agreed }) {
     return(
         <section className="mt-8">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-[15px] font-semibold text-[#14213D]">Contact history</h2>
+                <h2 ref={headingRef} tabIndex={-1} className="text-[15px] font-semibold text-[#14213D]">Contact history</h2>
                 {agreed && !adding && (
-                    <button type="button" onClick={() => setAdding(true)} className={linkClass}>Record a contact</button>
+                    <button type="button" ref={addRef} onClick={() => setAdding(true)} className={linkClass}>Record a contact</button>
                 )}
             </div>
 
@@ -62,6 +100,7 @@ export default function ContactHistory({ userId, agreed }) {
                 <div className="mb-4 rounded-lg border border-[#E3DDD3] bg-white px-5 py-4">
                     <ContactRecordForm
                         userId={userId}
+                        autoFocus
                         onSaved={() => {
                             setAdding(false);
                             loadRecords();
@@ -81,29 +120,14 @@ export default function ContactHistory({ userId, agreed }) {
                                 {record.note && <p className="mt-1 break-words whitespace-pre-line">{record.note}</p>}
                                 <p className="mt-1 text-[13px] text-[#5A6072]">Recorded by {record.recordedBy ?? "a deleted account"}</p>
                             </div>
-                            {confirmingId === record.id ? (
-                                <div className="flex items-center gap-4">
-                                    <button
-                                        type="button"
-                                        onClick={() => handleDelete(record.id)}
-                                        disabled={deleting}
-                                        className="cursor-pointer text-[13px] font-semibold text-[#b3261e] hover:underline disabled:opacity-50"
-                                    >
-                                        {deleting ? "Deleting..." : "Yes, delete"}
-                                    </button>
-                                    <button type="button" onClick={() => setConfirmingId(null)} disabled={deleting} className={linkClass}>Keep</button>
-                                </div>
-                            ) : (
-                                <button
-                                    type="button"
-                                    onClick={() => setConfirmingId(record.id)}
-                                    disabled={deleting}
-                                    aria-label={`Delete the contact of ${formatContactDay(record.contactedOn)}`}
-                                    className={linkClass}
-                                >
-                                    Delete
-                                </button>
-                            )}
+                            <DeleteRecord
+                                record={record}
+                                confirming={confirmingId === record.id}
+                                deleting={deleting}
+                                onAsk={() => setConfirmingId(record.id)}
+                                onKeep={() => setConfirmingId(null)}
+                                onDelete={() => handleDelete(record.id)}
+                            />
                         </li>
                     ))}
                 </ul>

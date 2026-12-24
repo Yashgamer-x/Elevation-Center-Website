@@ -28,15 +28,29 @@ export function ChainLinks({ className, style }) {
 // "Ambassadors" with a hex nut for the o.
 export function Wordmark() {
     return(
-        <span className="wm" role="img" aria-label="Ambassadors">
-            Ambassad
-            <svg className="nut" viewBox="0 0 100 86.6" aria-hidden="true">
-                <path
-                    fillRule="evenodd"
-                    d="M0 43.3 25 0h50l25 43.3-25 43.3H25zM50 24.3a19 19 0 1 0 0 38 19 19 0 0 0 0-38z"
-                />
-            </svg>
-            rs
+        <span className="wm">
+            <span className="sr-only">Ambassadors</span>
+            <span aria-hidden="true">
+                Ambassad
+                <svg className="nut" viewBox="0 0 100 86.6">
+                    <path
+                        fillRule="evenodd"
+                        d="M0 43.3 25 0h50l25 43.3-25 43.3H25zM50 24.3a19 19 0 1 0 0 38 19 19 0 0 0 0-38z"
+                    />
+                </svg>
+                rs
+            </span>
+        </span>
+    );
+}
+
+// The wordmark in the link to the home page. A screen reader reads "Connecticut Manufacturing Ambassadors, home".
+export function HomeName() {
+    return(
+        <span>
+            <span className="sr-only">Connecticut Manufacturing </span>
+            <Wordmark/>
+            <span className="sr-only">, home</span>
         </span>
     );
 }
@@ -120,14 +134,13 @@ export function LinkedInLink() {
             href="https://www.linkedin.com/company/ambassadors-ct/posts/"
             target="_blank"
             rel="noopener"
-            aria-label="Follow Connecticut Manufacturing Ambassadors on LinkedIn"
         >
             <span className="li">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.75H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v6.1h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86v5.49h-4z"/>
                 </svg>
             </span>
-            <span>Follow us on LinkedIn</span>
+            <span>Follow us on LinkedIn<span className="sr-only"> (opens in a new tab)</span></span>
         </a>
     );
 }

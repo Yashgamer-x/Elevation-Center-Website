@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { rejectAccount, verifyAccount } from "../api/authApi";
+import FocusedHeading from "../components/FocusedHeading";
 import { fontLinks } from "../components/landing/fonts";
 import SingleCardPage from "../components/landing/SingleCardPage";
 import "../components/landing/landing.css";
@@ -33,7 +34,7 @@ function Question({ token, onAnswered, onInvalidLink }) {
 
     return(
         <>
-            <h3>Did you register?</h3>
+            <h1>Did you register?</h1>
             <p className="sub">
                 Your email address was used to join the Connecticut Manufacturing Ambassadors. The account stays off
                 until you confirm it.
@@ -77,7 +78,7 @@ export default function VerifyAccount() {
             )}
             {status === "invalid" && (
                 <>
-                    <h3>This link does not work</h3>
+                    <FocusedHeading as="h1">This link does not work</FocusedHeading>
                     <p className="sub">
                         Links work once, for 24 hours. If you already confirmed your account, just sign in. If not, sign
                         in to get a new link.
@@ -87,14 +88,14 @@ export default function VerifyAccount() {
             )}
             {status === "verified" && (
                 <div role="status">
-                    <h3>Your account is confirmed</h3>
+                    <FocusedHeading as="h1">Your account is confirmed</FocusedHeading>
                     <p className="sub">Welcome to the network. You can sign in now.</p>
                     <Link className="btn cu" to="/#signin">Sign in</Link>
                 </div>
             )}
             {status === "rejected" && (
                 <div role="status">
-                    <h3>The account was deleted</h3>
+                    <FocusedHeading as="h1">The account was deleted</FocusedHeading>
                     <p className="sub">Thank you for telling us. Your email address is no longer registered with us.</p>
                     <Link className="btn ol" to="/">Go to the home page</Link>
                 </div>

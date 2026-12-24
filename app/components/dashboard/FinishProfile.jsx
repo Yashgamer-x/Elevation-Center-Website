@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import FormInput from "../FormInput";
 import PrimaryButton from "../PrimaryButton";
 import SelectInput from "../SelectInput";
@@ -17,11 +17,17 @@ export default function FinishProfile({ onSaved }) {
         consent: false,
         listing: false,
     });
+    const formRef = useRef(null);
     const [error, setError] = useState("");
+    const [badField, setBadField] = useState(""); // the field the error is about
     const [submitting, setSubmitting] = useState(false);
 
     function updateField(name, value) {
         setFormData((current) => ({ ...current, [name]: value }));
+        if (name === badField) {
+            setBadField("");
+            setError("");
+        }
     }
 
     function toggleOption(option) {
@@ -44,23 +50,35 @@ export default function FinishProfile({ onSaved }) {
         }));
     }
 
+    // Returns [field, message] for the first thing to fix, or null when it is fine.
     function validate() {
         const organization = formData.organization.trim();
-        if (!organization) return "Please enter your school, employer or organization.";
-        if (organization.length > 150) return "Organization must be 150 characters or fewer.";
-        if (!formData.memberType) return "Please select what type of member you are.";
-        return validateConsent(formData);
+        if (!formData.memberType) return ["memberType", "Please select what type of member you are."];
+        if (!organization) return ["organization", "Please enter your school, employer or organization."];
+        if (organization.length > 150) return ["organization", "Organization must be 150 characters or fewer."];
+        const consentMessage = validateConsent(formData);
+        return consentMessage ? ["consent", consentMessage] : null;
     }
+
+    const fieldProps = (name) => ({
+        required: true,
+        "aria-invalid": badField === name ? true : undefined,
+        "aria-describedby": badField === name ? "finish-profile-error" : undefined,
+    });
 
     async function handleSubmit(event) {
         event.preventDefault();
 
-        const message = validate();
-        if (message) {
+        const problem = validate();
+        if (problem) {
+            const [field, message] = problem;
+            setBadField(field);
             setError(message);
+            formRef.current.elements[field].focus();
             return;
         }
 
+        setBadField("");
         setError("");
         setSubmitting(true);
         try {
@@ -79,10 +97,10 @@ export default function FinishProfile({ onSaved }) {
                 Finish your profile
             </h2>
             <p className="mb-5 max-w-xl text-sm text-[#5A6072]">
-                Your account is ready, but it has no member details yet. Fill them in below.
+                Your account is ready, but it has no member details yet. Fill them in below. Your member type, organization and permission to be contacted are required.
             </p>
 
-            <form onSubmit={handleSubmit} className="max-w-xl" noValidate>
+            <form ref={formRef} onSubmit={handleSubmit} className="max-w-xl" noValidate>
                 <div className="mb-8 flex flex-col gap-4.5">
                     <SelectInput
                         label="I am a"
@@ -90,6 +108,7 @@ export default function FinishProfile({ onSaved }) {
                         value={formData.memberType}
                         onChange={(event) => updateField("memberType", event.target.value)}
                         options={MEMBER_TYPES}
+                        {...fieldProps("memberType")}
                     />
                     <FormInput
                         label="Employer, school or organization"
@@ -97,6 +116,7 @@ export default function FinishProfile({ onSaved }) {
                         value={formData.organization}
                         onChange={(event) => updateField("organization", event.target.value)}
                         autoComplete="organization"
+                        {...fieldProps("organization")}
                     />
                 </div>
 
@@ -105,10 +125,11 @@ export default function FinishProfile({ onSaved }) {
                     onToggleOption={toggleOption}
                     onFieldChange={updateField}
                     onWantsMentorChange={changeWantsMentor}
+                    consentProps={fieldProps("consent")}
                 />
 
                 {error && (
-                    <p role="alert" className="mt-4 text-sm text-[#b3261e]">{error}</p>
+                    <p id="finish-profile-error" role="alert" className="mt-4 text-sm text-[#b3261e]">{error}</p>
                 )}
 
                 <PrimaryButton type="submit" disabled={submitting} className="mt-6">

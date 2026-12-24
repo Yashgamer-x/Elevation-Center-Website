@@ -6,6 +6,8 @@ import useCurrentUser from "../../auth/useCurrentUser";
 import { createEvent } from "../../auth/adminApi";
 import { isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "New event | Connecticut Manufacturing Ambassadors" }];
+
 export default function NewEvent() {
     const { user, error, reload } = useCurrentUser();
     const navigate = useNavigate();

@@ -15,7 +15,7 @@ export function TalkingPointsSection({ data }) {
             <Card className="border-l-[3px] border-l-[#B87333]">
                 <div className="mb-2 flex items-center justify-between gap-3">
                     <h3 className="text-[15px] font-semibold text-[#14213D]">Your 30-second pitch</h3>
-                    <CopyButton text={pitch}/>
+                    <CopyButton text={pitch} what="your 30-second pitch"/>
                 </div>
                 <blockquote className="font-[Georgia] text-[17px] leading-relaxed text-[#1C2333]">
                     “{pitch}”
@@ -28,7 +28,7 @@ export function TalkingPointsSection({ data }) {
                     <li key={message.title}>
                         <Card className="h-full">
                             <span className="text-xs font-bold text-[#A8541F]">{index + 1}</span>
-                            <p className="mt-1 font-semibold text-[#14213D]">{message.title}</p>
+                            <h4 className="mt-1 font-semibold text-[#14213D]">{message.title}</h4>
                             <p className="mt-1.5 text-sm text-[#5A6072]">{message.text}</p>
                         </Card>
                     </li>
@@ -67,7 +67,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="grid gap-3 md:grid-cols-3">
                 {tracks.map((track) => (
                     <Card key={track.title} className="border-t-[3px] border-t-[#14213D]">
-                        <p className="font-semibold text-[#14213D]">{track.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{track.title}</h4>
                         <p className="mt-1.5 text-sm text-[#5A6072]">{track.roles}</p>
                     </Card>
                 ))}
@@ -77,7 +77,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="divide-y divide-[#E3DDD3] rounded-lg border border-[#E3DDD3] bg-white">
                 {pipelines.map((pipeline) => (
                     <div key={pipeline.title} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[200px_1fr] sm:gap-4">
-                        <p className="font-semibold text-[#14213D]">{pipeline.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{pipeline.title}</h4>
                         <p className="text-sm text-[#5A6072]">{pipeline.text}</p>
                     </div>
                 ))}
@@ -85,18 +85,18 @@ export function CareerPathwaysSection({ data }) {
 
             <SubHeading>Not in manufacturing? There is still a place for you</SubHeading>
             <p className="mb-3 text-sm text-[#5A6072]">{industriesIntro}</p>
-            <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
+            <div tabIndex={0} role="region" aria-label="Where manufacturing connects table" className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
                 <table className="w-full min-w-[480px] text-left text-sm">
                     <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                         <tr>
-                            <th className="px-5 py-3 font-semibold">If you work in...</th>
-                            <th className="px-5 py-3 font-semibold">Where manufacturing connects</th>
+                            <th scope="col" className="px-5 py-3 font-semibold">If you work in...</th>
+                            <th scope="col" className="px-5 py-3 font-semibold">Where manufacturing connects</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E3DDD3]">
                         {industries.map((row) => (
                             <tr key={row.industry}>
-                                <td className="px-5 py-3 font-medium text-[#1C2333]">{row.industry}</td>
+                                <th scope="row" className="px-5 py-3 font-medium text-[#1C2333]">{row.industry}</th>
                                 <td className="px-5 py-3 text-[#5A6072]">{row.connection}</td>
                             </tr>
                         ))}
@@ -109,7 +109,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="grid gap-3 sm:grid-cols-2">
                 {programHelps.map((help) => (
                     <Card key={help.title}>
-                        <p className="font-semibold text-[#14213D]">{help.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{help.title}</h4>
                         <p className="mt-1 text-sm text-[#5A6072]">{help.text}</p>
                         {help.placeholder && <p className="mt-2"><Placeholder>{help.placeholder}</Placeholder></p>}
                     </Card>
@@ -141,7 +141,7 @@ export function PresentationsSection({ data }) {
                                     {talk.letter}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="font-semibold text-[#14213D]">{talk.title}</p>
+                                    <h4 className="font-semibold text-[#14213D]">{talk.title}</h4>
                                     <p className="mt-1 text-sm text-[#5A6072]"><strong className="text-[#1C2333]">Best for:</strong> {talk.bestFor}</p>
                                     <p className="text-sm text-[#5A6072]"><strong className="text-[#1C2333]">Main message:</strong> {talk.message}</p>
                                 </div>
@@ -161,21 +161,21 @@ export function PresentationsSection({ data }) {
                                     <span className="hidden group-open:inline">Hide the slides</span>
                                 </summary>
                                 <div className="mt-3 flex justify-end">
-                                    <CopyButton text={allNotes} label="Copy all speaker notes"/>
+                                    <CopyButton text={allNotes} label="Copy all speaker notes" what={`for ${talk.title}`}/>
                                 </div>
-                                <div className="mt-2 overflow-x-auto rounded-lg border border-[#E3DDD3]">
+                                <div tabIndex={0} role="region" aria-label={`Slides of ${talk.title}`} className="mt-2 overflow-x-auto rounded-lg border border-[#E3DDD3]">
                                     <table className="w-full min-w-[640px] text-left text-sm">
                                         <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                                             <tr>
-                                                <th className="px-4 py-3 font-semibold">Slide</th>
-                                                <th className="px-4 py-3 font-semibold">What is on it</th>
-                                                <th className="px-4 py-3 font-semibold">Speaker notes (script)</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">Slide</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">What is on it</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">Speaker notes (script)</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-[#E3DDD3] align-top">
                                             {talk.slides.map((slide, index) => (
                                                 <tr key={slide.title}>
-                                                    <td className="whitespace-nowrap px-4 py-3 font-medium text-[#1C2333]">{index + 1}. {slide.title}</td>
+                                                    <th scope="row" className="whitespace-nowrap px-4 py-3 font-medium text-[#1C2333]">{index + 1}. {slide.title}</th>
                                                     <td className="px-4 py-3 text-[#5A6072]">{slide.content}</td>
                                                     <td className="px-4 py-3 text-[#1C2333]">“<FillIns text={slide.script}/>”</td>
                                                 </tr>
@@ -207,15 +207,15 @@ export function SocialPostsSection({ data }) {
                 {templates.map((template, index) => (
                     <Card key={template.title} className="flex flex-col">
                         <div className="mb-2 flex items-center justify-between gap-3">
-                            <p className="font-semibold text-[#14213D]">
+                            <h3 className="font-semibold text-[#14213D]">
                                 Template {index + 1}: {template.title}
                                 {template.ambassadorPlus && (
-                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Ambassador Plus
                                     </span>
                                 )}
-                            </p>
-                            <CopyButton text={template.text}/>
+                            </h3>
+                            <CopyButton text={template.text} what={`template ${index + 1}`}/>
                         </div>
                         <p className="flex-1 whitespace-pre-line rounded-md bg-[#F7F3EC] px-4 py-3 text-sm leading-relaxed text-[#1C2333]">
                             <FillIns text={template.text}/>
@@ -254,7 +254,7 @@ export function DigitalBadgeSection({ data }) {
                                 <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 pt-0.5">
                                     {step.label && <strong className="text-[#1C2333]">{step.label}:</strong>}
                                     <span className={step.copy ? "font-medium text-[#1C2333]" : "text-[#5A6072]"}>{step.text}</span>
-                                    {step.copy && <CopyButton text={step.text}/>}
+                                    {step.copy && <CopyButton text={step.text} what={step.label || step.text}/>}
                                 </span>
                             </li>
                         ))}
@@ -280,7 +280,7 @@ export function StayConnectedSection({ items, reviewNote }) {
             <div className="grid gap-3 sm:grid-cols-2">
                 {items.map((item) => (
                     <Card key={item.title}>
-                        <p className="font-semibold text-[#14213D]">{item.title}</p>
+                        <h3 className="font-semibold text-[#14213D]">{item.title}</h3>
                         <p className="mt-1 text-sm text-[#5A6072]">{item.text}</p>
                         {item.placeholder && <p className="mt-2"><Placeholder>{item.placeholder}</Placeholder></p>}
                     </Card>

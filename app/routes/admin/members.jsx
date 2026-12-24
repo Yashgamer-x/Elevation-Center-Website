@@ -9,6 +9,8 @@ import { listMembers, markDuesPaid } from "../../auth/adminApi";
 import useListFilters from "../../utils/useListFilters";
 import { formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Members | Connecticut Manufacturing Ambassadors" }];
+
 const FILTERS = ["status", "tier", "memberType", "option", "permission", "search"];
 
 // The admin's Members page.
@@ -55,6 +57,8 @@ export default function Members() {
             const membership = await action(member.userId);
             setNotice(describe(membership));
             await loadMembers();
+            // The Mark paid button is gone now, so the keyboard continues at the member's name.
+            document.getElementById(`member-${member.userId}`)?.focus();
         } catch (apiError) {
             setListError(apiError.message);
         } finally {
@@ -87,7 +91,7 @@ export default function Members() {
                         <p role="alert" className="mb-4 text-sm text-[#b3261e]">{listError}</p>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading members...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading members...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

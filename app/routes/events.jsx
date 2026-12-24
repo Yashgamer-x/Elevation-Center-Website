@@ -6,6 +6,7 @@ import EventCard from "../components/landing/EventCard";
 import { fontLinks } from "../components/landing/fonts";
 import LandingFooter from "../components/landing/LandingFooter";
 import LandingHeader from "../components/landing/LandingHeader";
+import useFocusNewItems from "../utils/useFocusNewItems";
 import "../components/landing/landing.css";
 
 export const meta = () => [{ title: "Upcoming events | Connecticut Manufacturing Ambassadors" }];
@@ -25,6 +26,8 @@ export default function Events() {
 
     // The tokens live in the browser, so this is only known after the page has loaded there.
     const [signedIn, setSignedIn] = useState(false);
+
+    const { listRef, markNewItems } = useFocusNewItems(events.length);
 
     async function loadPage(page) {
         setLoading(true);
@@ -46,6 +49,11 @@ export default function Events() {
         }
     }
 
+    function showMore() {
+        markNewItems();
+        loadPage(nextPage);
+    }
+
     useEffect(() => {
         setSignedIn(hasSession());
         loadPage(0);
@@ -54,7 +62,7 @@ export default function Events() {
     return(
         <div className="landing" id="top">
             <LandingHeader signedIn={signedIn}/>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <section className="people">
                     <div className="col">
                         <span className="label">Events</span>
@@ -65,7 +73,7 @@ export default function Events() {
                         </p>
 
                         {events.length > 0 && (
-                            <ul className="cards">
+                            <ul className="cards" ref={listRef}>
                                 {events.map((event) => <EventCard key={event.id} event={event}/>)}
                             </ul>
                         )}
@@ -77,7 +85,7 @@ export default function Events() {
                         {error && <p className="alert" role="alert">{error}</p>}
 
                         {!loading && (error || hasMore) && (
-                            <button type="button" className="btn ol more" onClick={() => loadPage(nextPage)}>
+                            <button type="button" className="btn ol more" onClick={showMore}>
                                 {error ? "Try again" : "Show more"}
                             </button>
                         )}

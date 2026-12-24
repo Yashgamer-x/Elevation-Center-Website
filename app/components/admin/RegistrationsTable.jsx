@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { tierLabel } from "../../utils/memberDisplay";
 import { formatEventTime, formatTimeOfDay } from "../../utils/eventTime";
@@ -16,6 +17,7 @@ function CheckIn({ member, disabled, saving, onChange }) {
                 </span>
                 <button
                     type="button"
+                    id={`check-in-${member.userId}`}
                     onClick={() => onChange(member, false)}
                     disabled={disabled}
                     aria-label={`Undo check-in of ${name}`}
@@ -29,6 +31,7 @@ function CheckIn({ member, disabled, saving, onChange }) {
     return(
         <button
             type="button"
+            id={`check-in-${member.userId}`}
             onClick={() => onChange(member, true)}
             disabled={disabled}
             aria-label={`Check in ${name}`}
@@ -42,16 +45,25 @@ function CheckIn({ member, disabled, saving, onChange }) {
 // One row per member who has a place at an event. With checkInOpen, each row can be checked in. On a phone the email and
 // membership move under the name, so the button is always in view. busyId is the member being saved.
 export default function RegistrationsTable({ members, checkInOpen, busyId, onCheckIn, emptyText }) {
+    // "Check in" and "Undo" replace each other, so once it is saved the keyboard continues at the new button.
+    const savingId = useRef(null);
+    useEffect(() => {
+        if (savingId.current !== null && busyId === null && document.activeElement === document.body) {
+            document.getElementById(`check-in-${savingId.current}`)?.focus();
+        }
+        savingId.current = busyId;
+    }, [busyId]);
+
     return(
         <div className="overflow-hidden rounded-lg border border-[#E3DDD3] bg-white">
             <table className="w-full text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
-                        <th className="px-4 py-3 font-semibold">Name</th>
-                        <th className={`${wideCell} font-semibold`}>Email</th>
-                        <th className={`${wideCell} font-semibold`}>Membership</th>
-                        <th className={`${wideCell} font-semibold`}>Registered on</th>
-                        {checkInOpen && <th className="px-4 py-3 text-right font-semibold">Attended</th>}
+                        <th scope="col" className="px-4 py-3 font-semibold">Name</th>
+                        <th scope="col" className={`${wideCell} font-semibold`}>Email</th>
+                        <th scope="col" className={`${wideCell} font-semibold`}>Membership</th>
+                        <th scope="col" className={`${wideCell} font-semibold`}>Registered on</th>
+                        {checkInOpen && <th scope="col" className="px-4 py-3 text-right font-semibold">Attended</th>}
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -62,7 +74,7 @@ export default function RegistrationsTable({ members, checkInOpen, busyId, onChe
                     )}
                     {members.map((member) => (
                         <tr key={member.userId}>
-                            <td className="px-4 py-3 break-words">
+                            <th scope="row" className="px-4 py-3 break-words font-normal">
                                 <Link to={`/admin/members/${member.userId}`} className="font-semibold text-[#2B3F66] hover:underline">
                                     {fullName(member)}
                                 </Link>
@@ -70,7 +82,7 @@ export default function RegistrationsTable({ members, checkInOpen, busyId, onChe
                                 <span className="block text-[13px] text-[#5A6072] md:hidden">
                                     {member.tier ? tierLabel(member.tier) : "No membership"}
                                 </span>
-                            </td>
+                            </th>
                             <td className={`${wideCell} max-w-56 break-words`}>{member.email}</td>
                             <td className={wideCell}>{member.tier ? tierLabel(member.tier) : "None"}</td>
                             <td className={`${wideCell} tabular-nums`}>{formatEventTime(member.registeredAt)}</td>

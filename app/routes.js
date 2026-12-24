@@ -8,6 +8,7 @@ export default [
   route("events/:eventId", "routes/event.jsx"),
   route("reset-password", "routes/reset-password.jsx"),
   route("verify-account", "routes/verify-account.jsx"),
+  route("accessibility", "routes/accessibility.jsx"),
   route("dashboard", "routes/dashboard.jsx"),
   route("settings", "routes/settings.jsx"),
   route("toolkit", "routes/toolkit.jsx"),

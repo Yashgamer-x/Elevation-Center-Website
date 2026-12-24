@@ -55,7 +55,7 @@ export default function EventForm({ event: savedEvent, onSave, submitLabel }) {
         }
     }
 
-    const field = (name) => ({ name, value: form[name], onChange: onInputChange, error: errors[name] });
+    const field = (name) => ({ name, value: form[name], onChange: onInputChange, error: errors[name], required: true });
 
     return(
         <form
@@ -64,6 +64,7 @@ export default function EventForm({ event: savedEvent, onSave, submitLabel }) {
             noValidate
             className="flex max-w-2xl flex-col gap-5 rounded-lg border border-t-[3px] border-[#E3DDD3] border-t-[#B87333] bg-white px-5 py-6"
         >
+            <p className="text-sm text-[#5A6072]">All fields are required unless they say optional.</p>
             <FormInput label="Title" {...field("title")}/>
             <SelectInput label="Format" options={Object.keys(EVENT_FORMATS)} {...field("format")}/>
             <FormInput label="Description" multiline {...field("description")}/>
@@ -85,6 +86,7 @@ export default function EventForm({ event: savedEvent, onSave, submitLabel }) {
                     max={LAST_TIME}
                     hint="Optional, Connecticut time. Suggested for plant experiences. Leave it empty for none."
                     {...field("plusRegistrationOpensAt")}
+                    required={false}
                 />
             </div>
             <p className="text-sm text-[#5A6072]">

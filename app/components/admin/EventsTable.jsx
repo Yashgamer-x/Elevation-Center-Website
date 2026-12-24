@@ -9,11 +9,11 @@ export default function EventsTable({ events }) {
             <table className="w-full min-w-[820px] text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
-                        <th className="px-4 py-3 font-semibold">Event</th>
-                        <th className="px-4 py-3 font-semibold">Format</th>
-                        <th className="px-4 py-3 font-semibold">Starts</th>
-                        <th className="px-4 py-3 font-semibold">Registration opens</th>
-                        <th className="px-4 py-3 text-right font-semibold">Registered</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Event</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Format</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Starts</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Registration opens</th>
+                        <th scope="col" className="px-4 py-3 text-right font-semibold">Registered</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -24,17 +24,17 @@ export default function EventsTable({ events }) {
                     )}
                     {events.map((event) => (
                         <tr key={event.id} className="align-top">
-                            <td className="max-w-xs px-4 py-3 break-words">
+                            <th scope="row" className="max-w-xs px-4 py-3 break-words font-normal">
                                 <Link to={`/admin/events/${event.id}`} className="font-semibold text-[#2B3F66] hover:underline">
                                     {event.title}
                                 </Link>
                                 {event.cancelledAt && (
-                                    <span className="ml-2 rounded bg-[#b3261e] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#b3261e] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Cancelled
                                     </span>
                                 )}
                                 <span className="block text-[13px] text-[#5A6072]">{event.host}, {event.location}</span>
-                            </td>
+                            </th>
                             <td className="px-4 py-3">{formatLabel(event.format)}</td>
                             <td className="px-4 py-3 tabular-nums">{formatEventTime(event.startsAt)}</td>
                             <td className="px-4 py-3 tabular-nums">
