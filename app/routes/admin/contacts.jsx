@@ -10,6 +10,8 @@ import { listContacts } from "../../auth/adminApi";
 import useListFilters from "../../utils/useListFilters";
 import { fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Contacts | Connecticut Manufacturing Ambassadors" }];
+
 const FILTERS = ["option", "contacted", "memberType", "tier", "status", "search"];
 
 // NAME is what the API does without a sort, so it stays out of the address.

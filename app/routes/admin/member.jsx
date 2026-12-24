@@ -14,6 +14,8 @@ import { fetchMember, markDuesPaid, markDuesUnpaid } from "../../auth/adminApi";
 import { isAwaitingPayment, isPaidAmbassador, tierLabel } from "../../utils/memberDisplay";
 import { accountStatus, formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Member details | Connecticut Manufacturing Ambassadors" }];
+
 const formatDay = (value) => (value ? new Date(value).toLocaleDateString() : "");
 
 // The highlighted box for the one thing an admin can do next with this membership.

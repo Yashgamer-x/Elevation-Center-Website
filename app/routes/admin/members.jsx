@@ -9,6 +9,8 @@ import { listMembers, markDuesPaid } from "../../auth/adminApi";
 import useListFilters from "../../utils/useListFilters";
 import { formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Members | Connecticut Manufacturing Ambassadors" }];
+
 const FILTERS = ["status", "tier", "memberType", "option", "permission", "search"];
 
 // The admin's Members page.

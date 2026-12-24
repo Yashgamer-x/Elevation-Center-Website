@@ -8,6 +8,8 @@ import useCurrentUser from "../../auth/useCurrentUser";
 import { listEvents } from "../../auth/adminApi";
 import { isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Manage events | Connecticut Manufacturing Ambassadors" }];
+
 // The admin's Events page. The page number lives in the address (?page=2), as on the Members page.
 export default function Events() {
     const { user, error, reload } = useCurrentUser();
