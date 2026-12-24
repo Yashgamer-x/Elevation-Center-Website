@@ -1,11 +1,11 @@
 import { Link, NavLink } from "react-router";
-import Icon from "../Icon";
+import MenuIcon from "../MenuIcon";
 import SkipLink from "../SkipLink";
 import useMenu from "../../utils/useMenu";
 import { ChainLinks, HomeName } from "./BrandMarks";
 
 // Used on every public page, so the section links start with "/". Where they do not fit next to each other, such as on a
-// phone, they are in a menu behind a button. The Join or Dashboard button always stays in view.
+// phone, they are in a panel that a button slides in. The Join or Dashboard button always stays in view.
 export default function LandingHeader({ signedIn }) {
     const { open, toggle, close, menuRef, buttonRef } = useMenu();
 
@@ -28,18 +28,30 @@ export default function LandingHeader({ signedIn }) {
                             aria-expanded={open}
                             aria-controls="site-menu"
                         >
-                            <Icon name={open ? "close" : "menu"} size={26}/>
+                            <MenuIcon open={open}/>
                             <span className="menu-word">Menu</span>
                         </button>
-                        <div id="site-menu" className={open ? "links open" : "links"} onClick={close}>
-                            <Link to="/#why">Why manufacturing</Link>
-                            <Link to="/#membership">Membership</Link>
-                            <Link to="/#how">How it works</Link>
-                            <Link to="/#badge">Badge</Link>
-                            <NavLink to="/events">Events</NavLink>
-                            <NavLink to="/ambassadors">Ambassadors</NavLink>
-                            <Link to="/#contact">Contact</Link>
-                            {!signedIn && <Link to="/#signin">Sign in</Link>}
+                        <div id="site-menu" className={open ? "links open" : "links"}>
+                            {/* The titles and the groups only show in the panel. */}
+                            <div className="group">
+                                <p className="group-title">Explore</p>
+                                <Link to="/#why" onClick={close}>Why manufacturing</Link>
+                                <Link to="/#membership" onClick={close}>Membership</Link>
+                                <Link to="/#how" onClick={close}>How it works</Link>
+                                <Link to="/#badge" onClick={close}>Badge</Link>
+                            </div>
+                            <div className="group">
+                                <p className="group-title">Community</p>
+                                <NavLink to="/events" onClick={close}>Events</NavLink>
+                                <NavLink to="/ambassadors" onClick={close}>Ambassadors</NavLink>
+                                <Link to="/#contact" onClick={close}>Contact</Link>
+                            </div>
+                            {!signedIn && (
+                                <div className="group account">
+                                    <p className="group-title">Already a member?</p>
+                                    <Link to="/#signin" onClick={close}>Sign in</Link>
+                                </div>
+                            )}
                         </div>
                         {signedIn ? (
                             <Link className="btn cu" to="/dashboard" onClick={close}>Dashboard</Link>
@@ -48,6 +60,8 @@ export default function LandingHeader({ signedIn }) {
                         )}
                     </nav>
                 </div>
+                {/* Dims the page behind the panel. A tap on it closes the menu, as it does anywhere outside. */}
+                <div className={open ? "scrim open" : "scrim"} aria-hidden="true"/>
             </header>
         </>
     );
