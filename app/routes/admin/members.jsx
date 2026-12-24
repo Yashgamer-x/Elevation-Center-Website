@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
 import MemberFilters from "../../components/admin/MemberFilters";
 import MembersTable from "../../components/admin/MembersTable";
@@ -7,18 +6,17 @@ import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import Pagination from "../../components/admin/Pagination";
 import useCurrentUser from "../../auth/useCurrentUser";
 import { listMembers, markDuesPaid } from "../../auth/adminApi";
+import useListFilters from "../../utils/useListFilters";
 import { formatDate, fullName, isAdmin } from "../../utils/userDisplay";
 
-// The admin's Members page. The filters and the page number live in the address (?status=...&page=2),
-// so a refresh or the back button keeps them.
+const FILTERS = ["status", "tier", "memberType", "option", "permission", "search"];
+
+// The admin's Members page.
 export default function Members() {
     const { user, error, reload } = useCurrentUser();
     const admin = isAdmin(user);
 
-    const [searchParams, setSearchParams] = useSearchParams();
-    const filters = Object.fromEntries(
-        ["status", "tier", "memberType", "option", "permission", "search"].map((name) => [name, searchParams.get(name) ?? ""]));
-    const page = Math.max(0, Number.parseInt(searchParams.get("page") ?? "0", 10) || 0);
+    const { filters, page, changeFilters, goToPage } = useListFilters(FILTERS);
 
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -43,23 +41,9 @@ export default function Members() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [admin, ...Object.values(filters), page]);
 
-    // Any filter change starts again from the first page.
-    function changeFilters(changes) {
-        const next = new URLSearchParams(searchParams);
-        for (const [name, value] of Object.entries(changes)) {
-            if (value) next.set(name, value);
-            else next.delete(name);
-        }
-        next.delete("page");
+    function handleFilters(changes) {
         setNotice("");
-        setSearchParams(next, { replace: true });
-    }
-
-    function goToPage(nextPage) {
-        const next = new URLSearchParams(searchParams);
-        if (nextPage > 0) next.set("page", String(nextPage));
-        else next.delete("page");
-        setSearchParams(next);
+        changeFilters(changes);
     }
 
     // Runs one row action (mark dues paid), then shows the result and reloads the list.
@@ -92,7 +76,7 @@ export default function Members() {
                         Everyone with an Elevation Center account. Open a member to see their details.
                     </p>
 
-                    <MemberFilters filters={filters} onChange={changeFilters}/>
+                    <MemberFilters filters={filters} onChange={handleFilters} withQuickFilters/>
 
                     {notice && (
                         <p role="status" className="mb-4 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
