@@ -3,6 +3,8 @@
    Tailwind layer, so they win over Tailwind's reset. */
 html:has(.landing){scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html:has(.landing){scroll-behavior:auto}.landing *{transition:none!important}}
+/* The page behind the open menu does not scroll. */
+@media (max-width:1140px){html:has(.landing .links.open){overflow:hidden;scrollbar-gutter:stable}}
 
 /* Full-bleed bands alternate navy and cream, content on a 1120px column. */
 .landing{
@@ -40,7 +42,7 @@ html:has(.landing){scroll-behavior:smooth}
   .brand .wm{font-size:24px;color:var(--white)}
   .brand .vr{width:2px;height:30px;background:var(--copper)}
   .brand small{display:block;font:500 12px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-top:5px}
-  nav{display:flex;align-items:center;gap:20px}
+  nav,.links{display:flex;align-items:center;gap:20px}
   nav a{color:rgba(245,240,232,.82);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
   nav a:hover{color:var(--white)}
   nav a[aria-current="page"]{color:var(--white);text-decoration:underline;text-underline-offset:6px}
@@ -51,7 +53,35 @@ html:has(.landing){scroll-behavior:smooth}
   .btn.gh:hover{border-color:var(--cream)}
   .btn.ol{border-color:var(--navy);color:var(--navy);background:var(--white)}
   nav .btn{min-height:40px;padding:0 18px;color:var(--white)}
-  @media (max-width:1140px){nav a:not(.btn){display:none}}
+  .menu-btn,.group-title,.scrim{display:none}
+  .group{display:contents}
+  /* where the links do not fit: a button that slides them in from the right, in a panel below the header */
+  @media (max-width:1140px){
+    nav{gap:12px}
+    .menu-btn{order:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;min-height:44px;margin-right:-10px;padding:0 11px;border:0;border-radius:6px;background:none;color:var(--white);font:700 15px var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+    @media (hover:hover){.menu-btn:hover{color:var(--sand)}}
+
+    .links{position:absolute;top:100%;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(400px,100vw);height:calc(100vh - 72px);height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;--side:24px;padding:4px var(--side) calc(28px + env(safe-area-inset-bottom,0px));background:var(--navy);
+      visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .28s cubic-bezier(.4,0,.2,1),visibility 0s .28s}
+    .links.open{visibility:visible;clip-path:inset(0);transition:clip-path .28s cubic-bezier(.4,0,.2,1)}
+    .scrim{position:absolute;top:100%;left:0;right:0;z-index:-1;display:block;height:100vh;background:rgba(10,14,28,.6);opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+    .scrim.open{opacity:1;visibility:visible;transition:opacity .28s}
+
+    .group{display:block;padding-top:24px}
+    .group-title{display:block;margin:0 0 6px;font:600 14px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+    .group a{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid rgba(255,255,255,.1);font-size:18px;color:var(--cream);transition:color .15s;outline-offset:-3px}
+    .group a::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--sand);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+    .group a:hover{color:var(--sand)}
+    .group a:hover::after{transform:translateX(4px) rotate(45deg)}
+    .group a[aria-current="page"]{color:var(--sand);text-decoration:none}
+    .group a[aria-current="page"]::before{content:"";position:absolute;left:calc(-1*var(--side));top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--sand)}
+    /* at the bottom of the panel when there is room */
+    .group.account{margin-top:auto;padding-top:32px}
+    .group.account .group-title{margin-bottom:12px}
+    .group.account a{justify-content:center;border:2px solid rgba(245,240,232,.45);border-radius:8px;font-size:17px;outline-offset:3px}
+    .group.account a:hover{border-color:var(--sand)}
+    .group.account a::after{content:none}
+  }
 
   /* hero */
   .hero{padding:64px 0 36px;overflow:hidden}
@@ -285,11 +315,11 @@ html:has(.landing){scroll-behavior:smooth}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .notice{background:#e7f1ea;border-bottom:1px solid var(--line);padding:14px 0;font-size:15.5px}
   .notice p{margin:0}
-  /* Sign in has to stay reachable on a phone, where the design hides the other links */
-  @media (max-width:1140px){nav a.keep{display:inline}nav{gap:16px}}
-  @media (max-width:480px){.bar .brand > svg,.bar .brand .vr{display:none}}
+  @media (max-width:480px){.bar .brand > svg,.bar .brand .vr{display:none}
+    /* only the icon shows, but a screen reader still reads the word */
+    .menu-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
   /* 320px: a small phone, or a normal window at 400% zoom */
-  @media (max-width:400px){.bar{gap:12px;padding:0 16px}.bar .brand .wm{font-size:20px}nav{gap:12px}nav .btn{padding:0 14px}.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{padding-left:0;border-left:0}}
+  @media (max-width:400px){.bar{gap:12px;padding:0 16px}.bar .brand .wm{font-size:20px}nav{gap:8px}nav .btn{padding:0 14px}.links{--side:16px}.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{padding-left:0;border-left:0}}
   /* The badge section is wider than a phone in the design; let it shrink instead of scrolling the page sideways */
   @media (max-width:860px){.earn .col{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:480px){.lock3{gap:14px}.lock3 svg.lk{width:80px}.lock3 .wm{font-size:28px}.lock3 small{letter-spacing:.2em}}
