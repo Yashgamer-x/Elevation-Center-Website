@@ -2,8 +2,8 @@ import { useState } from "react";
 
 // Small pieces shared by the toolkit sections.
 
-// Copies text to the clipboard and says so for a moment. Falls back to selecting nothing if the browser refuses.
-export function CopyButton({ text, label = "Copy" }) {
+// Copies text to the clipboard and says so for a moment. what names the text for screen readers, since many buttons say "Copy". Falls back to selecting nothing if the browser refuses.
+export function CopyButton({ text, label = "Copy", what }) {
     const [state, setState] = useState("idle");
 
     async function copy() {
@@ -16,13 +16,17 @@ export function CopyButton({ text, label = "Copy" }) {
         setTimeout(() => setState("idle"), 2000);
     }
 
+    const answer = { copied: "Copied", failed: "Select and copy" }[state];
+
     return(
         <button
             type="button"
             onClick={copy}
             className="shrink-0 cursor-pointer rounded-md border border-[#E3DDD3] bg-white px-3 py-1.5 text-xs font-semibold text-[#14213D] hover:border-[#14213D]"
         >
-            {state === "copied" ? "Copied" : state === "failed" ? "Select and copy" : label}
+            {answer ?? label}
+            {!answer && what && <span className="sr-only"> {what}</span>}
+            <span role="status" className="sr-only">{state === "copied" && "to the clipboard"}</span>
         </button>
     );
 }

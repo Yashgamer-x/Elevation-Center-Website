@@ -60,6 +60,7 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                                         className={actionClass}
                                     >
                                         {busyId === member.userId ? "Saving..." : "Mark paid"}
+                                        <span className="sr-only"> {fullName(member)}</span>
                                     </button>
                                 )}
                             </td>
