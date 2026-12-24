@@ -9,6 +9,7 @@ import Member from "../app/routes/admin/member";
 import Members from "../app/routes/admin/members";
 import Registrations from "../app/routes/admin/registrations";
 import NewEvent from "../app/routes/admin/new-event";
+import Accessibility from "../app/routes/accessibility";
 import Ambassadors from "../app/routes/ambassadors";
 import PublicEvent from "../app/routes/event";
 import PublicEvents from "../app/routes/events";
@@ -85,6 +86,7 @@ const page = (path, Page) => ({ path, Component: () => <><Page/><Address/></> })
 export function renderSite(path) {
     const Site = createRoutesStub([
         page("/", Home),
+        page("/accessibility", Accessibility),
         page("/ambassadors", Ambassadors),
         page("/events", PublicEvents),
         page("/events/:eventId", PublicEvent),

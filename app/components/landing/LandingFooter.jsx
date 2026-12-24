@@ -31,6 +31,7 @@ export default function LandingFooter() {
                         <li><Link to="/#events">Events and newsletter</Link></li>
                         <li><Link to="/ambassadors">Our Ambassadors</Link></li>
                         <li><Link to="/#contact">Contact us</Link></li>
+                        <li><Link to="/accessibility">Accessibility</Link></li>
                     </ul>
                 </div>
                 <div>
