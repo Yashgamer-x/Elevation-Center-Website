@@ -4,10 +4,13 @@ import { authRequest } from "./session";
 
 // GET /api/v1/admin/members. Every filter is optional; the server keeps size between 1 and 100.
 // Returns { members, page, size, totalMembers, totalPages }.
-export function listMembers({ status, tier, search, page = 0, size = 20 } = {}) {
+export function listMembers({ status, tier, memberType, option, permission, search, page = 0, size = 20 } = {}) {
     const params = new URLSearchParams();
     if (status) params.set("status", status);
     if (tier) params.set("tier", tier);
+    if (memberType) params.set("memberType", memberType);
+    if (option) params.set("option", option);
+    if (permission) params.set("permission", permission);
     if (search?.trim()) params.set("search", search.trim());
     params.set("page", String(page));
     params.set("size", String(size));

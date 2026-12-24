@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { STATUS_OPTIONS, TIER_OPTIONS } from "../../utils/memberDisplay";
+import { INTEREST_OPTIONS, MEMBER_TYPE_OPTIONS, PERMISSION_OPTIONS, STATUS_OPTIONS, TIER_OPTIONS } from "../../utils/memberDisplay";
+
+const SELECTS = [
+    { name: "status", label: "Status", any: "Any status", options: STATUS_OPTIONS },
+    { name: "tier", label: "Tier", any: "Any tier", options: TIER_OPTIONS },
+    { name: "memberType", label: "Occupation", any: "Any occupation", options: MEMBER_TYPE_OPTIONS },
+    { name: "option", label: "Interested in", any: "Anything", options: INTEREST_OPTIONS },
+    { name: "permission", label: "Agreed to", any: "Any permission", options: PERMISSION_OPTIONS },
+];
+
+const NO_FILTERS = { status: "", tier: "", memberType: "", option: "", permission: "", search: "" };
 
 // The list an admin works through: Ambassadors whose dues to record.
 const QUICK_FILTERS = [
@@ -8,54 +18,42 @@ const QUICK_FILTERS = [
 
 const selectClass ="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2.5 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20";
 
-// The filters above the member list. onChange receives only what changed, for example { status: "ACTIVE" };
+// The filters above the member list. filters has a value for each name in NO_FILTERS. onChange receives only what changed, for example { status: "ACTIVE" };
 // an empty string clears that filter.
-export default function MemberFilters({ status, tier, search, onChange }) {
+export default function MemberFilters({ filters, onChange }) {
+    const { status, search } = filters;
     // The search box only applies when submitted, so typing does not reload the list on every key.
     const [text, setText] = useState(search);
     useEffect(() => setText(search), [search]);
 
-    const anyFilter = Boolean(status || tier || search);
+    const anyFilter = Object.values(filters).some(Boolean);
 
     return(
         <div className="mb-5 flex flex-col gap-3">
             <div className="flex flex-wrap items-end gap-3">
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="statusFilter" className="text-xs font-semibold text-[#1C2333]">Status</label>
-                    <select
-                        id="statusFilter"
-                        value={status}
-                        onChange={(event) => onChange({ status: event.target.value })}
-                        className={selectClass}
-                    >
-                        <option value="">Any status</option>
-                        {STATUS_OPTIONS.map((option) => (
-                            <option key={option.value} value={option.value}>{option.label}</option>
-                        ))}
-                    </select>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                    <label htmlFor="tierFilter" className="text-xs font-semibold text-[#1C2333]">Tier</label>
-                    <select
-                        id="tierFilter"
-                        value={tier}
-                        onChange={(event) => onChange({ tier: event.target.value })}
-                        className={selectClass}
-                    >
-                        <option value="">Any tier</option>
-                        {TIER_OPTIONS.map((option) => (
-                            <option key={option.value} value={option.value}>{option.label}</option>
-                        ))}
-                    </select>
-                </div>
+                {SELECTS.map(({ name, label, any, options }) => (
+                    <div key={name} className="flex flex-col gap-1.5">
+                        <label htmlFor={`${name}Filter`} className="text-xs font-semibold text-[#1C2333]">{label}</label>
+                        <select
+                            id={`${name}Filter`}
+                            value={filters[name]}
+                            onChange={(event) => onChange({ [name]: event.target.value })}
+                            className={selectClass}
+                        >
+                            <option value="">{any}</option>
+                            {options.map((option) => (
+                                <option key={option.value} value={option.value}>{option.label}</option>
+                            ))}
+                        </select>
+                    </div>
+                ))}
 
                 <form
                     onSubmit={(event) => {
                         event.preventDefault();
                         onChange({ search: text.trim() });
                     }}
-                    className="flex min-w-0 flex-1 items-end gap-2"
+                    className="flex min-w-64 flex-1 items-end gap-2"
                 >
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                         <label htmlFor="memberSearch" className="text-xs font-semibold text-[#1C2333]">Name or email</label>
@@ -98,7 +96,7 @@ export default function MemberFilters({ status, tier, search, onChange }) {
                 {anyFilter && (
                     <button
                         type="button"
-                        onClick={() => onChange({ status: "", tier: "", search: "" })}
+                        onClick={() => onChange(NO_FILTERS)}
                         className="cursor-pointer text-[13px] font-semibold text-[#2B3F66] hover:underline"
                     >
                         Clear filters

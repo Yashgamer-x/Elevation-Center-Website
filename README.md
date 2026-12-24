@@ -59,7 +59,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/dashboard` | Account, membership, profile and toolkit card; "Choose your membership" for new members, "Upgrade your membership" for the Free tier, "Finish your profile" when member details are missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
-| `/admin/members` | Member list with filters and search; mark dues paid | Admins |
+| `/admin/members` | Member list with search and filters (status, tier, occupation, interests and permissions); mark dues paid | Admins |
 | `/admin/members/:userId` | One member: account, membership history, event history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
