@@ -54,7 +54,7 @@ export default function Events() {
     return(
         <div className="landing" id="top">
             <LandingHeader signedIn={signedIn}/>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <section className="people">
                     <div className="col">
                         <span className="label">Events</span>

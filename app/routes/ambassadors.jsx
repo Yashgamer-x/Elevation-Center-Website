@@ -52,7 +52,7 @@ export default function Ambassadors() {
     return(
         <div className="landing" id="top">
             <LandingHeader signedIn={signedIn}/>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <section className="people">
                     <div className="col">
                         <span className="label">Our Ambassadors</span>

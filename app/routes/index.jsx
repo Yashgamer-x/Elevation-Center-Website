@@ -36,7 +36,7 @@ export default function Home() {
                     <p className="col">Your account has been deleted. You can register again at any time.</p>
                 </div>
             )}
-            <main>
+            <main id="main" tabIndex={-1}>
                 <HeroSection/>
                 <WhySection/>
                 <MembershipSection/>

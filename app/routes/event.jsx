@@ -104,7 +104,7 @@ export default function EventPage() {
     return(
         <div className="landing" id="top">
             <LandingHeader signedIn={signedIn}/>
-            <main>
+            <main id="main" tabIndex={-1}>
                 <section className="people event">
                     <div className="col">
                         <p className="back"><Link to="/events">All upcoming events</Link></p>
