@@ -21,7 +21,7 @@ export default function LandingFooter() {
                     <div style={{ marginTop: 18 }}><LinkedInLink/></div>
                 </div>
                 <div>
-                    <h3>Program</h3>
+                    <h2>Program</h2>
                     <ul>
                         <li><Link to="/#why">Why manufacturing</Link></li>
                         <li><Link to="/#membership">Membership</Link></li>
@@ -33,7 +33,7 @@ export default function LandingFooter() {
                     </ul>
                 </div>
                 <div>
-                    <h3>Visit</h3>
+                    <h2>Visit</h2>
                     <p>
                         The Elevation Center<br/>
                         University of New Haven<br/>
