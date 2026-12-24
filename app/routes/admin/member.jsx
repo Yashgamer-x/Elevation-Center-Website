@@ -202,16 +202,16 @@ export default function Member() {
                             {member.memberships.length > 0 && (
                                 <section className="mt-8">
                                     <h2 className="mb-3 text-[15px] font-semibold text-[#14213D]">Membership history</h2>
-                                    <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
+                                    <div tabIndex={0} role="region" aria-label="Membership history table" className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
                                         <table className="w-full min-w-[640px] text-left text-sm">
                                             <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                                                 <tr>
-                                                    <th className="px-4 py-3 font-semibold">Tier</th>
-                                                    <th className="px-4 py-3 font-semibold">Status</th>
-                                                    <th className="px-4 py-3 font-semibold">Started</th>
-                                                    <th className="px-4 py-3 font-semibold">Renews</th>
-                                                    <th className="px-4 py-3 font-semibold">Paid</th>
-                                                    <th className="px-4 py-3 font-semibold">Created</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Tier</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Started</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Renews</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Paid</th>
+                                                    <th scope="col" className="px-4 py-3 font-semibold">Created</th>
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">

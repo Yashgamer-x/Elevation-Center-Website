@@ -14,11 +14,11 @@ export default function ContactsTable({ contacts, recordingId, onRecord, onRecor
             <table className="w-full min-w-[960px] text-left text-sm">
                 <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                     <tr>
-                        <th className="px-4 py-3 font-semibold">Name</th>
-                        <th className="px-4 py-3 font-semibold">Occupation</th>
-                        <th className="px-4 py-3 font-semibold">Interested in</th>
-                        <th className="px-4 py-3 font-semibold">Membership</th>
-                        <th className="px-4 py-3 font-semibold">Last contacted</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Name</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Occupation</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Interested in</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Membership</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Last contacted</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDD3] text-[#1C2333]">
@@ -30,12 +30,12 @@ export default function ContactsTable({ contacts, recordingId, onRecord, onRecor
                     {contacts.map((contact) => (
                         <Fragment key={contact.userId}>
                             <tr className="align-top">
-                                <td className="max-w-xs px-4 py-3 break-words">
+                                <th scope="row" className="max-w-xs px-4 py-3 break-words font-normal">
                                     <Link to={`/admin/members/${contact.userId}`} className="font-semibold text-[#2B3F66] hover:underline">
                                         {fullName(contact)}
                                     </Link>
                                     <span className="block text-[13px] text-[#5A6072]">{contact.email}</span>
-                                </td>
+                                </th>
                                 <td className="max-w-56 px-4 py-3 break-words">
                                     {memberTypeLabel(contact.memberType)}
                                     <span className="block text-[13px] text-[#5A6072]">{contact.organization}</span>
