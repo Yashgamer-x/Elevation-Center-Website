@@ -35,6 +35,7 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                         <tr key={member.userId}>
                             <th scope="row" className="px-4 py-3 font-normal">
                                 <Link
+                                    id={`member-${member.userId}`}
                                     to={`/admin/members/${member.userId}`}
                                     className="font-semibold text-[#2B3F66] hover:underline"
                                 >

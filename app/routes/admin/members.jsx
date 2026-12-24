@@ -57,6 +57,8 @@ export default function Members() {
             const membership = await action(member.userId);
             setNotice(describe(membership));
             await loadMembers();
+            // The Mark paid button is gone now, so the keyboard continues at the member's name.
+            document.getElementById(`member-${member.userId}`)?.focus();
         } catch (apiError) {
             setListError(apiError.message);
         } finally {

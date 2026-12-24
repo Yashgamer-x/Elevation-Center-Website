@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { deleteAccount } from "../../auth/session";
+import useReturnFocus from "../../utils/useReturnFocus";
 
 export default function DeleteAccountSection({ email }) {
     const navigate = useNavigate();
     const passwordRef = useRef(null);
     const [confirming, setConfirming] = useState(false);
+    const deleteRef = useReturnFocus(confirming);
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -57,6 +59,7 @@ export default function DeleteAccountSection({ email }) {
             {!confirming ? (
                 <button
                     type="button"
+                    ref={deleteRef}
                     onClick={() => setConfirming(true)}
                     className="cursor-pointer rounded-lg border border-[#b3261e] px-5 py-2.5 text-sm font-semibold text-[#b3261e] hover:bg-[#b3261e]/5"
                 >

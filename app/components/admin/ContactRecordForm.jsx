@@ -6,7 +6,7 @@ import { recordContact } from "../../auth/adminApi";
 import { CONTACT_METHODS, connecticutToday, validateContactRecord } from "../../utils/contactRecords";
 
 // Writes down that the team contacted a member. It sends nothing. onSaved runs once it is saved.
-export default function ContactRecordForm({ userId, onSaved, onCancel }) {
+export default function ContactRecordForm({ userId, onSaved, onCancel, autoFocus = false }) {
     const formRef = useRef(null);
     const [form, setForm] = useState(() => ({ contactedOn: connecticutToday(), method: "", note: "" }));
     const [errors, setErrors] = useState({});
@@ -48,8 +48,8 @@ export default function ContactRecordForm({ userId, onSaved, onCancel }) {
     return(
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex max-w-xl flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput label="Date" type="date" max={connecticutToday()} {...field("contactedOn")}/>
-                <SelectInput label="How" options={Object.keys(CONTACT_METHODS)} {...field("method")}/>
+                <FormInput label="Date" type="date" max={connecticutToday()} autoFocus={autoFocus} required {...field("contactedOn")}/>
+                <SelectInput label="How" options={Object.keys(CONTACT_METHODS)} required {...field("method")}/>
             </div>
             <FormInput label="Note" multiline rows={3} hint="Optional. Only admins see it." {...field("note")}/>
             {saveError && <p role="alert" className="text-sm text-[#b3261e]">{saveError}</p>}
