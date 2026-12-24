@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import { renderSite } from "./helpers";
+import { admin, fakeApi, renderSite, storeSession } from "./helpers";
 
 // jsdom does not know the width of the screen, so these tests look at the state of the menu, not at what is visible.
 describe("the menu of the public pages", () => {
@@ -43,4 +43,20 @@ describe("the menu of the public pages", () => {
         await userEvent.tab();
         await waitFor(() => expect(button()).toHaveAttribute("aria-expanded", "false"));
     });
+});
+
+it("the menu of the signed-in pages leads everywhere, since phones show no other links", async () => {
+    storeSession({ roles: admin.roles });
+    fakeApi({ "GET /users/me": admin });
+    renderSite("/dashboard");
+    const button = await screen.findByRole("button", { name: /profile menu/ });
+    await userEvent.click(button);
+
+    const menu = within(button.parentElement);
+    expect(menu.getAllByRole("link").map((link) => link.textContent))
+        .toEqual(["Dashboard", "Members", "Contacts", "Events", "Settings", "Main website"]);
+    expect(menu.getByRole("link", { name: "Dashboard" })).toHaveAttribute("aria-current", "page");
+
+    await userEvent.click(menu.getByRole("link", { name: "Settings" }));
+    expect(screen.getByTestId("address")).toHaveTextContent("/settings");
 });

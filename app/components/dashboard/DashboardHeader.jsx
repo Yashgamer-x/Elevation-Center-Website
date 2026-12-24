@@ -15,17 +15,17 @@ export default function DashboardHeader({ user, onSignOut, signingOut = false })
             </Link>
 
             <div className="flex items-center gap-4">
-                <nav aria-label="Main" className="flex items-center gap-4">
+                {/* Phones have no room for these links; there they are in the profile menu. */}
+                <nav aria-label="Main" className={`items-center gap-4 ${user ? "hidden sm:flex" : "flex"}`}>
                     {/* The public pages. Their header has a Dashboard button that leads back here. */}
                     <Link to="/" className="text-sm whitespace-nowrap font-semibold text-white hover:underline">
                         Main website
                     </Link>
-                    {/* Phones have no room for these; they are in the profile menu too. */}
                     {isAdmin(user) && ADMIN_PAGES.map(({ to, label }) => (
                         <NavLink
                             key={to}
                             to={to}
-                            className="hidden text-sm font-semibold text-white underline-offset-4 hover:underline aria-[current=page]:underline sm:inline"
+                            className="text-sm font-semibold text-white underline-offset-4 hover:underline aria-[current=page]:underline"
                         >
                             {label}
                         </NavLink>
