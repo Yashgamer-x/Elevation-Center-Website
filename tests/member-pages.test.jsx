@@ -373,6 +373,20 @@ describe("admin", () => {
         expect(await screen.findByText(/Marked Sam Lee as paid/)).toBeInTheDocument();
     });
 
+    it("filters by occupation, interest and permission together, and clears them all", async () => {
+        storeSession(ADMIN);
+        const calls = fakeApi({ "GET /users/me": admin, "GET /admin/members": list(membership()) });
+        renderSite("/admin/members?page=2");
+        await userEvent.selectOptions(await screen.findByLabelText("Occupation"), "Educator");
+        await userEvent.selectOptions(screen.getByLabelText("Interested in"), "Mentor students");
+        await userEvent.selectOptions(screen.getByLabelText("Agreed to"), "Contact and introductions");
+        await waitFor(() => expect(calls.at(-1).search)
+            .toBe("?memberType=EDUCATOR&option=MENTOR_STUDENTS&permission=CONTACT&page=0&size=20"));
+        await click("Clear filters");
+        await waitFor(() => expect(calls.at(-1).search).toBe("?page=0&size=20"));
+        expect(screen.getByLabelText("Agreed to")).toHaveValue("");
+    });
+
     it("marks dues paid, and unpaid only after confirming", async () => {
         storeSession(ADMIN);
         let current = membership();
