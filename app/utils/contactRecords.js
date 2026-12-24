@@ -11,6 +11,9 @@ export const CONTACT_METHODS = {
 export const methodLabel = (method) =>
     Object.keys(CONTACT_METHODS).find((label) => CONTACT_METHODS[label] === method) ?? method;
 
+// Opens a new email in the admin's own email app. Only the @ stays as it is: an address may hold characters such as ? or &.
+export const mailtoLink = (email) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
+
 // Today's date in Connecticut, as a date input and the API write it: "2026-12-23".
 export const connecticutToday = () => toConnecticutInput(Date.now()).slice(0, 10);
 

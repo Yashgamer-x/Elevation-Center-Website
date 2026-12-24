@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
-import { connecticutToday, formatContactDay, validateContactRecord } from "../app/utils/contactRecords";
+import { describe, expect, it, vi } from "vitest";
+import { connecticutToday, formatContactDay, mailtoLink, validateContactRecord } from "../app/utils/contactRecords";
 import { admin, fakeApi, keys, member, membership, profile, renderSite, storeSession } from "./helpers";
 
 const ADMIN = { roles: ["ROLE_ADMIN", "ROLE_USER"] };
@@ -85,6 +85,55 @@ describe("contacts", () => {
         expect(await screen.findByText("Recorded the contact with Sam Petrova.")).toBeInTheDocument();
         await waitFor(() => expect(calls.at(-1).key).toBe("GET /admin/contacts"));
         expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
+    });
+
+    it("opens an email to one person in the admin's own email app", async () => {
+        storeSession(ADMIN);
+        fakeApi({ "GET /users/me": admin, "GET /admin/contacts": list([sam]) });
+        renderSite("/admin/contacts");
+        expect(await screen.findByRole("link", { name: "Email Sam Petrova" })).toHaveAttribute("href", "mailto:sam@example.com");
+        expect(mailtoLink("a?b&c@example.com")).toBe("mailto:a%3Fb%26c@example.com");
+    });
+
+    it("copies the addresses of everyone who matches the filters, on all pages", async () => {
+        storeSession(ADMIN);
+        const user = userEvent.setup(); // gives the page a clipboard
+        const calls = fakeApi({
+            "GET /users/me": admin, "GET /admin/contacts": list([sam], { totalContacts: 41, totalPages: 3 }),
+            "GET /admin/contacts/emails": { emails: ["sam@example.com", "rosa@example.com"] },
+        });
+        renderSite("/admin/contacts?option=MENTOR_STUDENTS&sort=NEWEST&page=1");
+        await user.click(await screen.findByRole("button", { name: "Copy 41 email addresses" }));
+        expect(await screen.findByText(/^Copied 2 email addresses\. Paste them into Bcc/)).toBeInTheDocument();
+        expect(calls.at(-1).search).toBe("?option=MENTOR_STUDENTS");
+        expect(await navigator.clipboard.readText()).toBe("sam@example.com; rosa@example.com");
+
+        await user.selectOptions(screen.getByLabelText("Contacted"), "Never");
+        await waitFor(() => expect(screen.queryByText(/^Copied 2/)).not.toBeInTheDocument());
+    });
+
+    it("shows the addresses when the browser refuses to copy, and says when the API fails", async () => {
+        storeSession(ADMIN);
+        const user = userEvent.setup();
+        vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("Not allowed"));
+        let answer = [500, { message: "Something went wrong" }];
+        fakeApi({
+            "GET /users/me": admin, "GET /admin/contacts": list([sam]), "GET /admin/contacts/emails": () => answer,
+        });
+        renderSite("/admin/contacts");
+        await user.click(await screen.findByRole("button", { name: "Copy 1 email address" }));
+        expect(await screen.findByRole("alert")).toBeInTheDocument();
+        answer = { emails: ["sam@example.com"] };
+        await user.click(screen.getByRole("button", { name: "Copy 1 email address" }));
+        expect(await screen.findByLabelText(/did not allow copying/)).toHaveValue("sam@example.com");
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+
+    it("has nothing to copy when nobody matches", async () => {
+        storeSession(ADMIN);
+        fakeApi({ "GET /users/me": admin, "GET /admin/contacts": list([]) });
+        renderSite("/admin/contacts");
+        expect(await screen.findByRole("button", { name: "Copy 0 email addresses" })).toBeDisabled();
     });
 
     it("goes through the pages with the same filters", async () => {
