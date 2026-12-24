@@ -147,6 +147,10 @@ html:has(.landing){scroll-behavior:smooth}
   .event .col > *{max-width:760px}
   .event .col{max-width:1120px}
   .event h1{overflow-wrap:anywhere}
+  .prose .col > *{max-width:68ch}
+  .prose h2{font-size:24px;margin:36px 0 10px}
+  .prose p{margin:18px 0 0}.prose h2+p{margin-top:0}
+  .prose a{color:var(--copper);font-weight:700;text-decoration:underline}
   .event .back{margin:0 0 28px;font-size:15.5px;font-weight:700;color:var(--copper)}
   .event .note{margin:28px 0 0}
   .event .about{margin:24px 0 28px;white-space:pre-line;overflow-wrap:anywhere}
