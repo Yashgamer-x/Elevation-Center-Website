@@ -18,14 +18,30 @@ export function listMembers({ status, tier, memberType, option, permission, sear
     return authRequest(`/api/v1/admin/members?${params}`);
 }
 
-// GET /api/v1/admin/contacts: the members who agreed to be contacted. Every filter is optional. sort is NAME, NEWEST,
-// OCCUPATION or ORGANIZATION. Returns { contacts, page, size, totalContacts, totalPages }.
+// GET /api/v1/admin/contacts: the members who agreed to be contacted. Every filter is optional. contacted is NEVER,
+// NOT_IN_30_DAYS or NOT_IN_90_DAYS. sort is NAME, NEWEST, OCCUPATION, ORGANIZATION, LONGEST_AGO or RECENTLY_CONTACTED. Returns { contacts, page, size, totalContacts, totalPages }.
 export function listContacts({ page = 0, size = 20, ...filters } = {}) {
     const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
     params.set("page", String(page));
     params.set("size", String(size));
 
     return authRequest(`/api/v1/admin/contacts?${params}`);
+}
+
+// /api/v1/admin/contacts/{userId}/records: every time the team contacted this member, latest first.
+// Returns [{ id, contactedOn, method, note, recordedBy, createdAt }]. contactedOn is a day, such as "2026-12-23".
+export function listContactRecords(userId) {
+    return authRequest(`/api/v1/admin/contacts/${encodeURIComponent(userId)}/records`);
+}
+
+// Takes { contactedOn, method, note }. It only writes the contact down. A 409 when they have not agreed to be contacted.
+export function recordContact(userId, record) {
+    return authRequest(`/api/v1/admin/contacts/${encodeURIComponent(userId)}/records`, { method: "POST", body: record });
+}
+
+export function deleteContactRecord(userId, recordId) {
+    return authRequest(
+        `/api/v1/admin/contacts/${encodeURIComponent(userId)}/records/${encodeURIComponent(recordId)}`, { method: "DELETE" });
 }
 
 // GET /api/v1/admin/members/{userId}: the account, every membership (newest first), the profile, and

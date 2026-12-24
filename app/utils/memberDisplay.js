@@ -35,6 +35,12 @@ export const INTEREST_OPTIONS = [
 export const interestLabels = (options) =>
     INTEREST_OPTIONS.filter(({ value }) => options.includes(value)).map(({ label }) => label);
 
+export const CONTACTED_OPTIONS = [
+    { value: "NEVER", label: "Never" },
+    { value: "NOT_IN_30_DAYS", label: "Not in 30 days" },
+    { value: "NOT_IN_90_DAYS", label: "Not in 90 days" },
+];
+
 export const PERMISSION_OPTIONS = [
     { value: "CONTACT", label: "Contact and introductions" },
     { value: "LISTING", label: "Ambassador page listing" },
