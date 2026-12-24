@@ -14,6 +14,8 @@ import useCurrentUser from "../auth/useCurrentUser";
 import { fetchToolkit } from "../auth/toolkitApi";
 import { toolkitAccess } from "../utils/toolkitAccess";
 
+export const meta = () => [{ title: "Ambassador Toolkit | Connecticut Manufacturing Ambassadors" }];
+
 // The Ambassador Toolkit, for accepted and paid members (and admins). The content comes from
 // GET /api/v1/toolkit, so it only ever reaches accounts the server allows.
 export default function Toolkit() {

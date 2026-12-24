@@ -10,6 +10,8 @@ import { registeredCount } from "../../utils/eventForm";
 import { formatEventTime } from "../../utils/eventTime";
 import { fullName, isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Event registrations | Connecticut Manufacturing Ambassadors" }];
+
 // Finds one person in the list. It only applies when submitted, so typing does not reload the list on every key.
 function SearchBox({ search, onSearch }) {
     const [text, setText] = useState(search);

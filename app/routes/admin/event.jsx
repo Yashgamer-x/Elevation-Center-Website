@@ -11,6 +11,8 @@ import { closedReason, formatLabel, registeredCount } from "../../utils/eventFor
 import { formatEventTime } from "../../utils/eventTime";
 import { isAdmin } from "../../utils/userDisplay";
 
+export const meta = () => [{ title: "Edit event | Connecticut Manufacturing Ambassadors" }];
+
 function EventDetails({ event }) {
     return(
         <InfoCard title="Details">
