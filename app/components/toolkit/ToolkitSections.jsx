@@ -85,18 +85,18 @@ export function CareerPathwaysSection({ data }) {
 
             <SubHeading>Not in manufacturing? There is still a place for you</SubHeading>
             <p className="mb-3 text-sm text-[#5A6072]">{industriesIntro}</p>
-            <div className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
+            <div tabIndex={0} role="region" aria-label="Where manufacturing connects table" className="overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
                 <table className="w-full min-w-[480px] text-left text-sm">
                     <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                         <tr>
-                            <th className="px-5 py-3 font-semibold">If you work in...</th>
-                            <th className="px-5 py-3 font-semibold">Where manufacturing connects</th>
+                            <th scope="col" className="px-5 py-3 font-semibold">If you work in...</th>
+                            <th scope="col" className="px-5 py-3 font-semibold">Where manufacturing connects</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E3DDD3]">
                         {industries.map((row) => (
                             <tr key={row.industry}>
-                                <td className="px-5 py-3 font-medium text-[#1C2333]">{row.industry}</td>
+                                <th scope="row" className="px-5 py-3 font-medium text-[#1C2333]">{row.industry}</th>
                                 <td className="px-5 py-3 text-[#5A6072]">{row.connection}</td>
                             </tr>
                         ))}
@@ -163,19 +163,19 @@ export function PresentationsSection({ data }) {
                                 <div className="mt-3 flex justify-end">
                                     <CopyButton text={allNotes} label="Copy all speaker notes"/>
                                 </div>
-                                <div className="mt-2 overflow-x-auto rounded-lg border border-[#E3DDD3]">
+                                <div tabIndex={0} role="region" aria-label={`Slides of ${talk.title}`} className="mt-2 overflow-x-auto rounded-lg border border-[#E3DDD3]">
                                     <table className="w-full min-w-[640px] text-left text-sm">
                                         <thead className="bg-[#F7F3EC] text-[11px] uppercase tracking-[0.08em] text-[#5A6072]">
                                             <tr>
-                                                <th className="px-4 py-3 font-semibold">Slide</th>
-                                                <th className="px-4 py-3 font-semibold">What is on it</th>
-                                                <th className="px-4 py-3 font-semibold">Speaker notes (script)</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">Slide</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">What is on it</th>
+                                                <th scope="col" className="px-4 py-3 font-semibold">Speaker notes (script)</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-[#E3DDD3] align-top">
                                             {talk.slides.map((slide, index) => (
                                                 <tr key={slide.title}>
-                                                    <td className="whitespace-nowrap px-4 py-3 font-medium text-[#1C2333]">{index + 1}. {slide.title}</td>
+                                                    <th scope="row" className="whitespace-nowrap px-4 py-3 font-medium text-[#1C2333]">{index + 1}. {slide.title}</th>
                                                     <td className="px-4 py-3 text-[#5A6072]">{slide.content}</td>
                                                     <td className="px-4 py-3 text-[#1C2333]">“<FillIns text={slide.script}/>”</td>
                                                 </tr>
