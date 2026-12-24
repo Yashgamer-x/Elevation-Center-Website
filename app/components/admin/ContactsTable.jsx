@@ -9,6 +9,9 @@ import { fullName } from "../../utils/userDisplay";
 // One row per member who agreed to be contacted. recordingId is the member whose "Record contact" form is open, or null:
 // onRecord changes it, and onRecorded gets the contact once the form is saved.
 export default function ContactsTable({ contacts, recordingId, onRecord, onRecorded }) {
+    // The form is gone after it is saved or cancelled, so the keyboard goes back to the button that opened it.
+    const focusRecordButton = (userId) => document.getElementById(`record-contact-${userId}`)?.focus();
+
     return(
         <div className="relative overflow-x-auto rounded-lg border border-[#E3DDD3] bg-white">
             <table className="w-full min-w-[960px] text-left text-sm">
@@ -63,6 +66,7 @@ export default function ContactsTable({ contacts, recordingId, onRecord, onRecor
                                         </a>
                                         <button
                                             type="button"
+                                            id={`record-contact-${contact.userId}`}
                                             onClick={() => onRecord(recordingId === contact.userId ? null : contact.userId)}
                                             aria-expanded={recordingId === contact.userId}
                                             aria-label={`Record contact with ${fullName(contact)}`}
@@ -80,8 +84,15 @@ export default function ContactsTable({ contacts, recordingId, onRecord, onRecor
                                         <div className="sticky left-4 max-w-[calc(100vw-5.5rem)]">
                                             <ContactRecordForm
                                                 userId={contact.userId}
-                                                onSaved={() => onRecorded(contact)}
-                                                onCancel={() => onRecord(null)}
+                                                autoFocus
+                                                onSaved={() => {
+                                                    focusRecordButton(contact.userId);
+                                                    onRecorded(contact);
+                                                }}
+                                                onCancel={() => {
+                                                    focusRecordButton(contact.userId);
+                                                    onRecord(null);
+                                                }}
                                             />
                                         </div>
                                     </td>

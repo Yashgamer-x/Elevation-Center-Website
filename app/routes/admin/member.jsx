@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import Icon from "../../components/Icon";
 import DashboardLayout from "../../components/dashboard/DashboardLayout";
@@ -10,6 +10,7 @@ import EventHistory from "../../components/admin/EventHistory";
 import NotAnAdmin from "../../components/admin/NotAnAdmin";
 import StatusPill from "../../components/admin/StatusPill";
 import useCurrentUser from "../../auth/useCurrentUser";
+import useReturnFocus from "../../utils/useReturnFocus";
 import { fetchMember, markDuesPaid, markDuesUnpaid } from "../../auth/adminApi";
 import { isAwaitingPayment, isPaidAmbassador, tierLabel } from "../../utils/memberDisplay";
 import { accountStatus, formatDate, fullName, isAdmin } from "../../utils/userDisplay";
@@ -51,6 +52,13 @@ export default function Member() {
     const [actionError, setActionError] = useState("");
     const [notice, setNotice] = useState("");
     const [confirmingUnpaid, setConfirmingUnpaid] = useState(false);
+    const unpaidRef = useReturnFocus(confirmingUnpaid);
+    const noticeRef = useRef(null);
+
+    // The button that was used is gone after an action, so the keyboard continues at the message about it.
+    useEffect(() => {
+        if (notice) noticeRef.current?.focus({ preventScroll: true });
+    }, [notice]);
 
     async function loadMember() {
         setMemberError("");
@@ -145,6 +153,7 @@ export default function Member() {
                                             </button>
                                             <button
                                                 type="button"
+                                                autoFocus
                                                 onClick={() => setConfirmingUnpaid(false)}
                                                 disabled={busy}
                                                 className="cursor-pointer rounded-lg border border-[#14213D] bg-white px-4 py-2 text-sm font-semibold text-[#14213D] disabled:opacity-50"
@@ -155,6 +164,7 @@ export default function Member() {
                                     ) : (
                                         <button
                                             type="button"
+                                            ref={unpaidRef}
                                             onClick={() => setConfirmingUnpaid(true)}
                                             className="cursor-pointer rounded-lg border border-[#b3261e] px-4 py-2 text-sm font-semibold text-[#b3261e] hover:bg-[#b3261e]/5"
                                         >
@@ -165,7 +175,7 @@ export default function Member() {
                             )}
 
                             {notice && (
-                                <p role="status" className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
+                                <p ref={noticeRef} tabIndex={-1} role="status" className="mb-6 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm">
                                     {notice}
                                 </p>
                             )}
