@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import Icon from "../Icon";
 import { ADMIN_PAGES, isAdmin } from "../../utils/userDisplay";
+import useMenu from "../../utils/useMenu";
 
 function initials(user) {
     const letters = `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`;
@@ -9,32 +9,7 @@ function initials(user) {
 }
 
 export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
-    const [open, setOpen] = useState(false);
-    const menuRef = useRef(null);
-    const buttonRef = useRef(null);
-
-    // Close on a click outside the menu or on Escape.
-    useEffect(() => {
-        if (!open) return;
-
-        const onPointerDown = (event) => {
-            if (!menuRef.current?.contains(event.target)) setOpen(false);
-        };
-        const onKeyDown = (event) => {
-            if (event.key === "Escape") {
-                setOpen(false);
-                buttonRef.current?.focus();
-            }
-        };
-
-        document.addEventListener("pointerdown", onPointerDown);
-        document.addEventListener("keydown", onKeyDown);
-        return () => {
-            document.removeEventListener("pointerdown", onPointerDown);
-            document.removeEventListener("keydown", onKeyDown);
-        };
-    }, [open]);
-
+    const { open, toggle, close, menuRef, buttonRef } = useMenu();
     const name = [user.firstName, user.lastName].filter(Boolean).join(" ");
 
     return(
@@ -42,7 +17,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
             <button
                 ref={buttonRef}
                 type="button"
-                onClick={() => setOpen(!open)}
+                onClick={toggle}
                 aria-expanded={open}
                 className="flex cursor-pointer items-center gap-2.5 rounded-md border border-white/40 py-1.5 pl-1.5 pr-3 text-sm font-semibold hover:bg-white/10"
             >
@@ -68,7 +43,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                         <Link
                             key={to}
                             to={to}
-                            onClick={() => setOpen(false)}
+                            onClick={close}
                             className="block px-4 py-2.5 text-sm hover:bg-[#F7F3EC]"
                         >
                             {label}
@@ -76,7 +51,7 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                     ))}
                     <Link
                         to="/settings"
-                        onClick={() => setOpen(false)}
+                        onClick={close}
                         className="block px-4 py-2.5 text-sm hover:bg-[#F7F3EC]"
                     >
                         Settings
