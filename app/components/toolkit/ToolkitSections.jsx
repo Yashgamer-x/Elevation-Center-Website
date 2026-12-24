@@ -28,7 +28,7 @@ export function TalkingPointsSection({ data }) {
                     <li key={message.title}>
                         <Card className="h-full">
                             <span className="text-xs font-bold text-[#A8541F]">{index + 1}</span>
-                            <p className="mt-1 font-semibold text-[#14213D]">{message.title}</p>
+                            <h4 className="mt-1 font-semibold text-[#14213D]">{message.title}</h4>
                             <p className="mt-1.5 text-sm text-[#5A6072]">{message.text}</p>
                         </Card>
                     </li>
@@ -67,7 +67,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="grid gap-3 md:grid-cols-3">
                 {tracks.map((track) => (
                     <Card key={track.title} className="border-t-[3px] border-t-[#14213D]">
-                        <p className="font-semibold text-[#14213D]">{track.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{track.title}</h4>
                         <p className="mt-1.5 text-sm text-[#5A6072]">{track.roles}</p>
                     </Card>
                 ))}
@@ -77,7 +77,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="divide-y divide-[#E3DDD3] rounded-lg border border-[#E3DDD3] bg-white">
                 {pipelines.map((pipeline) => (
                     <div key={pipeline.title} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[200px_1fr] sm:gap-4">
-                        <p className="font-semibold text-[#14213D]">{pipeline.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{pipeline.title}</h4>
                         <p className="text-sm text-[#5A6072]">{pipeline.text}</p>
                     </div>
                 ))}
@@ -109,7 +109,7 @@ export function CareerPathwaysSection({ data }) {
             <div className="grid gap-3 sm:grid-cols-2">
                 {programHelps.map((help) => (
                     <Card key={help.title}>
-                        <p className="font-semibold text-[#14213D]">{help.title}</p>
+                        <h4 className="font-semibold text-[#14213D]">{help.title}</h4>
                         <p className="mt-1 text-sm text-[#5A6072]">{help.text}</p>
                         {help.placeholder && <p className="mt-2"><Placeholder>{help.placeholder}</Placeholder></p>}
                     </Card>
@@ -141,7 +141,7 @@ export function PresentationsSection({ data }) {
                                     {talk.letter}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="font-semibold text-[#14213D]">{talk.title}</p>
+                                    <h4 className="font-semibold text-[#14213D]">{talk.title}</h4>
                                     <p className="mt-1 text-sm text-[#5A6072]"><strong className="text-[#1C2333]">Best for:</strong> {talk.bestFor}</p>
                                     <p className="text-sm text-[#5A6072]"><strong className="text-[#1C2333]">Main message:</strong> {talk.message}</p>
                                 </div>
@@ -207,15 +207,15 @@ export function SocialPostsSection({ data }) {
                 {templates.map((template, index) => (
                     <Card key={template.title} className="flex flex-col">
                         <div className="mb-2 flex items-center justify-between gap-3">
-                            <p className="font-semibold text-[#14213D]">
+                            <h3 className="font-semibold text-[#14213D]">
                                 Template {index + 1}: {template.title}
                                 {template.ambassadorPlus && (
                                     <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Ambassador Plus
                                     </span>
                                 )}
-                            </p>
-                            <CopyButton text={template.text}/>
+                            </h3>
+                            <CopyButton text={template.text} what={`template ${index + 1}`}/>
                         </div>
                         <p className="flex-1 whitespace-pre-line rounded-md bg-[#F7F3EC] px-4 py-3 text-sm leading-relaxed text-[#1C2333]">
                             <FillIns text={template.text}/>
@@ -280,7 +280,7 @@ export function StayConnectedSection({ items, reviewNote }) {
             <div className="grid gap-3 sm:grid-cols-2">
                 {items.map((item) => (
                     <Card key={item.title}>
-                        <p className="font-semibold text-[#14213D]">{item.title}</p>
+                        <h3 className="font-semibold text-[#14213D]">{item.title}</h3>
                         <p className="mt-1 text-sm text-[#5A6072]">{item.text}</p>
                         {item.placeholder && <p className="mt-2"><Placeholder>{item.placeholder}</Placeholder></p>}
                     </Card>
