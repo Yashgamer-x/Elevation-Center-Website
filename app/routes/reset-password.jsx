@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { resetPassword } from "../auth/session";
+import FocusedHeading from "../components/FocusedHeading";
 import Field from "../components/landing/Field";
 import { fontLinks } from "../components/landing/fonts";
 import SingleCardPage from "../components/landing/SingleCardPage";
@@ -14,7 +15,7 @@ export const links = () => fontLinks;
 function InvalidLink() {
     return(
         <>
-            <h3>This link does not work</h3>
+            <FocusedHeading as="h1">This link does not work</FocusedHeading>
             <p className="sub">Reset links work once, for 30 minutes. You can ask for a new one.</p>
             <Link className="btn cu" to="/#signin" state={{ forgot: true }}>Get a new link</Link>
         </>
@@ -65,7 +66,7 @@ function NewPasswordForm({ token, onDone, onInvalidLink }) {
 
     return(
         <form ref={formRef} onSubmit={handleSubmit} noValidate>
-            <h3>Choose a new password</h3>
+            <h1>Choose a new password</h1>
             <p className="sub">You will use it the next time you sign in.</p>
             <Field
                 label="New password"
@@ -73,6 +74,7 @@ function NewPasswordForm({ token, onDone, onInvalidLink }) {
                 type="password"
                 hint="At least 8 characters, with an uppercase letter, a lowercase letter, a number, and one of _ @ $ ! % * ? & -"
                 autoComplete="new-password"
+                required
                 value={form.password}
                 error={errors.password}
                 onChange={handleChange}
@@ -82,6 +84,7 @@ function NewPasswordForm({ token, onDone, onInvalidLink }) {
                 name="confirmPassword"
                 type="password"
                 autoComplete="new-password"
+                required
                 value={form.confirmPassword}
                 error={errors.confirmPassword}
                 onChange={handleChange}
@@ -118,7 +121,7 @@ export default function ResetPassword() {
             {status === "invalid" && <InvalidLink/>}
             {status === "done" && (
                 <div role="status">
-                    <h3>Your password was changed</h3>
+                    <FocusedHeading as="h1">Your password was changed</FocusedHeading>
                     <p className="sub">Sign in with your new password.</p>
                     <Link className="btn cu" to="/#signin">Sign in</Link>
                 </div>
