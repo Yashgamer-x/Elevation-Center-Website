@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
   isRouteErrorResponse,
 } from "react-router";
+import RouteFocus from "./components/RouteFocus";
 import "./app.css";
 
 // React Router keeps the scroll position of every full page load under the key "default", so an earlier visit in
@@ -34,7 +35,12 @@ export function Layout({ children }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      <RouteFocus />
+      <Outlet />
+    </>
+  );
 }
 
 // An address that does not exist, or a page that crashed.
