@@ -232,7 +232,7 @@ Draw.io files in `docs/wireframes/`. Open them at [app.diagrams.net](https://app
 
 | File | What it shows |
 |---|---|
-| `website_flow.drawio` | A map of every page, and the paths for joining, a forgotten password, events (members and admins) and dues. One tab each |
+| `website_flow.drawio` | A map of every page, and the paths for joining, a forgotten password, events (members and admins), dues and contacting members. One tab each |
 | `low_fidelity.drawio` | The layout of every page in grey boxes, with the states of each form, and Home, one event and check-in on a phone |
 | `high_fidelity.drawio` | Every page as it looks on the website, with its colors, fonts and texts, and Home, one event and check-in on a phone. Sample text stands in for the members-only toolkit |
 
