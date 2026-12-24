@@ -32,6 +32,9 @@ export const INTEREST_OPTIONS = [
     { value: "FIND_A_MENTOR", label: "Would like a mentor" },
     { value: "LEARN_ABOUT_CAREERS", label: "Learn about careers" },
 ];
+export const interestLabels = (options) =>
+    INTEREST_OPTIONS.filter(({ value }) => options.includes(value)).map(({ label }) => label);
+
 export const PERMISSION_OPTIONS = [
     { value: "CONTACT", label: "Contact and introductions" },
     { value: "LISTING", label: "Ambassador page listing" },

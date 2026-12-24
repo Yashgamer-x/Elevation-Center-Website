@@ -18,6 +18,16 @@ export function listMembers({ status, tier, memberType, option, permission, sear
     return authRequest(`/api/v1/admin/members?${params}`);
 }
 
+// GET /api/v1/admin/contacts: the members who agreed to be contacted. Every filter is optional. sort is NAME, NEWEST,
+// OCCUPATION or ORGANIZATION. Returns { contacts, page, size, totalContacts, totalPages }.
+export function listContacts({ page = 0, size = 20, ...filters } = {}) {
+    const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+    params.set("page", String(page));
+    params.set("size", String(size));
+
+    return authRequest(`/api/v1/admin/contacts?${params}`);
+}
+
 // GET /api/v1/admin/members/{userId}: the account, every membership (newest first), the profile, and
 // events, latest first: [{ eventId, title, startsAt, cancelled, registeredAt, attendedAt }].
 export function fetchMember(userId) {

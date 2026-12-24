@@ -1,7 +1,7 @@
 # The Elevation Center: member website
 
 The website for Connecticut Manufacturing Ambassadors: the public home page, joining, signing in, the member dashboard, settings, the
-Ambassador Toolkit and the admin Members and Events screens. Built with React Router (server-side rendering), Vite and
+Ambassador Toolkit and the admin Members, Contacts and Events screens. Built with React Router (server-side rendering), Vite and
 Tailwind CSS.
 
 The website stores no member data itself. Everything goes through the Spring Boot API in the `ElevationCenter`
@@ -60,6 +60,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with search and filters (status, tier, occupation, interests and permissions); mark dues paid | Admins |
+| `/admin/contacts` | Members who agreed to be contacted and what they are interested in, with search, filters and sorting | Admins |
 | `/admin/members/:userId` | One member: account, membership history, event history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
@@ -172,6 +173,12 @@ Ambassador Plus membership. They disappear as soon as they untick it or the memb
 permission, so it has to name everything a card shows. Members who ticked it when it only mentioned their name are shown
 by name only, until they tick "Also show my occupation..." in Settings. To show something new on the cards, ask for it the
 same way first.
+
+## Contacts
+
+`/admin/contacts` lists everyone who agreed to be contacted and introduced, which joining requires. Accounts that are locked or not
+confirmed yet are left out. The join form promises that we contact people only about the options they check, so the page
+shows those for each person.
 
 ## Events
 
