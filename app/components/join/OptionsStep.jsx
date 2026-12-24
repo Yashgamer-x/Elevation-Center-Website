@@ -8,6 +8,7 @@ export default function OptionsStep({
     onToggleOption,
     onFieldChange,
     onWantsMentorChange,
+    consentProps,
 }) {
     const renderCheckboxes = (list) => list.map((option) => (
         <CheckboxOption
@@ -44,6 +45,8 @@ export default function OptionsStep({
 
             <OptionList title="Permissions">
                 <CheckboxOption
+                    name="consent"
+                    {...consentProps}
                     label="I agree to be contacted and introduced."
                     hint="Required to save your details."
                     checked={formData.consent}

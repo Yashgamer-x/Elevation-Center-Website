@@ -8,6 +8,7 @@ export default function SelectInput({
     options,
     placeholder = "Select one",
     error,
+    ...selectProps
 }) {
     return(
         <div className="flex flex-col gap-2">
@@ -25,7 +26,8 @@ export default function SelectInput({
                 onChange={onChange}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={notesFor(name, null, error)}
-                className="w-full rounded-lg border border-[#E3DDD3] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
+                {...selectProps}
+                className="w-full rounded-lg border border-[#7D7668] aria-invalid:border-[#b3261e] bg-white px-4 py-3 text-[#1C2333] outline-none transition-colors duration-200 focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
             >
                 <option value="">{placeholder}</option>
                 {options.map((option) => (

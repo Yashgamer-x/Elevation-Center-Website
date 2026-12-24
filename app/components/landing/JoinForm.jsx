@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signUp } from "../../auth/memberData";
 import { MENTOR_OPTIONS } from "../../data/joinOptions";
 import { validateConsent, validateDetails } from "../../utils/validateJoinStep";
@@ -30,6 +30,13 @@ export default function JoinForm({ onJoined }) {
     const [submitting, setSubmitting] = useState(false);
 
     const step = STEPS[stepIndex];
+
+    // Each step replaces the one before it, so continue at its heading. Not on the first load.
+    const shownStep = useRef(0);
+    useEffect(() => {
+        if (shownStep.current !== stepIndex) formRef.current.querySelector("h3").focus({ preventScroll: true });
+        shownStep.current = stepIndex;
+    }, [stepIndex]);
 
     function updateField(name, value) {
         setFormData((current) => ({ ...current, [name]: value }));
@@ -77,6 +84,7 @@ export default function JoinForm({ onJoined }) {
         if (step === "Options") {
             const message = validateConsent(formData);
             setError(message);
+            if (message) formRef.current?.elements.consent.focus();
             return !message;
         }
         return true;
@@ -110,7 +118,7 @@ export default function JoinForm({ onJoined }) {
 
     return(
         <form ref={formRef} onSubmit={handleSubmit} noValidate>
-            <ol className="stepper">
+            <ol className="stepper" aria-label="Steps">
                 {STEPS.map((name, index) => (
                     <li
                         key={name}
