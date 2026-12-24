@@ -208,7 +208,7 @@ it("a signed-in visitor sees their dashboard link and can sign out", async () =>
 it("the newsletter form refuses an invalid address", async () => {
     fakeApi({});
     renderSite("/");
-    await userEvent.type(screen.getByPlaceholderText("Your email address"), "jane");
+    await userEvent.type(screen.getByLabelText("Your email address"), "jane");
     await click("Subscribe");
     expect(screen.getByText("Enter a valid email address to subscribe.")).toBeInTheDocument();
 });
