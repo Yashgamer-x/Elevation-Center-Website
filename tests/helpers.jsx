@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { createRoutesStub, useLocation } from "react-router";
 import { vi } from "vitest";
 import { saveTokens } from "../app/auth/tokenStorage";
+import Contacts from "../app/routes/admin/contacts";
 import Event from "../app/routes/admin/event";
 import Events from "../app/routes/admin/events";
 import Member from "../app/routes/admin/member";
@@ -94,6 +95,7 @@ export function renderSite(path) {
         page("/toolkit", Toolkit),
         page("/admin/members", Members),
         page("/admin/members/:userId", Member),
+        page("/admin/contacts", Contacts),
         page("/admin/events", Events),
         page("/admin/events/new", NewEvent),
         page("/admin/events/:eventId", Event),

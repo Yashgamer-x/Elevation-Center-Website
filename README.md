@@ -1,7 +1,7 @@
 # The Elevation Center: member website
 
 The website for Connecticut Manufacturing Ambassadors: the public home page, joining, signing in, the member dashboard, settings, the
-Ambassador Toolkit and the admin Members and Events screens. Built with React Router (server-side rendering), Vite and
+Ambassador Toolkit and the admin Members, Contacts and Events screens. Built with React Router (server-side rendering), Vite and
 Tailwind CSS.
 
 The website stores no member data itself. Everything goes through the Spring Boot API in the `ElevationCenter`
@@ -59,8 +59,9 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/dashboard` | Account, membership, profile and toolkit card; "Choose your membership" for new members, "Upgrade your membership" for the Free tier, "Finish your profile" when member details are missing | Signed in |
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
-| `/admin/members` | Member list with filters and search; mark dues paid | Admins |
-| `/admin/members/:userId` | One member: account, membership history, event history, profile, actions | Admins |
+| `/admin/members` | Member list with search and filters (status, tier, occupation, interests and permissions); mark dues paid | Admins |
+| `/admin/contacts` | Members who agreed to be contacted and what they are interested in, with search, filters and sorting; record each contact | Admins |
+| `/admin/members/:userId` | One member: account, membership, contact and event history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
 | `/admin/events/:eventId` | Change, cancel or delete an event | Admins |
@@ -173,6 +174,21 @@ permission, so it has to name everything a card shows. Members who ticked it whe
 by name only, until they tick "Also show my occupation..." in Settings. To show something new on the cards, ask for it the
 same way first.
 
+## Contacts
+
+`/admin/contacts` lists everyone who agreed to be contacted and introduced, which joining requires. Accounts that are locked or not
+confirmed yet are left out. The join form promises that we contact people only about the options they check, so the page
+shows those for each person.
+
+**Emailing.** The website sends nothing itself. "Email" opens a new message in the admin's own email app. "Copy email
+addresses" copies everyone who matches the filters, on all pages; paste them into Bcc, so members do not see each other's
+addresses.
+
+**Recording a contact.** After an email or a call, "Record contact" saves the day (Connecticut
+time), how, and an optional note, together with the admin's name. The list can then be sorted by the last contact, or show
+only people not contacted ever, in 30 days or in 90 days. A member's page in the Members screen has their whole contact
+history, where a mistake can be deleted. Deleting a member's account deletes their history too.
+
 ## Events
 
 Admins create events on `/admin/events/new`. Everyone can see them on `/events`, without signing in.
@@ -216,7 +232,7 @@ Draw.io files in `docs/wireframes/`. Open them at [app.diagrams.net](https://app
 
 | File | What it shows |
 |---|---|
-| `website_flow.drawio` | A map of every page, and the paths for joining, a forgotten password, events (members and admins) and dues. One tab each |
+| `website_flow.drawio` | A map of every page, and the paths for joining, a forgotten password, events (members and admins), dues and contacting members. One tab each |
 | `low_fidelity.drawio` | The layout of every page in grey boxes, with the states of each form, and Home, one event and check-in on a phone |
 | `high_fidelity.drawio` | Every page as it looks on the website, with its colors, fonts and texts, and Home, one event and check-in on a phone. Sample text stands in for the members-only toolkit |
 

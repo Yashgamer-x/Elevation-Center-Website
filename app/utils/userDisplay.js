@@ -12,6 +12,7 @@ export const isAdmin = (user) => Boolean(user?.roles?.includes("ROLE_ADMIN") || 
 // The admin screens, for the menus.
 export const ADMIN_PAGES = [
     { to: "/admin/members", label: "Members" },
+    { to: "/admin/contacts", label: "Contacts" },
     { to: "/admin/events", label: "Events" },
 ];
 

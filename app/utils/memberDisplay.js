@@ -21,6 +21,30 @@ export const optionLabels = (options) => options.map((option) => labelFor(OPTION
 // For filter dropdowns: { value, label } with the API value and the wording above.
 export const STATUS_OPTIONS = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label }));
 export const TIER_OPTIONS = Object.entries(TIER_TO_API).map(([label, value]) => ({ value, label }));
+export const MEMBER_TYPE_OPTIONS = Object.entries(MEMBER_TYPE_TO_API).map(([label, value]) => ({ value, label }));
+
+// Shorter than the form's wording, so they fit in a dropdown. The names are the API's MemberOption and MemberPermission.
+export const INTEREST_OPTIONS = [
+    { value: "MENTOR_STUDENTS", label: "Mentor students" },
+    { value: "SPEAK_AT_SCHOOLS_OR_EVENTS", label: "Speak at schools or events" },
+    { value: "NETWORKING", label: "Introductions (networking)" },
+    { value: "WELCOME_CONVERSATION", label: "Welcome conversation" },
+    { value: "FIND_A_MENTOR", label: "Would like a mentor" },
+    { value: "LEARN_ABOUT_CAREERS", label: "Learn about careers" },
+];
+export const interestLabels = (options) =>
+    INTEREST_OPTIONS.filter(({ value }) => options.includes(value)).map(({ label }) => label);
+
+export const CONTACTED_OPTIONS = [
+    { value: "NEVER", label: "Never" },
+    { value: "NOT_IN_30_DAYS", label: "Not in 30 days" },
+    { value: "NOT_IN_90_DAYS", label: "Not in 90 days" },
+];
+
+export const PERMISSION_OPTIONS = [
+    { value: "CONTACT", label: "Contact and introductions" },
+    { value: "LISTING", label: "Ambassador page listing" },
+];
 
 // An Ambassador or Ambassador Plus whose dues an admin can mark as paid.
 export const isAwaitingPayment = (membership) =>
