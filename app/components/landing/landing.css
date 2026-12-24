@@ -33,7 +33,7 @@ html:has(.landing){scroll-behavior:smooth}
 
   /* header */
   header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
   .brand svg{width:64px;height:auto}
   .brand b{font:600 19px/1 var(--display)}
@@ -50,7 +50,7 @@ html:has(.landing){scroll-behavior:smooth}
   .btn.gh{border-color:rgba(245,240,232,.4);color:var(--cream);background:transparent}
   .btn.gh:hover{border-color:var(--cream)}
   .btn.ol{border-color:var(--navy);color:var(--navy);background:var(--white)}
-  nav .btn{height:40px;padding:0 18px;color:var(--white)}
+  nav .btn{min-height:40px;padding:0 18px;color:var(--white)}
   @media (max-width:1140px){nav a:not(.btn){display:none}}
 
   /* hero */
@@ -62,7 +62,7 @@ html:has(.landing){scroll-behavior:smooth}
   .pillars{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 34px;padding:0;list-style:none;font:600 18px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
   .pillars li{padding-left:14px;border-left:3px solid var(--copper)}
   .ctas{display:flex;flex-wrap:wrap;gap:14px}
-  .ctas .btn{height:60px;padding:0 36px;font-size:18px;border-radius:8px}
+  .ctas .btn{min-height:60px;padding:0 36px;font-size:18px;border-radius:8px}
   .mark{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
   .mark svg{width:100%;max-width:360px;height:auto}
   .mark .word{font:400 clamp(40px,5vw,58px)/1 var(--display);color:var(--cream)}
@@ -284,6 +284,8 @@ html:has(.landing){scroll-behavior:smooth}
   /* Sign in has to stay reachable on a phone, where the design hides the other links */
   @media (max-width:1140px){nav a.keep{display:inline}nav{gap:16px}}
   @media (max-width:480px){.bar .brand > svg,.bar .brand .vr{display:none}}
+  /* 320px: a small phone, or a normal window at 400% zoom */
+  @media (max-width:400px){.bar{gap:12px;padding:0 16px}.bar .brand .wm{font-size:20px}nav{gap:12px}nav .btn{padding:0 14px}.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{padding-left:0;border-left:0}}
   /* The badge section is wider than a phone in the design; let it shrink instead of scrolling the page sideways */
   @media (max-width:860px){.earn .col{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:480px){.lock3{gap:14px}.lock3 svg.lk{width:80px}.lock3 .wm{font-size:28px}.lock3 small{letter-spacing:.2em}}
