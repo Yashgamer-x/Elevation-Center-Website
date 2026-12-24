@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { INTEREST_OPTIONS, MEMBER_TYPE_OPTIONS, PERMISSION_OPTIONS, STATUS_OPTIONS, TIER_OPTIONS } from "../../utils/memberDisplay";
+import { CONTACTED_OPTIONS, INTEREST_OPTIONS, MEMBER_TYPE_OPTIONS, PERMISSION_OPTIONS, STATUS_OPTIONS, TIER_OPTIONS } from "../../utils/memberDisplay";
 
 const SELECTS = {
     status: { label: "Status", any: "Any status", options: STATUS_OPTIONS },
@@ -7,6 +7,7 @@ const SELECTS = {
     memberType: { label: "Occupation", any: "Any occupation", options: MEMBER_TYPE_OPTIONS },
     option: { label: "Interested in", any: "Anything", options: INTEREST_OPTIONS },
     permission: { label: "Agreed to", any: "Any permission", options: PERMISSION_OPTIONS },
+    contacted: { label: "Contacted", any: "Any time", options: CONTACTED_OPTIONS },
 };
 
 // The list an admin works through: Ambassadors whose dues to record.

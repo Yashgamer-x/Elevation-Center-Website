@@ -60,8 +60,8 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/settings` | Account details, preferences, change password, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with search and filters (status, tier, occupation, interests and permissions); mark dues paid | Admins |
-| `/admin/contacts` | Members who agreed to be contacted and what they are interested in, with search, filters and sorting | Admins |
-| `/admin/members/:userId` | One member: account, membership history, event history, profile, actions | Admins |
+| `/admin/contacts` | Members who agreed to be contacted and what they are interested in, with search, filters and sorting; record each contact | Admins |
+| `/admin/members/:userId` | One member: account, membership, contact and event history, profile, actions | Admins |
 | `/admin/events` | Every event, latest first, with how many registered | Admins |
 | `/admin/events/new` | Create an event | Admins |
 | `/admin/events/:eventId` | Change, cancel or delete an event | Admins |
@@ -179,6 +179,11 @@ same way first.
 `/admin/contacts` lists everyone who agreed to be contacted and introduced, which joining requires. Accounts that are locked or not
 confirmed yet are left out. The join form promises that we contact people only about the options they check, so the page
 shows those for each person.
+
+**Recording a contact.** The website sends nothing. After an email or a call, "Record contact" saves the day (Connecticut
+time), how, and an optional note, together with the admin's name. The list can then be sorted by the last contact, or show
+only people not contacted ever, in 30 days or in 90 days. A member's page in the Members screen has their whole contact
+history, where a mistake can be deleted. Deleting a member's account deletes their history too.
 
 ## Events
 

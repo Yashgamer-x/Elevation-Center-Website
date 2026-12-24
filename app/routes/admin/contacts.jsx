@@ -7,9 +7,9 @@ import Pagination from "../../components/admin/Pagination";
 import useCurrentUser from "../../auth/useCurrentUser";
 import { listContacts } from "../../auth/adminApi";
 import useListFilters from "../../utils/useListFilters";
-import { isAdmin } from "../../utils/userDisplay";
+import { fullName, isAdmin } from "../../utils/userDisplay";
 
-const FILTERS = ["option", "memberType", "tier", "status", "search"];
+const FILTERS = ["option", "contacted", "memberType", "tier", "status", "search"];
 
 // NAME is what the API does without a sort, so it stays out of the address.
 const SORTS = [
@@ -17,6 +17,8 @@ const SORTS = [
     { value: "NEWEST", label: "Newest member" },
     { value: "OCCUPATION", label: "Occupation" },
     { value: "ORGANIZATION", label: "Employer or school" },
+    { value: "LONGEST_AGO", label: "Last contacted, longest ago first" },
+    { value: "RECENTLY_CONTACTED", label: "Last contacted, most recent first" },
 ];
 
 // The admin's Contacts page: the members the team may contact, and what about.
@@ -29,13 +31,16 @@ export default function Contacts() {
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
     const [listError, setListError] = useState("");
-    const [attempt, setAttempt] = useState(0); // "Try again" adds one
+    const [attempt, setAttempt] = useState(0); // adding one loads the list again
+    const [recordingId, setRecordingId] = useState(null);
+    const [notice, setNotice] = useState("");
 
     useEffect(() => {
         if (!admin) return undefined;
         let current = true; // a slow answer to earlier filters must not replace a newer one
         setLoading(true);
         setListError("");
+        setRecordingId(null);
         listContacts({ ...filters, sort, page })
             .then((contacts) => current && setResult(contacts))
             .catch((apiError) => current && setListError(apiError.message))
@@ -43,6 +48,16 @@ export default function Contacts() {
         return () => { current = false; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [admin, ...Object.values(filters), sort, page, attempt]);
+
+    function handleRecord(userId) {
+        setNotice("");
+        setRecordingId(userId);
+    }
+
+    function handleRecorded(contact) {
+        setNotice(`Recorded the contact with ${fullName(contact)}.`);
+        setAttempt(attempt + 1);
+    }
 
     return(
         <DashboardLayout user={user} error={error} onRetry={reload}>
@@ -74,6 +89,11 @@ export default function Contacts() {
                         </select>
                     </div>
 
+                    {notice && (
+                        <p role="status" className="mb-4 rounded-md border border-[#E3DDD3] border-l-[3px] border-l-[#17703f] bg-white px-4 py-3 text-sm break-words">
+                            {notice}
+                        </p>
+                    )}
                     {listError && (
                         <div className="mb-4 flex items-center gap-4 text-sm">
                             <p role="alert" className="text-[#b3261e]">{listError}</p>
@@ -91,7 +111,12 @@ export default function Contacts() {
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>
-                            <ContactsTable contacts={result.contacts}/>
+                            <ContactsTable
+                                contacts={result.contacts}
+                                recordingId={recordingId}
+                                onRecord={handleRecord}
+                                onRecorded={handleRecorded}
+                            />
                             <Pagination
                                 page={result.page}
                                 totalPages={result.totalPages}
