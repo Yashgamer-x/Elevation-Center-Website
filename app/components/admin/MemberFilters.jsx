@@ -15,7 +15,7 @@ const QUICK_FILTERS = [
     { status: "PENDING_PAYMENT", label: "Waiting for payment" },
 ];
 
-const selectClass ="rounded-lg border border-[#E3DDD3] bg-white px-3 py-2.5 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20";
+const selectClass = "rounded-lg border border-[#7D7668] bg-white px-3 py-2.5 text-sm text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20";
 
 // The filters above the Members and Contacts lists. filters has a value for search and for each dropdown to show, in the
 // order they appear. withQuickFilters adds the shortcuts, and searchHint is the example in the search box. onChange receives only what changed, for example { status: "ACTIVE" };
@@ -63,7 +63,7 @@ export default function MemberFilters({ filters, onChange, withQuickFilters = fa
                             value={text}
                             onChange={(event) => setText(event.target.value)}
                             placeholder={searchHint}
-                            className={`${selectClass} w-full min-w-0`}
+                            className={`${selectClass} w-full min-w-0 placeholder:text-[#5A6072]`}
                         />
                     </div>
                     <button

@@ -18,7 +18,7 @@ html:has(.landing){scroll-behavior:smooth}
   h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600}
   h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15}
   .label{font:600 15px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
-  .navy .label{color:var(--sand)}
+  .navy .label,.panel .label{color:var(--sand)}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--sand);outline-offset:3px}
   .navy{background:var(--navy);color:var(--cream)}
@@ -112,8 +112,9 @@ html:has(.landing){scroll-behavior:smooth}
   .panel h3{font-size:21px;color:var(--white);margin:10px 0 8px}
   .panel p{margin:0 0 18px;color:rgba(245,240,232,.75);font-size:15.5px}
   .inl{display:flex;gap:10px;flex-wrap:wrap}
-  .inl input{flex:1;min-width:200px;height:46px;border-radius:6px;border:1px solid rgba(245,240,232,.3);background:var(--navy-2);color:var(--white);padding:0 14px;font:inherit}
-  .inl input::placeholder{color:rgba(245,240,232,.5)}
+  .inl label{flex-basis:100%;font-size:15px;font-weight:700}
+  .inl input{flex:1;min-width:200px;height:46px;border-radius:6px;border:1px solid rgba(245,240,232,.6);background:var(--navy-2);color:var(--white);padding:0 14px;font:inherit}
+  .inl input::placeholder{color:rgba(245,240,232,.75)}
   .okline{margin-top:12px;font-size:14.5px;color:var(--sand)}
   @media (max-width:860px){.events,.news{grid-template-columns:1fr}}
 
@@ -173,8 +174,8 @@ html:has(.landing){scroll-behavior:smooth}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .f{margin-bottom:16px}
   .f label.l{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-  .f input,.f select{width:100%;height:46px;padding:0 12px;border:1px solid #c3bcae;border-radius:6px;background:var(--white);color:var(--ink);font:inherit}
-  .f input:focus,.f select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(155,90,46,.22)}
+  .f input,.f select{width:100%;height:46px;padding:0 12px;border:1px solid #857d6e;border-radius:6px;background:var(--white);color:var(--ink);font:inherit}
+  .f input:focus,.f select:focus{outline:3px solid var(--navy);outline-offset:0;border-color:var(--navy)}
   .f.bad input,.f.bad select{border-color:var(--err)}
   .msg{display:none;color:var(--err);font-size:13.5px;margin-top:5px}
   .f.bad .msg,.msg.show{display:block}
@@ -219,10 +220,10 @@ html:has(.landing){scroll-behavior:smooth}
   .badge{position:relative;width:100%;max-width:360px;container-type:inline-size;aspect-ratio:400/430}
   .badge > svg{position:absolute;inset:0;width:100%;height:100%}
   .badge .b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
-  .b-cert{top:27.4%;font:600 3.3cqw/1 var(--label);letter-spacing:.32em;text-transform:uppercase;color:var(--sand)}
+  .b-cert{top:27.4%;font:600 max(10.5px,3.3cqw)/1 var(--label);letter-spacing:.32em;text-transform:uppercase;color:var(--sand)}
   .b-proud{top:36.4%;font:600 6cqw/1 var(--display);color:var(--white)}
   .b-wm{top:56%;font-size:10.8cqw;color:var(--white)}
-  .b-built{top:72.6%;font:600 3.8cqw/1 var(--label);letter-spacing:.04em;text-transform:uppercase;color:var(--sand)}
+  .b-built{top:72.6%;font:600 max(10.5px,3.8cqw)/1 var(--label);letter-spacing:.04em;text-transform:uppercase;color:var(--sand)}
   .earn{background:var(--cream);padding:64px 0 24px}
   #membership{padding-bottom:20px}
   #membership .free{margin-bottom:0}

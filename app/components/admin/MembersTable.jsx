@@ -41,7 +41,7 @@ export default function MembersTable({ members, onMarkPaid, busyId }) {
                                     {fullName(member)}
                                 </Link>
                                 {member.role === "ADMIN" && (
-                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                                    <span className="ml-2 rounded bg-[#14213D] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                                         Admin
                                     </span>
                                 )}

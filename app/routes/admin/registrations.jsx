@@ -32,7 +32,7 @@ function SearchBox({ search, onSearch }) {
                     type="search"
                     value={text}
                     onChange={(event) => setText(event.target.value)}
-                    className="w-full min-w-0 rounded-lg border border-[#E3DDD3] bg-white px-3 py-2.5 text-base text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
+                    className="w-full min-w-0 rounded-lg border border-[#7D7668] bg-white px-3 py-2.5 text-base text-[#1C2333] outline-none focus:border-[#2B3F66] focus:ring-2 focus:ring-[#2B3F66]/20"
                 />
             </div>
             <button
@@ -138,7 +138,7 @@ export default function Registrations() {
                                 {result.event.cancelledAt
                                     ? "This event is cancelled. Nobody was emailed about it."
                                     : `Starts ${formatEventTime(result.event.startsAt)}, Connecticut time.`}{" "}
-                                <Link to={`/admin/events/${eventId}`} className="font-semibold text-[#2B3F66] hover:underline">
+                                <Link to={`/admin/events/${eventId}`} className="font-semibold text-[#2B3F66] underline">
                                     Open the event
                                 </Link>
                             </p>

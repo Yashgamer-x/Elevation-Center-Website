@@ -100,7 +100,7 @@ export default function Event() {
                             <h1 className="mb-1.5 text-3xl font-normal break-words font-[Georgia] text-[#14213D]">{event.title}</h1>
                             <p className="mb-6 text-[#5A6072]">
                                 {registeredCount(event)} places taken.{" "}
-                                <Link to={`/admin/events/${eventId}/registrations`} className="font-semibold text-[#2B3F66] hover:underline">
+                                <Link to={`/admin/events/${eventId}/registrations`} className="font-semibold text-[#2B3F66] underline">
                                     See who registered
                                 </Link>
                             </p>
