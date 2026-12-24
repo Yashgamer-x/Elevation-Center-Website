@@ -6,7 +6,7 @@ export default function Pagination({ page, totalPages, total, noun, onPage }) {
 
     return(
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[#5A6072]">
-            <span className="tabular-nums">
+            <span aria-live="polite" className="tabular-nums">
                 {total} {total === 1 ? noun : `${noun}s`} · Page {page + 1} of {lastPage}
             </span>
             <div className="flex gap-2">

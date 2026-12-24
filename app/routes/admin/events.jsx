@@ -73,7 +73,7 @@ export default function Events() {
                         </div>
                     )}
 
-                    {!result && loading && <p className="text-sm text-[#5A6072]">Loading events...</p>}
+                    {!result && loading && <p role="status" className="text-sm text-[#5A6072]">Loading events...</p>}
 
                     {result && (
                         <div className={loading ? "opacity-60" : ""} aria-busy={loading}>

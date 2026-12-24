@@ -56,7 +56,7 @@ export default function Toolkit() {
                         <PrimaryButton onClick={loadToolkit}>Try again</PrimaryButton>
                     </div>
                 ) : (
-                    <p className="text-sm text-[#5A6072]">Loading the toolkit...</p>
+                    <p role="status" className="text-sm text-[#5A6072]">Loading the toolkit...</p>
                 )
             )}
 
