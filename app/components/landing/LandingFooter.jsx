@@ -26,6 +26,7 @@ export default function LandingFooter() {
                         <li><Link to="/#why">Why manufacturing</Link></li>
                         <li><Link to="/#membership">Membership</Link></li>
                         <li><Link to="/#how">How it works</Link></li>
+                        <li><Link to="/#badge">Member badge</Link></li>
                         <li><Link to="/events">Upcoming events</Link></li>
                         <li><Link to="/#events">Events and newsletter</Link></li>
                         <li><Link to="/ambassadors">Our Ambassadors</Link></li>
