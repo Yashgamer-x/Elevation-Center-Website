@@ -15,7 +15,7 @@ export function TalkingPointsSection({ data }) {
             <Card className="border-l-[3px] border-l-[#B87333]">
                 <div className="mb-2 flex items-center justify-between gap-3">
                     <h3 className="text-[15px] font-semibold text-[#14213D]">Your 30-second pitch</h3>
-                    <CopyButton text={pitch}/>
+                    <CopyButton text={pitch} what="your 30-second pitch"/>
                 </div>
                 <blockquote className="font-[Georgia] text-[17px] leading-relaxed text-[#1C2333]">
                     “{pitch}”
@@ -161,7 +161,7 @@ export function PresentationsSection({ data }) {
                                     <span className="hidden group-open:inline">Hide the slides</span>
                                 </summary>
                                 <div className="mt-3 flex justify-end">
-                                    <CopyButton text={allNotes} label="Copy all speaker notes"/>
+                                    <CopyButton text={allNotes} label="Copy all speaker notes" what={`for ${talk.title}`}/>
                                 </div>
                                 <div tabIndex={0} role="region" aria-label={`Slides of ${talk.title}`} className="mt-2 overflow-x-auto rounded-lg border border-[#E3DDD3]">
                                     <table className="w-full min-w-[640px] text-left text-sm">
@@ -254,7 +254,7 @@ export function DigitalBadgeSection({ data }) {
                                 <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 pt-0.5">
                                     {step.label && <strong className="text-[#1C2333]">{step.label}:</strong>}
                                     <span className={step.copy ? "font-medium text-[#1C2333]" : "text-[#5A6072]"}>{step.text}</span>
-                                    {step.copy && <CopyButton text={step.text}/>}
+                                    {step.copy && <CopyButton text={step.text} what={step.label || step.text}/>}
                                 </span>
                             </li>
                         ))}

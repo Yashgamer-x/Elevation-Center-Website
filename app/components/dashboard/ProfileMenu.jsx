@@ -44,8 +44,6 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                 type="button"
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
-                aria-haspopup="true"
-                aria-label="Open profile menu"
                 className="flex cursor-pointer items-center gap-2.5 rounded-md border border-white/40 py-1.5 pl-1.5 pr-3 text-sm font-semibold hover:bg-white/10"
             >
                 <span
@@ -54,7 +52,9 @@ export default function ProfileMenu({ user, onSignOut, signingOut = false }) {
                 >
                     {initials(user)}
                 </span>
-                <span className="hidden sm:inline">{user.firstName || user.email}</span>
+                {/* Phones have no room for the name, so there only screen readers get it. */}
+                <span className="sr-only sm:not-sr-only">{user.firstName || user.email}</span>
+                <span className="sr-only">, profile menu</span>
                 <Icon name={open ? "expand_less" : "expand_more"} size={18}/>
             </button>
 

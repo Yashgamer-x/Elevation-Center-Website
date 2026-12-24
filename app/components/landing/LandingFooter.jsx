@@ -10,10 +10,10 @@ export default function LandingFooter() {
                         className="brand lock"
                         to="#top"
                         style={{ alignItems: "flex-start", maxWidth: 300 }}
-                        aria-label="Back to top"
                     >
                         <Wordmark/>
                         <span className="tag" style={{ fontSize: 14 }}>Built in Connecticut</span>
+                        <span className="sr-only">Back to top</span>
                     </Link>
                     <p style={{ marginTop: 16, maxWidth: "36ch" }}>
                         A University of New Haven Elevation Center program, in partnership with ManufactureCT.

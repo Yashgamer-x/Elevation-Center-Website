@@ -369,7 +369,7 @@ describe("admin", () => {
         renderSite("/admin/members");
         await userEvent.click(await screen.findByRole("button", { name: "Waiting for payment" }));
         await waitFor(() => expect(calls.at(-1).search).toContain("status=PENDING_PAYMENT"));
-        await userEvent.click(await screen.findByRole("button", { name: "Mark paid" }));
+        await userEvent.click(await screen.findByRole("button", { name: /^Mark paid/ }));
         expect(await screen.findByText(/Marked Sam Lee as paid/)).toBeInTheDocument();
     });
 
@@ -396,7 +396,7 @@ describe("admin", () => {
             "POST /admin/members/5/membership/mark-unpaid": () => (current = membership()),
         });
         renderSite("/admin/members/5");
-        await userEvent.click(await screen.findByRole("button", { name: "Mark paid" }));
+        await userEvent.click(await screen.findByRole("button", { name: /^Mark paid/ }));
         expect(await screen.findByText(/Marked as paid/)).toBeInTheDocument();
 
         await userEvent.click(await screen.findByRole("button", { name: "Mark unpaid" }));
@@ -412,7 +412,7 @@ describe("admin", () => {
             "POST /admin/members/5/membership/mark-paid": [409, { message: "Already paid" }],
         });
         renderSite("/admin/members/5");
-        await userEvent.click(await screen.findByRole("button", { name: "Mark paid" }));
+        await userEvent.click(await screen.findByRole("button", { name: /^Mark paid/ }));
         expect(await screen.findByText("Already paid")).toBeInTheDocument();
     });
 });
