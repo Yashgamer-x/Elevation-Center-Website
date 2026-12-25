@@ -58,7 +58,7 @@ The API only answers browsers from addresses it allows (CORS, in `ApplicationCon
 | `/reset-password#token=...` | Choose a new password. Reached from the link in the reset email; "Forgot your password?" on the sign-in form sends it | Everyone |
 | `/verify-account#token=...` | "Did you register?": confirm or delete a new account. Reached from the link in the verification email | Everyone |
 | `/dashboard` | Account, membership, profile and toolkit card; "Choose your membership" for new members, "Upgrade your membership" for the Free tier, "Finish your profile" when member details are missing | Signed in |
-| `/settings` | Account details, preferences, change password, delete account | Signed in |
+| `/settings` | Account details, preferences, change password, the devices you are signed in on, delete account | Signed in |
 | `/toolkit` | The Ambassador Toolkit | Active Ambassadors and Ambassadors Plus, admins |
 | `/admin/members` | Member list with search and filters (status, tier, occupation, interests and permissions); mark dues paid | Admins |
 | `/admin/contacts` | Members who agreed to be contacted and what they are interested in, with search, filters and sorting; record each contact | Admins |
