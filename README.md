@@ -87,8 +87,8 @@ University of New Haven means an address ending in `@newhaven.edu` (professors a
 
 - `app/api/`: the API address (`config.js`) and the fetch helper (`request.js`).
 - `app/auth/`: sign in, sign up and the calls for membership, profile, toolkit and admin. The access and refresh
-  tokens are kept in the browser's `localStorage`. When a call gets a 401, the site refreshes the access token
-  once and retries.
+  tokens are kept in the browser's `localStorage`. The access token lasts 15 minutes; the site renews it with the
+  refresh token when it runs out, or once when a call gets a 401, and retries.
 - `app/components/landing/`: the home page, one component per section. `AccountSection.jsx` holds the join and sign-in
   forms. Its styles are in `landing.css`, all nested under `.landing` so they never reach the signed-in pages. It has
   its own palette and loads its fonts from Google Fonts.
@@ -127,8 +127,8 @@ In the API log, look for `Verification link sent to ...` and `Verification email
 3. If an active account uses that address, the API emails a link: `/reset-password#token=...`. It works once, for
    30 minutes. The token is after the `#`, so it never reaches the website's server.
 4. On `/reset-password` the member chooses a new password, with the same rules as at sign-up.
-5. After a reset, the account's other reset links and every refresh token stop working, and this browser is signed out.
-   Other devices stay signed in until their access token runs out, within 24 hours.
+5. After a reset, the account's other reset links stop working and every device is signed out right away, this browser
+   too.
 
 Changing the password in Settings also ends any open reset links. A link that is wrong, expired or used shows "This link
 does not work", with a button to ask for a new one.
