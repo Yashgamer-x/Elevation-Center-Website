@@ -14,7 +14,7 @@ function fieldToFix({ currentPassword, newPassword, confirmPassword }) {
 
 const emptyForm = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
-export default function ChangePasswordSection() {
+export default function ChangePasswordSection({ onChanged }) {
     const navigate = useNavigate();
     const [form, setForm] = useState(emptyForm);
     const formRef = useRef(null);
@@ -62,6 +62,7 @@ export default function ChangePasswordSection() {
             await changePassword(form.currentPassword, form.newPassword);
             setForm(emptyForm);
             setChanged(true);
+            onChanged();
         } catch (apiError) {
             // 401: the session ended on its own (refreshing it already failed).
             if (apiError.status === 401) {
