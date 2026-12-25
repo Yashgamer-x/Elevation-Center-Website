@@ -58,8 +58,8 @@ export default function Dashboard() {
                         <ToolkitCard user={user} membership={membership}/>
 
                         <InfoCard title="Your session">
-                            <InfoRow label="Signed in" value={formatDate(session?.signedInAt)}/>
-                            <InfoRow label="Access expires" value={formatDate(session?.expiresAt)}/>
+                            <InfoRow label="Last renewed" value={formatDate(session?.renewedAt)}/>
+                            <InfoRow label="Next renewal by" value={formatDate(session?.expiresAt)}/>
                             <InfoRow label="Renewal" value="Automatic, while you stay signed in"/>
                         </InfoCard>
                     </div>

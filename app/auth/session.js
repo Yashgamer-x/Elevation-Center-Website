@@ -46,13 +46,14 @@ export async function resetPassword(token, newPassword) {
     clearTokens();
 }
 
-// When the current access token was issued and when it runs out, read from the token.
+// When the current access token was issued and when it runs out, read from the token. It lasts 15 minutes and is
+// renewed by itself, so neither is when the user signed in or will be signed out.
 export function getSessionTimes() {
     const accessToken = getTokens()?.accessToken;
     const claims = accessToken ? readTokenClaims(accessToken) : null;
 
     return {
-        signedInAt: claims?.iat ? new Date(claims.iat * 1000) : null,
+        renewedAt: claims?.iat ? new Date(claims.iat * 1000) : null,
         expiresAt: claims?.exp ? new Date(claims.exp * 1000) : null,
     };
 }
