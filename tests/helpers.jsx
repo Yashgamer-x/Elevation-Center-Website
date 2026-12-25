@@ -49,6 +49,13 @@ export const profile = (changes) => ({
     listingDetailsConsent: false, options: ["NETWORKING"], createdAt: "2026-12-01T12:00:00Z", updatedAt: "2026-12-01T12:00:00Z", ...changes,
 });
 
+// This browser, a phone, and one the API does not know.
+export const devices = [
+    { id: 14, name: "Chrome on Windows", signedInAt: "2026-12-20T14:00:00Z", lastUsedAt: "2026-12-20T15:00:00Z", current: true },
+    { id: 12, name: "Safari on iPhone", signedInAt: "2026-12-18T14:00:00Z", lastUsedAt: "2026-12-19T15:00:00Z", current: false },
+    { id: 11, name: null, signedInAt: "2026-12-16T14:00:00Z", lastUsedAt: "2026-12-17T15:00:00Z", current: false },
+];
+
 // Answers fetch from a table such as { "GET /users/me": member }. A value is a body (200), a [status, body] pair,
 // "offline", or a function of the call that returns one of these. A call that is not in the table gets a 404.
 // Returns the list of calls made, as { key, body, authorization }.

@@ -4,7 +4,7 @@ import axe from "axe-core";
 import { createRoutesStub, Link, Outlet } from "react-router";
 import { describe, expect, it } from "vitest";
 import RouteFocus from "../app/components/RouteFocus";
-import { admin, fakeApi, member, membership, profile, renderSite, storeSession } from "./helpers";
+import { admin, devices, fakeApi, member, membership, profile, renderSite, storeSession } from "./helpers";
 
 // axe finds missing labels, names, headings and roles. It cannot see colours here, because jsdom does not draw pages,
 // so check the contrast in a real browser, for example with the WAVE extension.
@@ -54,6 +54,7 @@ describe("axe finds no problems", () => {
             "GET /users/me": user,
             "GET /users/me/membership": currentMembership ?? [404, {}],
             "GET /users/me/profile": currentProfile ?? [404, {}],
+            "GET /users/me/devices": [200, devices],
             "GET /admin/members": {
                 members: [{ userId: 1, firstName: "Jane", lastName: "Doe", email: "j@x.edu", role: "USER", registeredAt: null, membership: membership() }],
                 page: 0, totalPages: 1, totalMembers: 1,
@@ -62,6 +63,7 @@ describe("axe finds no problems", () => {
         renderSite(path);
         await screen.findByRole("heading", { level: 1 });
         if (path === "/admin/members") await screen.findByRole("table");
+        if (path === "/settings") await screen.findByText("Safari on iPhone");
         expect(await problems()).toEqual([]);
     });
 });
