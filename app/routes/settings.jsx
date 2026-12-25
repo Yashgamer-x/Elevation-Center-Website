@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import Icon from "../components/Icon";
 import AdminAccountCard from "../components/dashboard/AdminAccountCard";
@@ -7,6 +8,7 @@ import MembershipCard from "../components/dashboard/MembershipCard";
 import ProfileCard from "../components/dashboard/ProfileCard";
 import ChangePasswordSection from "../components/settings/ChangePasswordSection";
 import DeleteAccountSection from "../components/settings/DeleteAccountSection";
+import DevicesSection from "../components/settings/DevicesSection";
 import PreferencesSection from "../components/settings/PreferencesSection";
 import useCurrentUser from "../auth/useCurrentUser";
 import { accountStatus, formatDate, isAdmin, roleNames } from "../utils/userDisplay";
@@ -15,6 +17,7 @@ export const meta = () => [{ title: "Settings | Connecticut Manufacturing Ambass
 
 export default function Settings() {
     const { user, membership, profile, error, reload } = useCurrentUser();
+    const [passwordChanges, setPasswordChanges] = useState(0);
 
     return(
         <DashboardLayout user={user} error={error} onRetry={reload}>
@@ -62,7 +65,10 @@ export default function Settings() {
                             </>
                         )}
 
-                        <ChangePasswordSection/>
+                        <ChangePasswordSection onChanged={() => setPasswordChanges((count) => count + 1)}/>
+
+                        {/* A new password signs the other devices out, so the key makes the list load again. */}
+                        <DevicesSection key={passwordChanges}/>
 
                         <DeleteAccountSection email={user.email}/>
                     </div>
